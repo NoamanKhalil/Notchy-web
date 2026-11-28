@@ -6,6 +6,7 @@ import pathlib
 from datetime import datetime
 
 ROOT = pathlib.Path(__file__).resolve().parent
+HOST = "https://www.trynotchy.app"
 Q = (
     "What is Notchy for Mac? It turns the notch at the top of the screen into something you can use. "
     "A soft glow appears as the pointer gets near and gets brighter the closer it gets. "
@@ -53,6 +54,21 @@ MORE_GUIDES = [
     ("Dynamic Island for Mac", "/blog/dynamic-island-for-mac/"),
     ("NotchNook alternative", "/blog/notchnook-alternative/"),
     ("Scrolling screenshot", "/blog/scrolling-screenshot-mac/"),
+    ("MacBook notch", "/blog/what-is-the-macbook-notch/"),
+    ("Record your Mac", "/blog/record-your-mac-screen/"),
+    ("Focus timer", "/blog/focus-timer-mac/"),
+    ("Music or capture", "/blog/music-or-capture/"),
+    ("The Mac's own keys", "/blog/mac-already-screenshots/"),
+    ("Notch guides", "/blog/topic/the-notch/"),
+    ("Capture guides", "/blog/topic/capture/"),
+    ("Tool guides", "/blog/topic/tools/"),
+    ("App guides", "/blog/topic/the-app/"),
+]
+TOPICS = [
+    ("the-notch", "The notch", "How the glow and the panel work, and how that differs from a music notch."),
+    ("capture", "Capture", "Screenshots, recording, the keyboard shortcuts, and the keys the Mac already has."),
+    ("tools", "Tools", "Focus timer, shelf, copy text, Scan QR, color, and the optional tools."),
+    ("the-app", "The app", "Full-screen apps, where a screenshot is saved, and the other apps in the notch."),
 ]
 
 POSTS = [
@@ -509,6 +525,7 @@ def footer():
           <li><a href="/#screenshots">Screenshots</a></li>
           <li><a href="/#record">Record</a></li>
           <li><a href="/#tools">Tools</a></li>
+          <li><a href="/#guides">Guides</a></li>
           <li><a href="/#questions">Questions</a></li>
           <li><a href="/blog/">Blog</a></li>
         </ul>
@@ -561,6 +578,7 @@ def header(blog_current=False):
       <a href="/#panel-feature">Panel</a>
       <a href="/#screenshots">Screenshots</a>
       <a href="/#record">Record</a>
+      <a href="/#guides">Guides</a>
       <a href="/blog/"{blog}>Blog</a>
       <a class="pill primary small" href="{MAIL}">Get Notchy</a>
       {THEME}
@@ -581,8 +599,8 @@ GTM = """<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZKZ9
 VERIFY = '<meta name="google-site-verification" content="vjSgGRWbobDUptTRhJutNGLSnC2FFEuqzRib3nmJ7TQ">'
 
 
-def shell(title, description, body, blog=False, blog_current=False, verify=False):
-    css = '<link rel="stylesheet" href="/styles.css?v=20261103c">'
+def shell(title, description, body, path, blog=False, blog_current=False, verify=False):
+    css = '<link rel="stylesheet" href="/styles.css?v=20261128a">'
     if blog:
         css += '\n<link rel="stylesheet" href="/blog.css?v=20261103b">'
         css += '\n<link rel="alternate" type="application/rss+xml" title="Notchy blog" href="/blog/rss.xml">'
@@ -593,6 +611,7 @@ def shell(title, description, body, blog=False, blog_current=False, verify=False
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
+<link rel="canonical" href="{HOST}{path}">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131315" media="(prefers-color-scheme: dark)">
 <link rel="icon" id="favicon" href="/assets/icon/favicon-light.png">
@@ -630,6 +649,12 @@ def icon(path):
 
 
 RECT = '<rect x="4" y="5" width="16" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>'
+GUIDE_ITEMS = "".join(
+    f'<li><a href="/blog/{p["slug"]}/">{html.escape(p["title"])}</a></li>' for p in POSTS
+)
+TOPIC_LINKS = ", ".join(
+    f'<a href="/blog/topic/{slug}/">{html.escape(name)}</a>' for slug, name, _intro in TOPICS
+)
 HOME = f"""
 <main>
   <section class="hero">
@@ -819,11 +844,21 @@ HOME = f"""
     </div>
   </section>
 
-  <section class="band alt" id="questions">
+  <section class="band alt" id="guides">
+    <div class="frame">
+      <p class="eyebrow">Guides</p>
+      <h2>The same answers, as their own pages.</h2>
+      <p class="lede">Every guide is a page. The <a href="/blog/">blog</a> lists them too.</p>
+      <ul class="guide-index">{GUIDE_ITEMS}</ul>
+      <p class="lede guide-topics">Topics: {TOPIC_LINKS}.</p>
+    </div>
+  </section>
+
+  <section class="band" id="questions">
     <div class="frame">
       <p class="eyebrow">Questions</p>
       <h2>Straight answers.</h2>
-      <p class="lede">Longer versions are on the <a href="/blog/">blog</a>.</p>
+      <p class="lede">Longer versions are in the <a href="/#guides">guides</a>.</p>
       <div class="qa">
         <details><summary>What is Notchy?</summary><p>A Mac app that turns the notch into shortcuts, screenshots, recording and tools.</p></details>
         <details><summary>How does the glow work?</summary><p>A soft light appears as the pointer gets near, and it gets brighter the closer it gets. Amber means something needs approval. Green means it is done.</p></details>
@@ -1038,7 +1073,7 @@ def blog_index():
   <section aria-label="Every article"><ul class="blog-grid">{"".join(cards)}</ul>{more}</section>
 </div>
 </main>"""
-    return shell("Notchy blog: the notch, put to work", "Guides for Notchy, the Mac app that lives in the notch: glow, screenshots, recording and tools.", body, blog=True, blog_current=True)
+    return shell("Notchy blog: the notch, put to work", "Guides for Notchy, the Mac app that lives in the notch: glow, screenshots, recording and tools.", body, "/blog/", blog=True, blog_current=True)
 
 
 def post_page(post, nxt):
@@ -1078,7 +1113,7 @@ def post_page(post, nxt):
   </article>
 </div>
 </main>"""
-    return shell(f'{post["title"]} · Notchy blog', post["description"], body, blog=True, blog_current=True)
+    return shell(f'{post["title"]} · Notchy blog', post["description"], body, path, blog=True, blog_current=True)
 
 
 def markdown(post):
@@ -1103,6 +1138,7 @@ def markdown(post):
 
 
 def topic_page(slug, name, intro):
+    path = f"/blog/topic/{slug}/"
     posts = [p for p in POSTS if p["topic_slug"] == slug]
     cards = "".join(
         f'<li><a class="grid-card" href="/blog/{p["slug"]}/"><span class="card-date">{pretty_date(p["date"])} · {p["minutes"]} min</span><span class="card-title">{esc(p["title"])}</span><span class="card-desc">{esc(p["description"])}</span></a></li>'
@@ -1117,13 +1153,23 @@ def topic_page(slug, name, intro):
   <ul class="cards">{cards}</ul>
 </div>
 </main>"""
-    return shell(f'{name} · Notchy blog', intro, body, blog=True, blog_current=True)
+    return shell(f'{name} · Notchy blog', intro, body, path, blog=True, blog_current=True)
 
 
-def doc(title, paragraphs):
+def meta_text(value, limit=160):
+    import re
+    text = re.sub(r"<[^>]+>", "", value)
+    text = " ".join(text.split())
+    if len(text) <= limit:
+        return text
+    cut = text[: limit - 1].rsplit(" ", 1)[0].rstrip(".,;:")
+    return cut + "…"
+
+
+def doc(title, paragraphs, path, description=None):
     ps = "".join(f"<p>{p}</p>" for p in paragraphs)
     body = f'<main><article class="doc"><div class="frame"><div class="narrow"><p class="eyebrow">Notchy</p><h1>{esc(title)}</h1>{ps}<p><a href="/">Back to Notchy</a></p></div></div></article></main>'
-    return shell(f'{title} · Notchy', paragraphs[0][:150], body)
+    return shell(f'{title} · Notchy', description or meta_text(paragraphs[0]), body, path)
 
 
 def rss():
@@ -1144,16 +1190,79 @@ def rss():
 '''
 
 
+def sitemap():
+    urls = [("/", None), ("/blog/", None)]
+    for post in sorted(POSTS, key=lambda item: item["date"], reverse=True):
+        urls.append((f'/blog/{post["slug"]}/', post["date"]))
+    for slug, _name, _intro in TOPICS:
+        urls.append((f"/blog/topic/{slug}/", None))
+    for page in ("privacy.html", "terms.html", "license.html", "refunds.html", "your-data.html"):
+        urls.append((f"/{page}", None))
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for path, lastmod in urls:
+        extra = f"<lastmod>{lastmod}</lastmod>" if lastmod else ""
+        lines.append(f"  <url><loc>{HOST}{path}</loc>{extra}</url>")
+    lines.append("</urlset>")
+    return "\n".join(lines) + "\n"
+
+
+def robots():
+    return f"""User-agent: *
+Allow: /
+
+Sitemap: {HOST}/sitemap.xml
+"""
+
+
+def check_pages():
+    import re
+    titles = []
+    descriptions = []
+    home = (ROOT / "index.html").read_text(encoding="utf-8")
+    sitemap_text = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    for path in sorted(ROOT.glob("**/*.html")):
+        text = path.read_text(encoding="utf-8")
+        title = html.unescape(re.search(r"<title>(.*?)</title>", text).group(1))
+        description = html.unescape(re.search(r'<meta name="description" content="(.*?)">', text).group(1))
+        canonical = re.search(r'<link rel="canonical" href="(https://www\.trynotchy\.app[^"]*)">', text)
+        if canonical is None:
+            raise SystemExit(f"missing canonical: {path}")
+        if not title or not description or "<" in description or len(description) > 160:
+            raise SystemExit(f"bad description on {path}: {description!r}")
+        titles.append(title)
+        descriptions.append(description)
+        rel = canonical.group(1).removeprefix(HOST)
+        if rel != "/" and f'href="{rel}"' not in home:
+            raise SystemExit(f"homepage does not link {rel}")
+        if f"<loc>{canonical.group(1)}</loc>" not in sitemap_text:
+            raise SystemExit(f"sitemap missing {canonical.group(1)}")
+    if len(titles) != len(set(titles)):
+        raise SystemExit("duplicate title")
+    if len(descriptions) != len(set(descriptions)):
+        raise SystemExit("duplicate description")
+    robots_text = (ROOT / "robots.txt").read_text(encoding="utf-8")
+    if "Allow: /" not in robots_text or f"Sitemap: {HOST}/sitemap.xml" not in robots_text:
+        raise SystemExit("robots.txt is not allow-all with a sitemap")
+    if "Disallow" in robots_text:
+        raise SystemExit("robots.txt disallows something")
+
+
 def main():
     print("thumbs", render_thumbs())
     write("index.html", shell(
         "Notchy for Mac · Screenshot, record, focus, from the notch",
         "Notchy turns the notch on your Mac into shortcuts, screenshots, screen recording and tools. The glow brightens as the pointer gets close.",
         HOME,
+        "/",
         verify=True,
     ))
     write("blog/index.html", blog_index())
     write("blog/rss.xml", rss())
+    write("sitemap.xml", sitemap())
+    write("robots.txt", robots())
     for i, post in enumerate(POSTS):
         nxt = [POSTS[(i + 1 + n) % len(POSTS)] for n in range(3) if POSTS[(i + 1 + n) % len(POSTS)] is not post]
         # next 3 forward, not wrapping onto itself only
@@ -1162,36 +1271,31 @@ def main():
             nxt.append(POSTS[(i + n) % len(POSTS)])
         write(f'blog/{post["slug"]}/index.html', post_page(post, nxt))
         write(f'blog/{post["slug"]}.md', markdown(post))
-    topics = {
-        "the-notch": ("The notch", "How the glow and the panel work, and how that differs from a music notch."),
-        "capture": ("Capture", "Screenshots, recording, the keyboard shortcuts, and the keys the Mac already has."),
-        "tools": ("Tools", "Focus timer, shelf, copy text, Scan QR, color, and the optional tools."),
-        "the-app": ("The app", "Full-screen apps, where a screenshot is saved, and the other apps in the notch."),
-    }
-    for slug, (name, intro) in topics.items():
+    for slug, name, intro in TOPICS:
         write(f"blog/topic/{slug}/index.html", topic_page(slug, name, intro))
     write("privacy.html", doc("Privacy", [
         "This website does not ask you to sign in. Pages load Google Tag Manager (GTM-NZKZ98FV).",
         "The notch on the home page is a preview. It does not take a screenshot, record the screen, read pixels, watch a Downloads folder, read a calendar, or turn a camera on.",
         'Email to <a href="mailto:hello@jabble.si">hello@jabble.si</a> is the message you wrote. The site does not add a form.',
         "On the Mac, a finished screenshot can be saved to the Desktop. This site has no library of those files.",
-    ]))
+    ], "/privacy.html"))
     write("terms.html", doc("Terms", [
         "This site describes Notchy, a Mac app from Jabble Super Intelligence Inc. The preview on the home page is an explanation. It is not the app.",
         'There is no checkout on this site. Writing to <a href="mailto:hello@jabble.si">hello@jabble.si</a> asks about the Mac app. It does not buy a license.',
         "Apple, Mac, macOS and Finder are trademarks of Apple Inc. Notchy isn't made or endorsed by Apple.",
-    ]))
+    ], "/terms.html"))
     write("license.html", doc("License", [
         "A license for the Mac app is not sold on this website.",
         "Email <a href=\"mailto:hello@jabble.si\">hello@jabble.si</a> and we'll say how to try Notchy.",
-    ]))
+    ], "/license.html"))
     write("refunds.html", doc("Refunds", [
         "This site does not take payment, so there is nothing to refund.",
-    ]))
+    ], "/refunds.html"))
     write("your-data.html", doc("Your data", [
         'This website does not have accounts. Loading a page does not create a Notchy profile. Pages load Google Tag Manager (GTM-NZKZ98FV). The only message we receive is an email you send yourself to <a href="mailto:hello@jabble.si">hello@jabble.si</a>.',
         "The preview does not capture your screen. On the Mac, the panel can report a screenshot saved to the Desktop. This site does not upload that file.",
-    ]))
+    ], "/your-data.html", "This site has no accounts and does not build a Notchy profile. An email you send to hello@jabble.si is the only message we receive."))
+    check_pages()
     print("wrote", len(list(ROOT.glob("**/*.html"))), "html files")
 
 
