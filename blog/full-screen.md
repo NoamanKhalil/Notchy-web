@@ -1,9 +1,9 @@
 # Full-screen apps and the glow
 
-When an app is full screen, Notchy keeps the glow off so it does not cover that app's menus. Click the notch to open the panel.
+When an app is full screen, Snapnotch keeps the glow off so it does not cover that app's menus. Click the notch to open the panel.
 
 ## Why it stays off
-A full-screen app puts its own menus along the top. A glow there would get in the way. Notchy leaves the glow off for that case.
+A full-screen app puts its own menus along the top. A glow there would get in the way. Snapnotch leaves the glow off for that case.
 
 The panel is still there. Click the notch and it drops down. Resting the pointer on the notch does not open it while the glow is off.
 

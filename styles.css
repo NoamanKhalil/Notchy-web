@@ -199,6 +199,12 @@ button.pill.secondary { border-color: var(--accent); }
   font-size: 1.15rem;
   line-height: 1.5;
 }
+.former-name {
+  margin: 10px auto 0;
+  max-width: 40rem;
+  color: var(--ink-3);
+  font-size: 0.95rem;
+}
 .cta-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 22px; }
 
 .stage-section { padding: 12px 0 28px; }

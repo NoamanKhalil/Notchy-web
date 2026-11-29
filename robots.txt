@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.trynotchy.app/sitemap.xml
+# AI summaries: https://snapnotch.app/llms.txt
+
+Sitemap: https://snapnotch.app/sitemap.xml

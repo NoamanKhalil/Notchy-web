@@ -1,0 +1,51 @@
+# Snapnotch
+
+> Snapnotch is a Mac app from Jabble Super Intelligence Inc. that turns the MacBook notch into a panel for screenshots, screen recording, app shortcuts and small tools. Site: https://snapnotch.app.
+
+Snapnotch was previously called Notchy.
+
+Snapnotch is not related to notchy.dev.
+
+- Glow: a soft light appears as the pointer nears the notch and brightens as it gets closer. Amber = needs approval, green = done.
+- Panel: rest on the notch or click it. App shortcuts (Finder, Safari, Terminal by default), screenshots, recording, tools, Settings and Quit.
+- Screenshots: whole screen (Ctrl-Opt-Cmd-3), area (Ctrl-Opt-Cmd-4), scrolling page (Ctrl-Opt-Cmd-7).
+- Recording: whole screen (Ctrl-Opt-Cmd-5), area (Ctrl-Opt-Cmd-6), with a timer and Stop.
+- Tools: 25-minute focus timer, drop shelf, copy text from the screen, Scan QR, color picker, keep awake, world clock. Optional: camera mirror, Downloads alerts, next meeting.
+- Full-screen apps: the glow stays off; only a click opens the panel.
+- Availability: not sold on this site. Contact hello@jabble.si.
+- Made by Jabble Super Intelligence Inc. (https://jabble.si). Sister apps: Bondi (https://trybondi.app), Wiggle (https://wigglemac.com).
+
+## Guides
+- [What is Snapnotch?](https://snapnotch.app/blog/what-is-snapnotch/)
+- [Scrolling screenshot on a Mac](https://snapnotch.app/blog/scrolling-screenshot-mac/)
+- [How to record your Mac screen](https://snapnotch.app/blog/record-your-mac-screen/)
+- [Copy text from the screen on a Mac](https://snapnotch.app/blog/copy-text-from-the-screen/)
+- [A color picker on the Mac](https://snapnotch.app/blog/color-picker-mac/)
+- [A focus timer on the Mac](https://snapnotch.app/blog/focus-timer-mac/)
+- [What is the MacBook notch for?](https://snapnotch.app/blog/what-is-the-macbook-notch/)
+- [A NotchNook alternative](https://snapnotch.app/blog/notchnook-alternative/)
+- [What else lives in the notch](https://snapnotch.app/blog/other-notch-apps/)
+- [Is there a notch app that takes screenshots and records the screen?](https://snapnotch.app/blog/notch-app-screenshot-and-recording/)
+- [How do I scan a QR code on my Mac screen?](https://snapnotch.app/blog/scan-qr-code-on-mac-screen/)
+- [Dynamic Island for Mac](https://snapnotch.app/blog/dynamic-island-for-mac/)
+- [Music, a file tray, or a capture](https://snapnotch.app/blog/music-or-capture/)
+- [The Mac already takes the shot](https://snapnotch.app/blog/mac-already-screenshots/)
+- [Where a screenshot goes](https://snapnotch.app/blog/saved-to-desktop/)
+- [Tools in the notch panel](https://snapnotch.app/blog/tools/)
+- [Full-screen apps and the glow](https://snapnotch.app/blog/full-screen/)
+- [Keyboard shortcuts for the notch](https://snapnotch.app/blog/shortcuts/)
+- [Record the screen from the notch](https://snapnotch.app/blog/screen-recording/)
+- [Screenshots from the notch](https://snapnotch.app/blog/screenshots/)
+- [Open the panel from the notch](https://snapnotch.app/blog/open-the-panel/)
+- [The glow around the notch](https://snapnotch.app/blog/the-glow/)
+
+## Compare
+- [Snapnotch and NotchNook](https://snapnotch.app/compare/notchnook/)
+- [Snapnotch and Boring Notch](https://snapnotch.app/compare/boring-notch/)
+- [Snapnotch and Alcove](https://snapnotch.app/compare/alcove/)
+- [Snapnotch and Atoll](https://snapnotch.app/compare/atoll/)
+- [Snapnotch and CleanShot X](https://snapnotch.app/compare/cleanshot-x/)
+
+## Optional
+- [Privacy](https://snapnotch.app/privacy.html) · [Terms](https://snapnotch.app/terms.html) · [Your data](https://snapnotch.app/your-data.html)
+- [Sitemap](https://snapnotch.app/sitemap.xml)

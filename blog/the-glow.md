@@ -3,7 +3,7 @@
 The glow tracks distance. Farther away it is faint. Closer, it is brighter. It pulses amber when something needs approval and green when that thing is done.
 
 ## Brighter as you get closer
-Move the pointer toward the notch and a soft light shows up around it. The light is not a switch. It strengthens as the pointer closes in, so you can see that Notchy noticed you before the panel opens.
+Move the pointer toward the notch and a soft light shows up around it. The light is not a switch. It strengthens as the pointer closes in, so you can see that Snapnotch noticed you before the panel opens.
 
 On the home page preview, the line under the screen shows the glow as a percent. That number is only for the preview. The Mac app shows the light itself.
 

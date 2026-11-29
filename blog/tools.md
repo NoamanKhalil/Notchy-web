@@ -6,7 +6,7 @@ The tools row holds a focus timer, a drop shelf, copy text, Scan QR and a color 
 - Focus timer. The panel shows it as 25 minutes, and it counts down.
 - Drop shelf. A place to leave something for a moment.
 - Copy text. It reads type that is on the screen.
-- Scan QR. It reads a code that is on the screen.
+- Scan QR. It reads a code that is on the screen. /blog/scan-qr-code-on-mac-screen/ How to scan a QR code on the Mac screen.
 - Color picker. It reads the color under the pointer.
 - Keep awake. It keeps the Mac from sleeping.
 - World clock. Times in other places.
