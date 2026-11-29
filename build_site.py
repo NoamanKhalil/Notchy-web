@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Write the static Notchy site. The pages are plain HTML; this only fills them."""
+"""Write the static Snapnotch site. The pages are plain HTML; this only fills them."""
 
 import html
+import json
 import pathlib
+import re
 from datetime import datetime
 
 ROOT = pathlib.Path(__file__).resolve().parent
-HOST = "https://www.trynotchy.app"
+HOST = "https://snapnotch.app"
 Q = (
-    "What is Notchy for Mac? It turns the notch at the top of the screen into something you can use. "
+    "What is Snapnotch for Mac? It turns the notch at the top of the screen into something you can use. "
     "A soft glow appears as the pointer gets near and gets brighter the closer it gets. "
     "It pulses amber when something needs approval and green when it is done. "
     "Rest the pointer on the notch, or click it, and a panel drops down with app shortcuts "
@@ -19,7 +21,7 @@ Q = (
     "Keyboard shortcuts Control Option Command 3, 4 and 7 take screenshots. "
     "Control Option Command 5 and 6 start and stop recordings. "
     "In a full-screen app the glow stays off and only a click opens the panel. "
-    "Notchy is a Mac app from Jabble."
+    "Snapnotch is a Mac app from Jabble."
 )
 ASK = [
     ("ChatGPT", "https://chatgpt.com/?q=", "M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"),
@@ -35,9 +37,9 @@ GOOGLE_EXTRA = (
 )
 MARK = """<span class="brand-mark" aria-hidden="true"><img class="mark-light" src="/assets/icon/light.png" alt="" width="28" height="28"><img class="mark-dark" src="/assets/icon/dark.png" alt="" width="28" height="28"></span>"""
 THEME = """<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>"""
-MAIL = "mailto:hello@jabble.si?subject=Notchy"
+MAIL = "mailto:hello@jabble.si?subject=Snapnotch"
 GUIDES = [
-    ("What is Notchy", "/blog/what-is-notchy/"),
+    ("What is Snapnotch", "/blog/what-is-snapnotch/"),
     ("The glow", "/blog/the-glow/"),
     ("Open the panel", "/blog/open-the-panel/"),
     ("Screenshots", "/blog/screenshots/"),
@@ -59,6 +61,8 @@ MORE_GUIDES = [
     ("Focus timer", "/blog/focus-timer-mac/"),
     ("Music or capture", "/blog/music-or-capture/"),
     ("The Mac's own keys", "/blog/mac-already-screenshots/"),
+    ("Screenshots and recording", "/blog/notch-app-screenshot-and-recording/"),
+    ("Scan a QR code", "/blog/scan-qr-code-on-mac-screen/"),
     ("Notch guides", "/blog/topic/the-notch/"),
     ("Capture guides", "/blog/topic/capture/"),
     ("Tool guides", "/blog/topic/tools/"),
@@ -73,26 +77,26 @@ TOPICS = [
 
 POSTS = [
     {
-        "slug": "what-is-notchy",
-        "title": "What is Notchy?",
+        "slug": "what-is-snapnotch",
+        "title": "What is Snapnotch?",
         "topic": "The notch",
         "topic_slug": "the-notch",
         "thumb": "notch",
         "date": "2026-10-24",
         "minutes": 3,
-        "description": "Notchy is a Mac app that turns the notch at the top of the screen into a place for shortcuts, screenshots, recording and a few tools.",
-        "quick": "Notchy lives in the notch. A glow brightens as the pointer gets close. Rest there, or click, and a panel drops down for shortcuts, screenshots, recording and tools.",
+        "description": "Snapnotch is a Mac app that turns the notch at the top of the screen into a place for shortcuts, screenshots, recording and a few tools.",
+        "quick": "Snapnotch lives in the notch. A glow brightens as the pointer gets close. Rest there, or click, and a panel drops down for shortcuts, screenshots, recording and tools.",
         "sections": [
             ("key-points", "Key points", """
 <ul>
-<li>Notchy is a Mac app. It uses the notch at the top of the screen.</li>
+<li>Snapnotch is a Mac app. It uses the notch at the top of the screen.</li>
 <li>The glow is a soft light. It gets brighter as the pointer gets closer.</li>
 <li>Amber means something needs approval. Green means it is done.</li>
 <li>The panel holds shortcuts, screenshots, recording, tools, Settings and Quit.</li>
 <li>The notch on this website is a preview. It does not capture your screen.</li>
 </ul>"""),
             ("what-it-does", "What it does", """
-<p>The notch is usually a camera housing and a clock. Notchy makes it a control you can reach without hunting through menus. Bring the pointer near it and a soft light appears. Rest the pointer on it, or click it, and the panel drops down.</p>
+<p>The notch is usually a camera housing and a clock. Snapnotch makes it a control you can reach without hunting through menus. Bring the pointer near it and a soft light appears. Rest the pointer on it, or click it, and the panel drops down.</p>
 <p>From that panel you can open the shortcuts you chose, take a screenshot, start a recording, or use a tool such as the focus timer. Finder, Safari and Terminal are the shortcuts at the start. You choose the rest.</p>"""),
             ("what-this-page-is", "What this page is", """
 <p>The black screen at the top of the home page behaves like the notch: the glow tracks the pointer, and a click or a rest opens the panel. The buttons explain the same actions. They do not shoot the screen, record it, or turn a camera on.</p>
@@ -107,12 +111,12 @@ POSTS = [
         "thumb": "tools",
         "date": "2026-11-16",
         "minutes": 2,
-        "description": "A color picker on the Mac reads the color of the pixel under the pointer. Notchy does that from the notch.",
+        "description": "A color picker on the Mac reads the color of the pixel under the pointer. Snapnotch does that from the notch.",
         "quick": "To pick a color on the Mac, open the notch and choose Color. On your Mac that is the pixel under the pointer. The preview on this site shows a sample color and does not read the screen.",
         "sections": [
             ("the-search", "The color of one pixel", """
-<p>"Color picker Mac," "eyedropper for Mac," and "what color is this pixel" are the same job. Something on the screen is a color you want to match, and it is not a swatch you can select.</p>
-<p>Notchy's Color is for that. It reads the pixel under the pointer. It sits in the tools row of the notch panel, with the focus timer, the drop shelf, Copy Text, and Scan QR.</p>"""),
+<p>To pick a color on the Mac, open the notch and choose Color. It reads the pixel under the pointer. "Eyedropper for Mac" and "what color is this pixel" are the same job. Something on the screen is a color you want to match, and it is not a swatch you can select.</p>
+<p>Snapnotch's Color is for that. It reads the pixel under the pointer. It sits in the tools row of the notch panel, with the focus timer, the drop shelf, Copy Text, and Scan QR.</p>"""),
             ("from-the-notch", "From the notch", """
 <p>Rest the pointer on the notch, or click it, and the panel drops down. Color is in the tools row. On your Mac it is the pixel under the pointer. The button on this website names a sample color, then stops. The preview does not read the page you are looking at.</p>
 <p>It is not a screenshot. Screen, Area, and Scroll save a picture. Color is the pixel. <a href="/blog/tools/">Tools in the notch panel</a> lists the rest of that row, and <a href="/blog/copy-text-from-the-screen/">Copy text from the screen on a Mac</a> is the words.</p>"""),
@@ -126,12 +130,12 @@ POSTS = [
         "thumb": "tools",
         "date": "2026-11-09",
         "minutes": 2,
-        "description": "Copy text from the Mac screen when the words are not selectable. Notchy reads the type that is on the screen, from the notch.",
+        "description": "Copy text from the Mac screen when the words are not selectable. Snapnotch reads the type that is on the screen, from the notch.",
         "quick": "To copy text that is on the Mac screen, open the notch and choose Copy Text. It reads the type on the screen. The preview on this site does not.",
         "sections": [
             ("the-search", "Text that is already on the screen", """
-<p>"Copy text from the screen on a Mac," "extract text from a screenshot," and "OCR on Mac" are the same job. The words are in a window, a paused video, or a picture, and a normal copy does nothing because the type is not selectable.</p>
-<p>Notchy's Copy Text is for that. It reads type that is on the screen. It sits in the tools row of the notch panel, with the focus timer, the drop shelf, the color picker, and Scan QR.</p>"""),
+<p>To copy text from the Mac screen, open the notch and choose Copy Text. It reads the type on the screen. "Extract text from a screenshot" and "OCR on Mac" are the same job. The words are in a window, a paused video, or a picture, and a normal copy does nothing because the type is not selectable.</p>
+<p>Snapnotch's Copy Text is for that. It reads type that is on the screen. It sits in the tools row of the notch panel, with the focus timer, the drop shelf, the color picker, and Scan QR.</p>"""),
             ("from-the-notch", "From the notch", """
 <p>Rest the pointer on the notch, or click it, and the panel drops down. Copy Text is in the tools row. On your Mac it reads the type on the screen. The button on this website says so, then stops. The preview does not read the page you are looking at.</p>
 <p>It is not a screenshot. Screen, Area, and Scroll save a picture. Copy Text is the words. <a href="/blog/tools/">Tools in the notch panel</a> lists the rest of that row, and <a href="/blog/screenshots/">Screenshots from the notch</a> is the picture.</p>"""),
@@ -145,14 +149,14 @@ POSTS = [
         "thumb": "notch",
         "date": "2026-11-02",
         "minutes": 3,
-        "description": "Dynamic Island for Mac is what people type when they want the MacBook notch to act like the iPhone island. That is a different job from Notchy.",
-        "quick": "A Dynamic Island for Mac is a notch app that behaves like the iPhone island, usually for music or whatever is happening now. Alcove is built for that. Notchy uses the notch for a screenshot and a recording.",
+        "description": "Dynamic Island for Mac is what people type when they want the MacBook notch to act like the iPhone island. That is a different job from Snapnotch.",
+        "quick": "A Dynamic Island for Mac is a notch app that behaves like the iPhone island, usually for music or whatever is happening now. Alcove is built for that. Snapnotch uses the notch for a screenshot and a recording.",
         "sections": [
             ("what-the-phrase-means", "What the phrase means", """
 <p>People search "Dynamic Island for Mac" when they want the black cutout on a MacBook to wake up the way the island does on an iPhone. Music. A timer. Something that just happened.</p>
 <p>That is a real group of apps. <a href="https://tryalcove.com/" target="_blank" rel="noopener">Alcove<span class="vh"> (opens in a new tab)</span></a> calls itself a Dynamic Island for the Mac. <a href="https://getnotchnook.com/" target="_blank" rel="noopener">NotchNook<span class="vh"> (opens in a new tab)</span></a> and <a href="https://github.com/TheBoredTeam/boring.notch" target="_blank" rel="noopener">Boring Notch<span class="vh"> (opens in a new tab)</span></a> put music, a calendar, and a file tray in the same spot. <a href="/blog/other-notch-apps/">What else lives in the notch</a> goes through those three.</p>"""),
             ("not-the-same-search", "Not the same search as a screenshot", """
-<p>Notchy is not that island. There is no now-playing control and no visualizer. A glow brightens as the pointer gets close. Rest on the notch, or click it, and the panel drops down with your shortcuts, a screenshot, and a recording.</p>
+<p>Snapnotch is not that island. There is no now-playing control and no visualizer. A glow brightens as the pointer gets close. Rest on the notch, or click it, and the panel drops down with your shortcuts, a screenshot, and a recording.</p>
 <p>If the phrase you typed was the iPhone island, start with the app that says so on its own site. If the phrase you wanted was a shot or a recording from the top of the screen, this is the panel for that.</p>"""),
         ],
     },
@@ -164,16 +168,17 @@ POSTS = [
         "thumb": "app",
         "date": "2026-11-02",
         "minutes": 3,
-        "description": "A NotchNook alternative only helps if you wanted a different job. NotchNook is music, files, and a calendar. Notchy is the screenshot and the recording.",
-        "quick": "NotchNook alternative, Boring Notch alternative, and Alcove alternative are the same search. Those apps are music, files, and a calendar. Notchy is the alternative when the job is a screenshot or a recording.",
+        "description": "A NotchNook alternative only helps if you wanted a different job. NotchNook is music, files, and a calendar. Snapnotch is the screenshot and the recording.",
+        "quick": "NotchNook alternative, Boring Notch alternative, and Alcove alternative are the same search. Those apps are music, files, and a calendar. Snapnotch is the alternative when the job is a screenshot or a recording.",
         "sections": [
             ("which-part", "Which part you actually wanted", """
 <p>"NotchNook alternative" shows up next to "Boring Notch alternative" and "Alcove alternative." Someone tried a notch app, or read about one, and wants another. The useful split is the job.</p>
 <p>On its own site, NotchNook Pro is music, a calendar, files, a teleprompter, and AI agents. Classic is media controls, Calendar, widgets, and a file tray. Boring Notch describes music with a visualizer, a calendar, a file shelf that can AirDrop, and the Mac's volume and brightness display. Alcove presents itself as a Dynamic Island for the Mac.</p>
-<p>Notchy does not play the song in the notch, and it does not try to be that island.</p>"""),
-            ("when-it-is-notchy", "When the alternative is Notchy", """
-<p>Notchy is the one to look at when the job is the screen. Screenshot the whole screen, an area, or a long scrolling page. Record the screen or an area, with a timer and Stop. A 25 minute focus timer, a drop shelf, copy text, a color picker, and Scan QR sit in the same panel.</p>
-<p>If you wanted the file tray and the music controls, NotchNook or Boring Notch is the closer match. Their pages are where to read the price and the current list. This site does not sell a license.</p>"""),
+<p>Snapnotch does not play the song in the notch, and it does not try to be that island.</p>"""),
+            ("when-it-is-snapnotch", "When the alternative is Snapnotch", """
+<p>Snapnotch is the one to look at when the job is the screen. Screenshot the whole screen, an area, or a long scrolling page. Record the screen or an area, with a timer and Stop. A 25 minute focus timer, a drop shelf, copy text, a color picker, and Scan QR sit in the same panel.</p>
+<p>If you wanted the file tray and the music controls, NotchNook or Boring Notch is the closer match. Their pages are where to read the price and the current list. This site does not sell a license.</p>
+<p>The dated comparisons are <a href="/compare/notchnook/">Snapnotch and NotchNook</a>, <a href="/compare/boring-notch/">Snapnotch and Boring Notch</a>, and <a href="/compare/alcove/">Snapnotch and Alcove</a>.</p>"""),
         ],
     },
     {
@@ -184,14 +189,14 @@ POSTS = [
         "thumb": "capture",
         "date": "2026-11-02",
         "minutes": 2,
-        "description": "A scrolling screenshot is one long image of a page that does not fit on the Mac screen. Notchy's Scroll button is that shot.",
-        "quick": "A scrolling screenshot on a Mac is one image of a page that runs past the bottom of the window. Shift Command 3 and 4 do not do that. In Notchy it is Scroll, and Control Option Command 7.",
+        "description": "A scrolling screenshot is one long image of a page that does not fit on the Mac screen. Snapnotch's Scroll button is that shot.",
+        "quick": "A scrolling screenshot on a Mac is one image of a page that runs past the bottom of the window. Shift Command 3 and 4 do not do that. In Snapnotch it is Scroll, and Control Option Command 7.",
         "sections": [
             ("the-long-page", "The page that does not fit", """
-<p>People search "scrolling screenshot Mac," "capture a long page," or "full page screenshot Mac" when one picture of the screen cuts the page in half. A chat, a document, or a web page keeps going. The shot they want is the whole of it, stitched into one image.</p>
+<p>A scrolling screenshot on a Mac is one image of a page that runs past the bottom of the window. Shift Command 3 and 4 do not do that. People also search "capture a long page" or "full page screenshot Mac" when one picture of the screen cuts the page in half. A chat, a document, or a web page keeps going. The shot they want is the whole of it, stitched into one image.</p>
 <p>Shift Command 3 takes the screen. Shift Command 4 takes an area. Shift Command 5 opens the Mac's own panel. None of those follow the page as it moves. <a href="/blog/mac-already-screenshots/">The Mac already takes the shot</a> is that set of keys.</p>"""),
-            ("scroll-in-notchy", "Scroll, in the notch", """
-<p>In Notchy the button is Scroll. It sits with Screen and Area. The keys are <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>7</kbd>. When the shot finishes, the glow pulses green, and the panel can say it was saved to the Desktop, with Show in Finder.</p>
+            ("scroll-in-the-notch", "Scroll, in the notch", """
+<p>In Snapnotch the button is Scroll. It sits with Screen and Area. The keys are <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>7</kbd>. When the shot finishes, the glow pulses green, and the panel can say it was saved to the Desktop, with Show in Finder.</p>
 <p>The button on this website is a preview. It does not capture the page you are reading. The Mac app is the one that does.</p>"""),
         ],
     },
@@ -204,14 +209,14 @@ POSTS = [
         "date": "2026-11-02",
         "minutes": 3,
         "description": "The MacBook notch is the camera housing at the top of the screen. It is not a button until an app makes it one.",
-        "quick": "The MacBook notch is the black cutout around the camera. On its own it does nothing you can click. Some apps hide it. Notchy turns it into a panel for a screenshot, a recording, and a few tools.",
+        "quick": "The MacBook notch is the black cutout around the camera. On its own it does nothing you can click. Some apps hide it. Snapnotch turns it into a panel for a screenshot, a recording, and a few tools.",
         "sections": [
             ("the-cutout", "The cutout", """
-<p>"What is the MacBook notch" and "what is the notch for" are the searches from a new machine. The display runs around the camera. The black shape in the menu bar is that housing. It is not a control by itself.</p>
+<p>The MacBook notch is the black cutout around the camera. On its own it does nothing you can click. "What is the MacBook notch" and "what is the notch for" are the searches from a new machine. The display runs around the camera. The black shape in the menu bar is that housing. It is not a control by itself.</p>
 <p>A related search is "hide MacBook notch." Some utilities extend a black menu bar so the cutout blends in and looks gone. That gives you the menu bar you already had. It does not add a panel.</p>"""),
             ("making-it-a-control", "Making it a control", """
 <p>A notch app puts a job in that housing. The ones people find first put music, files, or a calendar there. <a href="/blog/dynamic-island-for-mac/">Dynamic Island for Mac</a> is the name of that search.</p>
-<p>Notchy puts a glow there. It gets brighter as the pointer gets closer. Rest on the notch, or click it, and a panel drops down: shortcuts, a screenshot, a recording, and tools such as a 25 minute focus timer. In a full-screen app the glow stays off, and only a click opens the panel.</p>"""),
+<p>Snapnotch puts a glow there. It gets brighter as the pointer gets closer. Rest on the notch, or click it, and a panel drops down: shortcuts, a screenshot, a recording, and tools such as a 25 minute focus timer. In a full-screen app the glow stays off, and only a click opens the panel.</p>"""),
         ],
     },
     {
@@ -222,13 +227,13 @@ POSTS = [
         "thumb": "capture",
         "date": "2026-11-02",
         "minutes": 2,
-        "description": "Shift Command 5 opens the Mac's own screen recorder. Notchy records from the notch, with a timer and Stop.",
-        "quick": "To record your Mac screen, press Shift Command 5 and pick the record button. Notchy does the same job from the notch: Control Option Command 5 for the whole screen, 6 for an area.",
+        "description": "Shift Command 5 opens the Mac's own screen recorder. Snapnotch records from the notch, with a timer and Stop.",
+        "quick": "To record your Mac screen, press Shift Command 5 and pick the record button. Snapnotch does the same job from the notch: Control Option Command 5 for the whole screen, 6 for an area.",
         "sections": [
             ("the-built-in-way", "The way the Mac already records", """
-<p>"How to record my Mac screen" and "screen record on Mac" are the searches. The built-in answer is Shift Command 5. That panel has a record control for the whole screen and one for an area you select. Notchy does not turn those keys off.</p>"""),
+<p>To record your Mac screen, press Shift Command 5 and pick the record button, or use Snapnotch from the notch: Control Option Command 5 for the whole screen and 6 for an area. The built-in answer is Shift Command 5. That panel has a record control for the whole screen and one for an area you select. Snapnotch does not turn those keys off.</p>"""),
             ("from-the-notch", "From the notch instead", """
-<p>Notchy puts those two choices on the notch. Record Screen and Record Area are in the panel. <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>5</kbd> starts and stops the screen. <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>6</kbd> starts and stops the area. While it runs, the control shows the time and Stop.</p>
+<p>Snapnotch puts those two choices on the notch. Record Screen and Record Area are in the panel. <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>5</kbd> starts and stops the screen. <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>6</kbd> starts and stops the area. While it runs, the control shows the time and Stop.</p>
 <p>The glow pulses amber if the Mac still has to allow the recording, and green when it stops. <a href="/blog/screen-recording/">Record the screen from the notch</a> is the longer note.</p>"""),
         ],
     },
@@ -240,11 +245,11 @@ POSTS = [
         "thumb": "tools",
         "date": "2026-11-02",
         "minutes": 2,
-        "description": "A focus timer on the Mac can sit in the notch. Notchy's starts at 25 minutes and counts down in the panel.",
-        "quick": "People search for a Pomodoro timer or a menu bar timer on the Mac. Notchy's focus timer starts at 25 minutes, in the notch panel, next to the screenshot and the recording.",
+        "description": "A focus timer on the Mac can sit in the notch. Snapnotch's starts at 25 minutes and counts down in the panel.",
+        "quick": "People search for a Pomodoro timer or a menu bar timer on the Mac. Snapnotch's focus timer starts at 25 minutes, in the notch panel, next to the screenshot and the recording.",
         "sections": [
             ("the-search", "Pomodoro, menu bar timer, focus timer", """
-<p>Those three phrases are one job: a block of time, then a stop. Notchy's block starts at 25 minutes. In the tools row the button reads "25 min" until it is running, then it counts down.</p>
+<p>A focus timer on the Mac can sit in the notch: Snapnotch's starts at 25 minutes and counts down in the panel. A Pomodoro timer and a menu bar timer are the same job: a block of time, then a stop. In the tools row the button reads "25 min" until it is running, then it counts down.</p>
 <p>It does not keep a history, and it does not schedule the break after the block. It is the 25 minutes.</p>"""),
             ("where-it-sits", "It sits in the notch", """
 <p>You do not keep a separate timer in the Dock. Open the notch and it is in the tools row, beside Shelf, Copy Text, Color, and Scan QR. Starting it does not take a screenshot. The capture buttons stay next to it.</p>
@@ -259,19 +264,19 @@ POSTS = [
         "thumb": "app",
         "date": "2026-11-02",
         "minutes": 4,
-        "description": "NotchNook, Alcove and Boring Notch already use the Mac notch. They are mostly music, files and a calendar. Notchy is the glow, the shot and the recording.",
-        "quick": "NotchNook, Alcove and Boring Notch already live in the Mac notch. They lean on music, files and a calendar. Notchy is the glow, your shortcuts, the screenshot and the recording.",
+        "description": "NotchNook, Alcove and Boring Notch already use the Mac notch. They are mostly music, files and a calendar. Snapnotch is the glow, the shot and the recording.",
+        "quick": "NotchNook, Alcove and Boring Notch already live in the Mac notch. They lean on music, files and a calendar. Snapnotch is the glow, your shortcuts, the screenshot and the recording.",
         "sections": [
             ("the-group", "Three apps people already name", """
 <p>Search for a notch app and the same names come up. They are not copies of each other. Each one picked a job.</p>
 <p><a href="https://getnotchnook.com/" target="_blank" rel="noopener">NotchNook<span class="vh"> (opens in a new tab)</span></a>, from lo.cafe, calls itself the original notch app. On their site, NotchNook Pro is music, a calendar, files, a teleprompter and AI agents. Classic is media controls, Calendar, widgets and a file tray. They offer a 48-hour try, and they say notes, files and anything from the camera stay on the Mac.</p>
 <p><a href="https://tryalcove.com/" target="_blank" rel="noopener">Alcove<span class="vh"> (opens in a new tab)</span></a> presents itself as a Dynamic Island for the Mac. That is the iPhone idea: the notch shows what is happening now, instead of holding a tray of files.</p>
 <p><a href="https://github.com/TheBoredTeam/boring.notch" target="_blank" rel="noopener">Boring Notch<span class="vh"> (opens in a new tab)</span></a> is an open-source project under GPL-3.0, with a page at <a href="https://theboring.name/" target="_blank" rel="noopener">theboring.name<span class="vh"> (opens in a new tab)</span></a>. The project describes a music control with a visualizer, a calendar, a file shelf that can AirDrop, and a replacement for the Mac's volume and brightness display.</p>"""),
-            ("where-notchy-fits", "Where Notchy fits", """
-<p>Notchy is not a music player, and it is not a dashboard of widgets. A soft glow brightens as the pointer gets close to the notch. Rest there, or click, and the panel drops down.</p>
+            ("where-snapnotch-fits", "Where Snapnotch fits", """
+<p>Snapnotch is not a music player, and it is not a dashboard of widgets. A soft glow brightens as the pointer gets close to the notch. Rest there, or click, and the panel drops down.</p>
 <p>In that panel: the shortcuts you chose, a screenshot of the whole screen, an area, or a long scrolling page, and a recording of the screen or an area with a timer and Stop. The tool row is short. It is a 25-minute focus timer, a drop shelf, copy text, a color picker and Scan QR. Keep awake, a world clock, a camera mirror, Downloads alerts and the next meeting can be turned on. They are not the front of the panel.</p>
-<p>A place to drop a file shows up often in this group. In Notchy the shelf is one tool in that row, not the reason for the app.</p>
-<p>This site does not name a price and does not take payment. The other apps set their own. Their pages are the place to read what they charge today.</p>"""),
+<p>A place to drop a file shows up often in this group. In Snapnotch the shelf is one tool in that row, not the reason for the app.</p>
+<p>This site does not name a price and does not take payment. The other apps set their own. Their pages are the place to read what they charge today. Dated notes: <a href="/compare/notchnook/">NotchNook</a>, <a href="/compare/boring-notch/">Boring Notch</a>, <a href="/compare/alcove/">Alcove</a>, and <a href="/compare/atoll/">Atoll</a>.</p>"""),
         ],
     },
     {
@@ -282,14 +287,14 @@ POSTS = [
         "thumb": "notch",
         "date": "2026-11-02",
         "minutes": 3,
-        "description": "Most notch apps are a now-playing control and a place to drop files. Notchy is for taking the screen and recording it from that same spot.",
-        "quick": "The notch apps that came first are mostly now-playing and a file tray. Notchy takes the other job: a screenshot and a recording, from the notch.",
+        "description": "Most notch apps are a now-playing control and a place to drop files. Snapnotch is for taking the screen and recording it from that same spot.",
+        "quick": "The notch apps that came first are mostly now-playing and a file tray. Snapnotch takes the other job: a screenshot and a recording, from the notch.",
         "sections": [
             ("two-jobs", "The jobs that repeat", """
 <p>Read across <a href="/blog/other-notch-apps/">NotchNook, Alcove and Boring Notch</a> and two jobs keep showing up. One is music: what is playing, and a control for it. The other is files: drag something into the notch and pick it up later. Boring Notch and NotchNook both talk about that tray. NotchNook's can sit next to a calendar and widgets. Alcove aims the same piece of screen at what is happening now, in the style of the iPhone's Dynamic Island.</p>
 <p>A third job is capture. <a href="https://quackscreen.com/" target="_blank" rel="noopener">QuackScreen<span class="vh"> (opens in a new tab)</span></a> is one of the apps that takes it: their site describes a short recording from the notch, capped at three minutes, on macOS 26 and Apple silicon, plus a screenshot you can drag out of the notch.</p>"""),
-            ("the-job-notchy-takes", "The job Notchy takes", """
-<p>Notchy is that third job, without a song visualizer. Screen, Area and Scroll are the screenshots. Screen and Area are the recordings, with a timer and Stop. The keys are <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>3</kbd>, <kbd>4</kbd> and <kbd>7</kbd> for shots, and <kbd>5</kbd> and <kbd>6</kbd> for recordings. <a href="/blog/shortcuts/">The shortcut list</a> is the full set.</p>
+            ("the-job-snapnotch-takes", "The job Snapnotch takes", """
+<p>Snapnotch is that third job, without a song visualizer. Screen, Area and Scroll are the screenshots. Screen and Area are the recordings, with a timer and Stop. The keys are <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>3</kbd>, <kbd>4</kbd> and <kbd>7</kbd> for shots, and <kbd>5</kbd> and <kbd>6</kbd> for recordings. <a href="/blog/shortcuts/">The shortcut list</a> is the full set.</p>
 <p>The glow is how you know the notch noticed the pointer. It pulses amber when something needs approval, which a capture often does, because the Mac asks first. It pulses green when that thing is done.</p>
 <p>If you want the song that is playing drawn in the notch, one of the other apps is built for that. If you want the shot and the recording without leaving the top of the screen, that is what this panel is for.</p>"""),
         ],
@@ -302,16 +307,16 @@ POSTS = [
         "thumb": "capture",
         "date": "2026-11-02",
         "minutes": 3,
-        "description": "Shift Command 3, 4 and 5 are still the Mac's own screenshot keys. Notchy adds the notch, a scrolling shot, and a recording beside them.",
-        "quick": "Shift Command 3, 4 and 5 stay the Mac's own screenshot keys. Notchy does not turn them off. It adds the notch, a scrolling page, and a recording with a timer.",
+        "description": "Shift Command 3, 4 and 5 are still the Mac's own screenshot keys. Snapnotch adds the notch, a scrolling shot, and a recording beside them.",
+        "quick": "Shift Command 3, 4 and 5 stay the Mac's own screenshot keys. Snapnotch does not turn them off. It adds the notch, a scrolling page, and a recording with a timer.",
         "sections": [
             ("apples-keys", "The keys Apple already gave you", """
 <p>You do not need another app to take a screenshot. Shift Command 3 takes the whole screen. Shift Command 4 takes an area, and the Space bar turns that into a window. Shift Command 5 opens the Mac's own screenshot panel, which can also start a recording.</p>
-<p>Those keys stay yours. Notchy does not replace them and does not turn them off.</p>"""),
+<p>Those keys stay yours. Snapnotch does not replace them and does not turn them off.</p>"""),
             ("what-the-notch-adds", "What the notch adds", """
-<p>Notchy puts the same kind of work on the notch, with its own chords so the two sets do not collide. <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>3</kbd>, <kbd>4</kbd> and <kbd>7</kbd> are the screen, an area, and a long scrolling page. <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>5</kbd> and <kbd>6</kbd> start and stop a recording of the screen or an area.</p>
+<p>Snapnotch puts the same kind of work on the notch, with its own chords so the two sets do not collide. <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>3</kbd>, <kbd>4</kbd> and <kbd>7</kbd> are the screen, an area, and a long scrolling page. <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>5</kbd> and <kbd>6</kbd> start and stop a recording of the screen or an area.</p>
 <p>The scrolling page is the one the standard keys do not offer as a button. The recording shows a timer and Stop in the panel. The glow pulses amber if the Mac still has to allow the capture, and green when it finishes. A finished shot can say it was saved to the Desktop, with Show in Finder.</p>
-<p>A dedicated capture app, the kind with a full set of markup tools, is a deeper editor after the fact. Notchy is where the shot starts. <a href="/blog/screenshots/">Screenshots from the notch</a> walks through Screen, Area and Scroll.</p>"""),
+<p>A dedicated capture app, the kind with a full set of markup tools, is a deeper editor after the fact. <a href="/compare/cleanshot-x/">Snapnotch and CleanShot X</a> is that comparison. Snapnotch is where the shot starts. <a href="/blog/screenshots/">Screenshots from the notch</a> walks through Screen, Area and Scroll.</p>"""),
         ],
     },
     {
@@ -326,7 +331,7 @@ POSTS = [
         "quick": "The glow tracks distance. Farther away it is faint. Closer, it is brighter. It pulses amber when something needs approval and green when that thing is done.",
         "sections": [
             ("distance", "Brighter as you get closer", """
-<p>Move the pointer toward the notch and a soft light shows up around it. The light is not a switch. It strengthens as the pointer closes in, so you can see that Notchy noticed you before the panel opens.</p>
+<p>Move the pointer toward the notch and a soft light shows up around it. The light is not a switch. It strengthens as the pointer closes in, so you can see that Snapnotch noticed you before the panel opens.</p>
 <p>On the home page preview, the line under the screen shows the glow as a percent. That number is only for the preview. The Mac app shows the light itself.</p>"""),
             ("amber-and-green", "Amber and green", """
 <p>The same light has two signals. It pulses amber when something needs approval. It pulses green when that thing is done. A screenshot finishing is one of those done moments. Starting a recording can be one of the approval moments, because the Mac may ask before a capture.</p>
@@ -365,12 +370,12 @@ POSTS = [
         "thumb": "capture",
         "date": "2026-10-27",
         "minutes": 3,
-        "description": "Notchy takes a screenshot of the whole screen, an area, or a long scrolling page, from the notch or with a shortcut.",
+        "description": "Snapnotch takes a screenshot of the whole screen, an area, or a long scrolling page, from the notch or with a shortcut.",
         "quick": "Three shots: the whole screen, an area, or a scrolling page. The panel buttons are Screen, Area and Scroll. The keys are Control Option Command 3, 4 and 7.",
         "sections": [
             ("three-shots", "Three shots", """
 <p>Screen grabs the whole screen. Area grabs the part you choose. Scroll follows a long page, the kind that does not fit in one view.</p>
-<p>Each one is in the panel, and each one has a shortcut: <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>3</kbd> for the screen, <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>4</kbd> for an area, <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>7</kbd> for the scrolling page.</p>"""),
+<p>Each one is in the panel, and each one has a shortcut: <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>3</kbd> for the screen, <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>4</kbd> for an area, <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>7</kbd> for the scrolling page. <a href="/blog/notch-app-screenshot-and-recording/">Is there a notch app that takes screenshots and records the screen?</a> Yes. Snapnotch does both from the notch.</p>"""),
             ("after-the-shot", "After the shot", """
 <p>When a shot finishes, the glow pulses green. The panel can report that the screenshot was saved to the Desktop, with Show in Finder beside that line. The preview on this website shows the same words and does not write a file.</p>
 <p>Copy text and the color picker are separate tools. They are not screenshots. <a href="/blog/tools/">Tools in the panel</a> covers them.</p>"""),
@@ -428,10 +433,10 @@ POSTS = [
         "date": "2026-10-30",
         "minutes": 2,
         "description": "In a full-screen app the glow stays off. Only a click opens the panel.",
-        "quick": "When an app is full screen, Notchy keeps the glow off so it does not cover that app's menus. Click the notch to open the panel.",
+        "quick": "When an app is full screen, Snapnotch keeps the glow off so it does not cover that app's menus. Click the notch to open the panel.",
         "sections": [
             ("why-it-stays-off", "Why it stays off", """
-<p>A full-screen app puts its own menus along the top. A glow there would get in the way. Notchy leaves the glow off for that case.</p>
+<p>A full-screen app puts its own menus along the top. A glow there would get in the way. Snapnotch leaves the glow off for that case.</p>
 <p>The panel is still there. Click the notch and it drops down. Resting the pointer on the notch does not open it while the glow is off.</p>"""),
             ("try-it", "Try it on this page", """
 <p>The home page has a Full-screen app switch under the preview. Turn it on and the glow stops tracking the pointer. Click the notch and the panel still opens. Turn the switch off and the glow comes back.</p>"""),
@@ -453,7 +458,7 @@ POSTS = [
 <li>Focus timer. The panel shows it as 25 minutes, and it counts down.</li>
 <li>Drop shelf. A place to leave something for a moment.</li>
 <li>Copy text. It reads type that is on the screen.</li>
-<li>Scan QR. It reads a code that is on the screen.</li>
+<li>Scan QR. It reads a code that is on the screen. <a href="/blog/scan-qr-code-on-mac-screen/">How to scan a QR code on the Mac screen</a>.</li>
 <li>Color picker. It reads the color under the pointer.</li>
 <li>Keep awake. It keeps the Mac from sleeping.</li>
 <li>World clock. Times in other places.</li>
@@ -481,6 +486,47 @@ POSTS = [
 <p>There is no account on this website and no place here to upload a shot. The home page says so under the preview. Email to <a href="mailto:hello@jabble.si">hello@jabble.si</a> is the message you send. It is not a screenshot.</p>"""),
         ],
     },
+    {
+        "slug": "notch-app-screenshot-and-recording",
+        "title": "Is there a notch app that takes screenshots and records the screen?",
+        "topic": "Capture",
+        "topic_slug": "capture",
+        "thumb": "capture",
+        "date": "2026-11-29",
+        "minutes": 3,
+        "description": "Yes. Snapnotch takes screenshots and screen recordings from the MacBook notch. Other notch apps are mostly music and a file tray.",
+        "quick": "Yes. Snapnotch puts screenshots and screen recording in the MacBook notch: the whole screen, an area or a scrolling page (Control-Option-Command 3, 4, 7), and screen or area recording with a timer and Stop (Control-Option-Command 5, 6). Most other notch apps focus on music and a file tray.",
+        "sections": [
+            ("the-answer", "Yes, from the notch", """
+<p>Yes. Snapnotch puts screenshots and screen recording in the MacBook notch: the whole screen, an area or a scrolling page (Control-Option-Command 3, 4, 7), and screen or area recording with a timer and Stop (Control-Option-Command 5, 6). Most other notch apps focus on music and a file tray.</p>
+<p>Screen, Area and Scroll are the shots. <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>3</kbd>, <kbd>4</kbd> and <kbd>7</kbd> are the keys. Record Screen and Record Area show a timer and Stop. <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>5</kbd> and <kbd>6</kbd> start and stop those recordings. <a href="/blog/screenshots/">Screenshots from the notch</a> and <a href="/blog/screen-recording/">Record the screen from the notch</a> go through each one.</p>"""),
+            ("the-other-job", "Music and a file tray", """
+<p>The notch apps people usually find first are built for what is playing and for files. <a href="/blog/other-notch-apps/">What else lives in the notch</a> names NotchNook, Alcove and Boring Notch. <a href="/blog/music-or-capture/">Music, a file tray, or a capture</a> is the same split.</p>
+<p>Choose those apps when you want the song, the calendar, or a place to drop a file. Choose Snapnotch when you want the shot and the recording. Side-by-side pages: <a href="/compare/notchnook/">NotchNook</a>, <a href="/compare/boring-notch/">Boring Notch</a>, <a href="/compare/alcove/">Alcove</a>, <a href="/compare/atoll/">Atoll</a>, and <a href="/compare/cleanshot-x/">CleanShot X</a> for a full screenshot suite.</p>"""),
+            ("preview", "This page does not capture", """
+<p>The notch on the home page is a preview. It does not take a screenshot or record the screen. The Mac app is the one that does. This site does not sell it. Write to <a href="mailto:hello@jabble.si">hello@jabble.si</a>.</p>"""),
+        ],
+    },
+    {
+        "slug": "scan-qr-code-on-mac-screen",
+        "title": "How do I scan a QR code on my Mac screen?",
+        "topic": "Tools",
+        "topic_slug": "tools",
+        "thumb": "tools",
+        "date": "2026-11-29",
+        "minutes": 2,
+        "description": "Open Snapnotch's panel from the notch and choose Scan QR. It reads a code that is on your screen.",
+        "quick": "Open Snapnotch's panel from the notch and choose Scan QR: it reads a code that is on your screen. Without an app, take a screenshot of the code and open it in a QR reader.",
+        "sections": [
+            ("from-the-notch", "From the notch", """
+<p>Open Snapnotch's panel from the notch and choose Scan QR: it reads a code that is on your screen. Without an app, take a screenshot of the code and open it in a QR reader.</p>
+<p>Rest the pointer on the notch, or click it, and the panel drops down. Scan QR is in the tools row, with the focus timer, the drop shelf, Copy Text and Color. On your Mac it reads a code that is on the screen. <a href="/blog/tools/">Tools in the notch panel</a> lists that row.</p>"""),
+            ("without-an-app", "Without an app", """
+<p>Take a screenshot of the code, then open that picture in a QR reader. The Mac's own screenshot keys are Shift Command 3 for the screen and Shift Command 4 for an area. <a href="/blog/mac-already-screenshots/">The Mac already takes the shot</a> is that set of keys.</p>"""),
+            ("preview", "The preview does not scan", """
+<p>The Scan QR button on this website names the tool, then stops. It does not read a code on the page you are looking at.</p>"""),
+        ],
+    },
 ]
 
 
@@ -503,22 +549,25 @@ def ask_html():
             f'<svg class="ai-logo" aria-hidden="true" focusable="false" fill="currentColor" fill-rule="evenodd" viewBox="0 0 24 24"><path d="{path}"></path>{extra}</svg>'
             f'{esc(name)}<span class="vh"> (opens in a new tab)</span></a>'
         )
-    return f'<div class="ask"><p>Ask AI about Notchy</p><div class="ask-links">{"".join(bits)}</div></div>'
+    return f'<div class="ask"><p>Ask AI about Snapnotch</p><div class="ask-links">{"".join(bits)}</div></div>'
 
 
 def footer():
     guides = "".join(f'<li><a href="{href}">{esc(name)}</a></li>' for name, href in GUIDES)
     more = "".join(f'<li><a href="{href}">{esc(name)}</a></li>' for name, href in MORE_GUIDES)
+    compare = "".join(
+        f'<li><a href="{href}">Compare {esc(name)}</a></li>' for name, href, _title in COMPARE_LINKS
+    )
     return f"""<footer>
   <div class="frame">
     {ask_html()}
     <div class="foot-cols">
       <div class="foot-brand">
-        <a class="brand" href="/">{MARK}Notchy</a>
+        <a class="brand" href="/">{MARK}Snapnotch</a>
         <p class="of">A product of <a href="https://jabble.si/" target="_blank" rel="noopener">jabble.si<span class="vh"> (opens in a new tab)</span></a></p>
       </div>
       <div>
-        <h2>Notchy</h2>
+        <h2>Snapnotch</h2>
         <ul>
           <li><a href="/#glow">Glow</a></li>
           <li><a href="/#panel-feature">Panel</a></li>
@@ -528,6 +577,7 @@ def footer():
           <li><a href="/#guides">Guides</a></li>
           <li><a href="/#questions">Questions</a></li>
           <li><a href="/blog/">Blog</a></li>
+          {compare}
         </ul>
       </div>
       <div>
@@ -557,12 +607,12 @@ def footer():
       </div>
     </div>
     <div class="credit">
-      <p>Notchy turns the notch on your Mac into shortcuts, screenshots, recording and tools.</p>
+      <p>Snapnotch turns the notch on your Mac into shortcuts, screenshots, recording and tools.</p>
       <p class="maker">Made with <span class="heart" role="img" aria-label="love">♥</span> by Noaman</p>
     </div>
     <div class="legal-line">
       <p>© 2026 Jabble Super Intelligence Inc.</p>
-      <p class="mark">Apple, Mac, macOS and Finder are trademarks of Apple Inc. Notchy isn't made or endorsed by Apple.</p>
+      <p class="mark">Apple, Mac, macOS and Finder are trademarks of Apple Inc. Snapnotch isn't made or endorsed by Apple.</p>
     </div>
   </div>
 </footer>"""
@@ -572,7 +622,7 @@ def header(blog_current=False):
     blog = ' aria-current="page"' if blog_current else ""
     return f"""<header class="site-head">
   <div class="frame head">
-    <a class="brand" href="/">{MARK}Notchy</a>
+    <a class="brand" href="/">{MARK}Snapnotch</a>
     <nav class="head-nav" aria-label="Main">
       <a href="/#glow">Glow</a>
       <a href="/#panel-feature">Panel</a>
@@ -580,7 +630,7 @@ def header(blog_current=False):
       <a href="/#record">Record</a>
       <a href="/#guides">Guides</a>
       <a href="/blog/"{blog}>Blog</a>
-      <a class="pill primary small" href="{MAIL}">Get Notchy</a>
+      <a class="pill primary small" href="{MAIL}">Get Snapnotch</a>
       {THEME}
     </nav>
   </div>
@@ -599,11 +649,11 @@ GTM = """<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZKZ9
 VERIFY = '<meta name="google-site-verification" content="vjSgGRWbobDUptTRhJutNGLSnC2FFEuqzRib3nmJ7TQ">'
 
 
-def shell(title, description, body, path, blog=False, blog_current=False, verify=False):
-    css = '<link rel="stylesheet" href="/styles.css?v=20261128a">'
+def shell(title, description, body, path, blog=False, blog_current=False, verify=False, extra_head=""):
+    css = '<link rel="stylesheet" href="/styles.css?v=20261129a">'
     if blog:
         css += '\n<link rel="stylesheet" href="/blog.css?v=20261103b">'
-        css += '\n<link rel="alternate" type="application/rss+xml" title="Notchy blog" href="/blog/rss.xml">'
+        css += '\n<link rel="alternate" type="application/rss+xml" title="Snapnotch blog" href="/blog/rss.xml">'
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -617,6 +667,7 @@ def shell(title, description, body, path, blog=False, blog_current=False, verify
 <link rel="icon" id="favicon" href="/assets/icon/favicon-light.png">
 <link rel="apple-touch-icon" href="/assets/icon/apple-touch-light.png">
 {css}
+{extra_head}
 <script>
 (function () {{
   var theme = null;
@@ -655,6 +706,44 @@ GUIDE_ITEMS = "".join(
 TOPIC_LINKS = ", ".join(
     f'<a href="/blog/topic/{slug}/">{html.escape(name)}</a>' for slug, name, _intro in TOPICS
 )
+COMPARE_LINKS = [
+    ("NotchNook", "/compare/notchnook/", "Snapnotch and NotchNook"),
+    ("Boring Notch", "/compare/boring-notch/", "Snapnotch and Boring Notch"),
+    ("Alcove", "/compare/alcove/", "Snapnotch and Alcove"),
+    ("Atoll", "/compare/atoll/", "Snapnotch and Atoll"),
+    ("CleanShot X", "/compare/cleanshot-x/", "Snapnotch and CleanShot X"),
+]
+HOME_FAQ = [
+    ("What is Snapnotch?", "A Mac app that turns the notch into shortcuts, screenshots, recording and tools.", None),
+    ("How does the glow work?", "A soft light appears as the pointer gets near, and it gets brighter the closer it gets. Amber means something needs approval. Green means it is done.", None),
+    ("How do I open the panel?", "Rest the pointer on the notch, or click it. In a full-screen app, only the click opens it.", None),
+    ("What are the shortcuts?", "Control, Option and Command, with 3, 4 and 7 for screenshots, and 5 and 6 for recordings.", None),
+    ("Does this website capture my screen?", "No. The notch on this page is a preview. It does not take a screenshot, record, or turn a camera on.", None),
+    ("How do I get the Mac app?", "Write to hello@jabble.si. This site does not take payment.", 'Write to <a href="mailto:hello@jabble.si">hello@jabble.si</a>. This site does not take payment.'),
+    ("Is Snapnotch related to notchy.dev?", "Snapnotch is not related to notchy.dev.", None),
+]
+FEATURES = [
+    "A soft light appears as your pointer gets near, and it gets brighter the closer it gets.",
+    "It pulses amber when something needs approval, and green when that thing is done.",
+    "The panel drops down from the notch.",
+    "Finder, Safari and Terminal are the ones that start there.",
+    "The whole screen, an area, or a long scrolling page.",
+    "Record the screen or an area, with a timer and Stop.",
+    "Starts at 25 minutes and counts down in the panel.",
+    "Reads type that is on the screen.",
+    "Reads a code that is on the screen.",
+    "Reads the color under the pointer.",
+    "Keeps the Mac from sleeping.",
+    "When an app is full screen, Snapnotch keeps the glow off so it does not cover that app's menus.",
+    "Only a click opens the panel.",
+]
+HOME_FAQ_HTML = "".join(
+    f'<details><summary>{html.escape(q)}</summary><p>{rich or html.escape(plain)}</p></details>'
+    for q, plain, rich in HOME_FAQ
+)
+COMPARE_HOME = "".join(
+    f'<li><a href="{href}">{html.escape(title)}</a></li>' for _name, href, title in COMPARE_LINKS
+)
 HOME = f"""
 <main>
   <section class="hero">
@@ -662,9 +751,10 @@ HOME = f"""
       <div class="hero-icon" aria-hidden="true"><img class="mark-light" src="/assets/icon/light-pointer.png" alt="" width="128" height="128"><img class="mark-dark" src="/assets/icon/dark-pointer.png" alt="" width="128" height="128"></div>
       <p class="eyebrow">For Mac</p>
       <h1>Screenshot, record, focus. All from the notch.</h1>
-      <p class="lede">Notchy is your own Mac app. It turns the notch at the top of the screen into something you can use. A soft light appears as your pointer gets near, and it gets brighter the closer it gets.</p>
+      <p class="lede">Snapnotch is your own Mac app. It turns the notch at the top of the screen into something you can use. A soft light appears as your pointer gets near, and it gets brighter the closer it gets.</p>
+      <p class="former-name">Snapnotch was previously called Notchy.</p>
       <div class="cta-row">
-        <a class="pill primary" href="{MAIL}">Get Notchy</a>
+        <a class="pill primary" href="{MAIL}">Get Snapnotch</a>
         <a class="pill secondary" href="#notch-demo">Try the notch</a>
       </div>
     </div>
@@ -692,8 +782,8 @@ HOME = f"""
         </div>
         <div class="notch-wrap" id="notch">
           <div class="glow" id="glow" aria-hidden="true"><svg viewBox="0 0 220 46" aria-hidden="true"><defs><linearGradient id="notch-glow" x1="0" y1="0" x2="1" y2="0"><stop class="glow-stop" offset="0" stop-color="#ff4d92"/><stop class="glow-stop" offset="0.18" stop-color="#d85cff"/><stop class="glow-stop" offset="0.4" stop-color="#6d86ff"/><stop class="glow-stop" offset="0.58" stop-color="#49b4ff"/><stop class="glow-stop" offset="0.78" stop-color="#3dcec2"/><stop class="glow-stop" offset="1" stop-color="#5ee6a4"/></linearGradient><filter id="glow-soft" x="-20%" y="-30%" width="140%" height="180%"><feGaussianBlur stdDeviation="2.2"/></filter><filter id="glow-line" x="-15%" y="-30%" width="130%" height="170%"><feGaussianBlur stdDeviation="0.6"/></filter></defs><path d="M26 2 V16 A16 16 0 0 0 42 32 H178 A16 16 0 0 0 194 16 V2" fill="none" stroke="url(#notch-glow)" stroke-width="7" stroke-linecap="round" filter="url(#glow-soft)"/><path d="M30 6 V17 A13 13 0 0 0 43 30 H177 A13 13 0 0 0 190 17 V6" fill="none" stroke="url(#notch-glow)" stroke-width="2.6" stroke-linecap="round" filter="url(#glow-line)"/></svg></div>
-          <button type="button" class="notch-hit" id="notch-hit" aria-expanded="false" aria-controls="panel"><span class="cam" aria-hidden="true"></span><span class="vh">Notchy</span></button>
-          <div class="panel" id="panel" role="dialog" aria-label="Notchy" aria-hidden="true">
+          <button type="button" class="notch-hit" id="notch-hit" aria-expanded="false" aria-controls="panel"><span class="cam" aria-hidden="true"></span><span class="vh">Snapnotch</span></button>
+          <div class="panel" id="panel" role="dialog" aria-label="Snapnotch" aria-hidden="true">
             <button type="button" class="gear" data-act="settings" aria-label="Settings"><img src="/assets/panel/gear.png" alt=""></button>
             <div class="apps" data-group="panel" aria-label="Shortcuts">
               <button type="button" class="app" data-act="app" data-name="Finder" aria-label="Finder"><img src="/assets/panel/app-0.png" alt=""></button>
@@ -757,7 +847,7 @@ HOME = f"""
       <h2>A light that knows how close you are.</h2>
       <p class="lede">Move toward the notch and a soft light appears around it. It gets brighter the closer the pointer gets. It pulses amber when something needs approval, and green when that thing is done.</p>
       <div class="grid-3">
-        <article class="card"><p class="tag">Near</p><h3>Soft, then brighter</h3><p>The glow is faint at a distance and stronger as the pointer arrives. You can see Notchy notice you before the panel opens.</p></article>
+        <article class="card"><p class="tag">Near</p><h3>Soft, then brighter</h3><p>The glow is faint at a distance and stronger as the pointer arrives. You can see Snapnotch notice you before the panel opens.</p></article>
         <article class="card"><p class="tag">Amber</p><h3>Needs approval</h3><p>The light pulses amber when something is waiting on you. A capture the Mac still has to allow is that kind of moment.</p></article>
         <article class="card"><p class="tag">Green</p><h3>Done</h3><p>The light pulses green when the thing finishes. A screenshot that has been saved is one of those.</p></article>
       </div>
@@ -772,7 +862,7 @@ HOME = f"""
       <div class="grid-3">
         <article class="card"><h3>Shortcuts</h3><p>The top row is the apps you chose. Finder, Safari and Terminal are the ones that start there.</p></article>
         <article class="card"><h3>Screenshot and record</h3><p>The whole screen, an area, or a long scrolling page. Record the screen or an area, with a timer and Stop.</p></article>
-        <article class="card"><h3>Settings and Quit</h3><p>Settings holds the shortcuts and the optional tools. Quit leaves Notchy.</p></article>
+        <article class="card"><h3>Settings and Quit</h3><p>Settings holds the shortcuts and the optional tools. Quit leaves Snapnotch.</p></article>
       </div>
     </div>
   </section>
@@ -840,7 +930,7 @@ HOME = f"""
     <div class="frame">
       <p class="eyebrow">Full-screen apps</p>
       <h2>The glow stays out of the way.</h2>
-      <p class="lede">When an app is full screen, Notchy keeps the glow off so it does not cover that app's menus. Only a click opens the panel. The switch under the preview does the same thing on this page.</p>
+      <p class="lede">When an app is full screen, Snapnotch keeps the glow off so it does not cover that app's menus. Only a click opens the panel. The switch under the preview does the same thing on this page.</p>
     </div>
   </section>
 
@@ -860,13 +950,17 @@ HOME = f"""
       <h2>Straight answers.</h2>
       <p class="lede">Longer versions are in the <a href="/#guides">guides</a>.</p>
       <div class="qa">
-        <details><summary>What is Notchy?</summary><p>A Mac app that turns the notch into shortcuts, screenshots, recording and tools.</p></details>
-        <details><summary>How does the glow work?</summary><p>A soft light appears as the pointer gets near, and it gets brighter the closer it gets. Amber means something needs approval. Green means it is done.</p></details>
-        <details><summary>How do I open the panel?</summary><p>Rest the pointer on the notch, or click it. In a full-screen app, only the click opens it.</p></details>
-        <details><summary>What are the shortcuts?</summary><p>Control, Option and Command, with 3, 4 and 7 for screenshots, and 5 and 6 for recordings.</p></details>
-        <details><summary>Does this website capture my screen?</summary><p>No. The notch on this page is a preview. It does not take a screenshot, record, or turn a camera on.</p></details>
-        <details><summary>How do I get the Mac app?</summary><p>Write to <a href="mailto:hello@jabble.si">hello@jabble.si</a>. This site does not take payment.</p></details>
+        {HOME_FAQ_HTML}
       </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="compare">
+    <div class="frame">
+      <p class="eyebrow">Compare</p>
+      <h2>Where another app is the better fit.</h2>
+      <p class="lede">These pages name the job the other app is for, and the job Snapnotch is for. Prices checked 2026-11-29. This site does not sell Snapnotch and does not list a price for it.</p>
+      <ul class="guide-index">{COMPARE_HOME}</ul>
     </div>
   </section>
 
@@ -874,7 +968,7 @@ HOME = f"""
     <div class="frame">
       <h2>It runs on your Mac.</h2>
       <p class="lede">Bring the pointer near the notch. The panel does the rest.</p>
-      <a class="pill primary" href="{MAIL}">Get Notchy</a>
+      <a class="pill primary" href="{MAIL}">Get Snapnotch</a>
     </div>
   </section>
 </main>
@@ -1030,7 +1124,7 @@ def render_thumbs():
                 y += int(size * 1.02)
             mark_y = 468
             im.paste(marks[dark], (80, mark_y), marks[dark])
-            label = "Notchy blog"
+            label = "Snapnotch blog"
             bbox = draw.textbbox((0, 0), label, font=lock)
             th = bbox[3] - bbox[1]
             draw.text((144, mark_y + (52 - th) / 2 - bbox[1]), label, font=lock, fill=lock_fill)
@@ -1059,7 +1153,7 @@ def blog_index():
     body = f"""<main>
 {subnav("blog")}
 <div class="blog-home">
-  <h1 class="blog-h1">Notchy blog: the notch, put to work</h1>
+  <h1 class="blog-h1">Snapnotch blog: the notch, put to work</h1>
   <div class="blog-top">
     <a class="feature-card" href="/blog/{feature["slug"]}/">
       {card_thumb(feature, "feature-img")}
@@ -1073,7 +1167,7 @@ def blog_index():
   <section aria-label="Every article"><ul class="blog-grid">{"".join(cards)}</ul>{more}</section>
 </div>
 </main>"""
-    return shell("Notchy blog: the notch, put to work", "Guides for Notchy, the Mac app that lives in the notch: glow, screenshots, recording and tools.", body, "/blog/", blog=True, blog_current=True)
+    return shell("Snapnotch blog: the notch, put to work", "Guides for Snapnotch, the Mac app that lives in the notch: glow, screenshots, recording and tools.", body, "/blog/", blog=True, blog_current=True)
 
 
 def post_page(post, nxt):
@@ -1096,24 +1190,32 @@ def post_page(post, nxt):
 <div class="post-grid">
   <aside class="toc-side"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol>{toc}</ol></nav></aside>
   <article class="post">
-    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Notchy</a></li><li><a href="/blog/">Blog</a></li><li><a href="/blog/topic/{post["topic_slug"]}/">{esc(post["topic"])}</a></li></ol></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Snapnotch</a></li><li><a href="/blog/">Blog</a></li><li><a href="/blog/topic/{post["topic_slug"]}/">{esc(post["topic"])}</a></li><li aria-current="page">{esc(post["title"])}</li></ol></nav>
     <h1>{esc(post["title"])}</h1>
-    <p class="byline">By Noaman, maker of Notchy · <time datetime="{post["date"]}">{pretty_date(post["date"])}</time> · {post["minutes"]} min read</p>
+    <p class="byline">By Noaman Khalil, maker of Snapnotch · <time datetime="{post["date"]}">{pretty_date(post["date"])}</time> · {post["minutes"]} min read</p>
     {share(path, post["title"])}
     <aside class="quick-answer" aria-label="Quick answer"><p class="qa-label">Quick answer</p><p>{esc(post["quick"])}</p></aside>
     <details class="toc-inline"><summary>On this page</summary><ol>{toc}</ol></details>
     <div class="prose">{prose}
-      <aside class="mid-cta"><p><b>Notchy lives in the notch.</b> Glow, panel, screenshot, record.</p><a class="pill primary" href="{MAIL}">Get Notchy</a></aside>
+      <aside class="mid-cta"><p><b>Snapnotch lives in the notch.</b> Glow, panel, screenshot, record.</p><a class="pill primary" href="{MAIL}">Get Snapnotch</a></aside>
     </div>
     {share(path, post["title"], end=True)}
     {next_link}
     <p class="plain-copy">Also as <a href="/blog/{post["slug"]}.md">plain text</a>, for AI assistants and readers.</p>
-    <aside class="end-cta"><p><b>Screenshot, record, focus.</b> All from the notch.</p><a class="pill primary" href="{MAIL}">Get Notchy</a></aside>
+    <aside class="end-cta"><p><b>Screenshot, record, focus.</b> All from the notch.</p><a class="pill primary" href="{MAIL}">Get Snapnotch</a></aside>
     {related}
   </article>
 </div>
 </main>"""
-    return shell(f'{post["title"]} · Notchy blog', post["description"], body, path, blog=True, blog_current=True)
+    return shell(
+        f'{post["title"]} · Snapnotch blog',
+        post["description"],
+        body,
+        path,
+        blog=True,
+        blog_current=True,
+        extra_head=blog_jsonld(post),
+    )
 
 
 def markdown(post):
@@ -1153,7 +1255,7 @@ def topic_page(slug, name, intro):
   <ul class="cards">{cards}</ul>
 </div>
 </main>"""
-    return shell(f'{name} · Notchy blog', intro, body, path, blog=True, blog_current=True)
+    return shell(f'{name} · Snapnotch blog', intro, body, path, blog=True, blog_current=True)
 
 
 def meta_text(value, limit=160):
@@ -1168,8 +1270,8 @@ def meta_text(value, limit=160):
 
 def doc(title, paragraphs, path, description=None):
     ps = "".join(f"<p>{p}</p>" for p in paragraphs)
-    body = f'<main><article class="doc"><div class="frame"><div class="narrow"><p class="eyebrow">Notchy</p><h1>{esc(title)}</h1>{ps}<p><a href="/">Back to Notchy</a></p></div></div></article></main>'
-    return shell(f'{title} · Notchy', description or meta_text(paragraphs[0]), body, path)
+    body = f'<main><article class="doc"><div class="frame"><div class="narrow"><p class="eyebrow">Snapnotch</p><h1>{esc(title)}</h1>{ps}<p><a href="/">Back to Snapnotch</a></p></div></div></article></main>'
+    return shell(f'{title} · Snapnotch', description or meta_text(paragraphs[0]), body, path)
 
 
 def rss():
@@ -1177,17 +1279,462 @@ def rss():
     for p in sorted(POSTS, key=lambda x: x["date"], reverse=True):
         pub = datetime.strptime(p["date"], "%Y-%m-%d").strftime("%a, %d %b %Y 00:00:00 +0000")
         items.append(
-            f'<item><title>{esc(p["title"])}</title><link>/blog/{p["slug"]}/</link>'
-            f'<guid>/blog/{p["slug"]}/</guid><pubDate>{pub}</pubDate><description>{esc(p["description"])}</description></item>'
+            f'<item><title>{esc(p["title"])}</title><link>{HOST}/blog/{p["slug"]}/</link>'
+            f'<guid>{HOST}/blog/{p["slug"]}/</guid><pubDate>{pub}</pubDate><description>{esc(p["description"])}</description></item>'
         )
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
-<title>Notchy blog</title>
-<link>/blog/</link>
-<description>Guides for Notchy, the Mac app that lives in the notch.</description>
+<title>Snapnotch blog</title>
+<link>{HOST}/blog/</link>
+<description>Guides for Snapnotch, the Mac app that lives in the notch.</description>
 {"".join(items)}
 </channel></rss>
 '''
+
+
+def ext(href, label):
+    return (
+        f'<a href="{esc(href)}" target="_blank" rel="noopener">{esc(label)}'
+        f'<span class="vh"> (opens in a new tab)</span></a>'
+    )
+
+
+def ld_script(data):
+    payload = json.dumps(data, ensure_ascii=False, indent=2).replace("<", "\\u003c")
+    return f'<script type="application/ld+json">\n{payload}\n</script>'
+
+
+def plain_text(value):
+    text = re.sub(r'<span class="vh">.*?</span>', "", value, flags=re.S)
+    text = re.sub(r"<[^>]+>", "", text)
+    return " ".join(html.unescape(text).split())
+
+
+def blog_jsonld(post):
+    path = f'/blog/{post["slug"]}/'
+    url = HOST + path
+    graph = [
+        {
+            "@type": "BlogPosting",
+            "headline": post["title"],
+            "datePublished": post["date"],
+            "author": {"@type": "Person", "name": "Noaman Khalil"},
+            "url": url,
+            "mainEntityOfPage": url,
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Snapnotch", "item": HOST + "/"},
+                {"@type": "ListItem", "position": 2, "name": "Blog", "item": HOST + "/blog/"},
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": post["topic"],
+                    "item": HOST + f'/blog/topic/{post["topic_slug"]}/',
+                },
+                {"@type": "ListItem", "position": 4, "name": post["title"], "item": url},
+            ],
+        },
+    ]
+    if post.get("quick"):
+        graph.append({
+            "@type": "FAQPage",
+            "mainEntity": [{
+                "@type": "Question",
+                "name": post["title"],
+                "acceptedAnswer": {"@type": "Answer", "text": post["quick"]},
+            }],
+        })
+    return ld_script({"@context": "https://schema.org", "@graph": graph})
+
+
+def home_jsonld():
+    org = "https://jabble.si/#organization"
+    graph = [
+        {
+            "@type": "Organization",
+            "@id": org,
+            "name": "Jabble Super Intelligence Inc.",
+            "url": "https://jabble.si",
+            "email": "hello@jabble.si",
+        },
+        {
+            "@type": "WebSite",
+            "name": "Snapnotch",
+            "url": HOST + "/",
+            "publisher": {"@id": org},
+        },
+        {
+            "@type": "SoftwareApplication",
+            "name": "Snapnotch",
+            "alternateName": "Snapnotch for Mac",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "macOS",
+            "featureList": FEATURES,
+            "url": HOST + "/",
+            "publisher": {"@id": org},
+            "sameAs": ["https://trybondi.app/", "https://wigglemac.com/"],
+        },
+        {
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": question,
+                    "acceptedAnswer": {"@type": "Answer", "text": answer},
+                }
+                for question, answer, _rich in HOME_FAQ
+            ],
+        },
+    ]
+    return ld_script({"@context": "https://schema.org", "@graph": graph})
+
+
+def _page(slug, title, description, quick, sections, faqs):
+    return {
+        "slug": slug,
+        "title": title,
+        "description": description,
+        "quick": quick,
+        "sections": sections,
+        "faqs": faqs,
+    }
+
+
+def compare_documents():
+    mail = '<a href="mailto:hello@jabble.si">hello@jabble.si</a>'
+    capture_copy = (
+        "Snapnotch takes a screenshot of the whole screen, an area, or a scrolling page, "
+        "and records the screen or an area with a timer and Stop. The keys are Control Option Command "
+        "3, 4 and 7 for shots, and 5 and 6 for recordings. The same panel has a 25-minute focus timer, "
+        "a drop shelf, copy text, Scan QR and a color picker."
+    )
+    unsold = f" Snapnotch is not sold on this site. Write to {mail}."
+
+    nn_quick = (
+        "Choose NotchNook for music, a calendar, files, a teleprompter and AI agents. "
+        "Choose Snapnotch for screenshots and screen recording from the notch."
+    )
+    nn_when = (
+        "Choose NotchNook when the notch should be a workspace: music, a calendar, files, and the extras on their list. "
+        "On 2026-11-29, NotchNook's site and press fact sheet described music with live lyrics, a calendar, a file tray with AirDrop, "
+        "clipboard history, a teleprompter, approvals for AI agents, Live Activities, a Pomodoro, to-dos, and a camera mirror. "
+        "That site says Classic and Pro both work on Macs without a notch. Pro needs Apple silicon. Classic also runs on Intel Macs. "
+        "Both need macOS 14.6 or later. The site also offers NotchNook Pro for Windows. "
+        "This site does not say whether Snapnotch runs on a Mac without a notch."
+    )
+    nn_product = (
+        capture_copy + " Snapnotch's site does not describe a music player, live lyrics, a teleprompter, or AI-agent approvals."
+    )
+    nn_price = (
+        "Prices checked 2026-11-29. NotchNook's press fact sheet lists Pro at US$19 once or US$3 a month, "
+        "a 48-hour trial with no card, and one license for two Macs. On that day the product page showed a Black Friday price "
+        "of US$9.50 once, next to US$19, or US$3 a month, and Classic at US$15 once. Those sale figures can change. "
+        "Read the current price on NotchNook's site."
+    )
+
+    bn_quick = (
+        "Choose Boring Notch if you want a free, GPL-3.0 notch app for music and a file shelf. "
+        "Choose Snapnotch for screenshots and screen recording from the notch."
+    )
+    bn_when = (
+        "Choose Boring Notch when you want a free, open-source music player and file shelf in the notch. "
+        "theboring.name calls Boring Notch free and open source, and says it turns the MacBook notch into a music player. "
+        "The GitHub project is licensed GPL-3.0. The README describes a music control with a visualizer, calendar integration, "
+        "a file shelf with AirDrop, and a replacement for the Mac's volume and brightness display. "
+        "It asks for macOS 14 Sonoma or later, on Apple silicon or Intel. Snapnotch does not play music in the notch."
+    )
+    bn_price = (
+        "Prices checked 2026-11-29. theboring.name describes Boring Notch as free, and the README's download is a DMG "
+        "from the GitHub releases. No purchase price was listed on those pages."
+    )
+
+    al_quick = (
+        "Choose Alcove for a Dynamic Island on the Mac: notifications and Live Activities. "
+        "Choose Snapnotch for screenshots and screen recording from the notch."
+    )
+    al_when = (
+        "Choose Alcove when you want the Mac notch to behave like a Dynamic Island: notifications and Live Activities, "
+        "rather than a capture panel. On 2026-11-29 Alcove's site called it a Dynamic Island for Mac and listed instant notifications, "
+        "Live Activities, swipe gestures, customizable HUDs and lock screen widgets. It asks for macOS 15 or later. "
+        "Snapnotch opens a panel for a screenshot and a recording. Snapnotch's site describes optional Downloads alerts and the next meeting. "
+        "It does not describe Live Activities or a Dynamic Island."
+    )
+    al_price = (
+        "Prices checked 2026-11-29. Alcove's site showed a purchase price of $12.99. The FAQ says the purchase is one-time, "
+        "that updates are included, that there is a 72-hour trial, and that a license covers up to 3 devices. "
+        "Read the current price on Alcove's site."
+    )
+
+    at_quick = (
+        "Choose Atoll for an open-source Dynamic Island on a notched MacBook. "
+        "Choose Snapnotch for screenshots and screen recording from the notch."
+    )
+    at_when = (
+        "Choose Atoll for an open-source Dynamic Island on a notched MacBook: media controls, system stats and quick utilities. "
+        "The README, checked 2026-11-29, says Atoll turns the MacBook notch into a surface for media, system insight and quick utilities. "
+        "Its highlights list media controls, Live Activities for media, Focus, screen recording, privacy indicators, downloads (beta) and battery, "
+        "lock screen widgets, CPU, GPU, memory, network and disk stats, timers, clipboard history, a color picker and calendar previews. "
+        "The README requires macOS 14.0 or later and a MacBook with a notch (14-inch and 16-inch MacBook Pro, Apple silicon). "
+        "The repository license is GPL-3.0. Atoll's README also lists a color picker, so that tool is not a reason to pick Snapnotch. "
+        "The README does not list taking a screenshot or starting a recording."
+    )
+    at_price = (
+        "Prices checked 2026-11-29. getatoll.app did not list a price. The GitHub README's install steps are a DMG download, "
+        "with no purchase step. The license is GPL-3.0."
+    )
+
+    cs_quick = (
+        "Choose CleanShot X for a full screenshot and recording suite, with markup, editing and sharing. "
+        "Choose Snapnotch to take the shot and the recording from the MacBook notch."
+    )
+    cs_when = (
+        "Choose CleanShot X when you want a full screenshot and recording suite, not a notch panel. "
+        "CleanShot's site describes screenshots, screen recording, scrolling capture, markup, redaction, backgrounds, "
+        "text recognition, reading QR codes from images, a video editor, a webcam bubble, click highlights, keystrokes, "
+        "system audio, GIF export and cloud sharing. It does not present itself as a notch app. "
+        "Snapnotch's site does not describe markup, a video editor, GIF export, a webcam overlay or cloud sharing. "
+        "CleanShot is the deeper suite for editing and sharing."
+    )
+    cs_product = (
+        "Snapnotch takes the screenshot and the recording from the notch: the whole screen, an area, or a scrolling page, "
+        "and a recording with a timer and Stop. Copy text and Scan QR are in the same panel. "
+        "CleanShot also describes scrolling capture, text recognition and reading QR codes. "
+        "Snapnotch is the place that capture starts, at the top of the screen, without that editing suite."
+    )
+    cs_price = (
+        "Prices checked 2026-11-29. CleanShot's pricing page showed Basic at US$24.50, next to US$35 and labeled 30% off, "
+        "as a one-time purchase. It showed Pro at US$5 per user a month, billed annually, next to US$10 and labeled 50% off "
+        "the first year. It also showed an optional renewal at US$19 a year for Basic updates. The page said prices are in USD "
+        "and that CleanShot requires macOS 13.0 or newer. Those discount figures can change."
+    )
+
+    def sources(html):
+        return ("sources", "Sources", html)
+
+    pages = [
+        _page(
+            "notchnook",
+            "Snapnotch and NotchNook",
+            "NotchNook is music, a calendar, files and more. Snapnotch is screenshots and recording from the notch. Prices checked 2026-11-29.",
+            nn_quick,
+            [
+                ("which-job", "Which job", f"<p>{esc(nn_quick)}</p><p>{esc(nn_product)}</p>"),
+                ("when-notchnook", "When to choose NotchNook instead", f"<p>{esc(nn_when)}</p>"),
+                ("prices", "Prices", f"<p>{esc(nn_price)}</p><p>{unsold}</p>"),
+                sources(
+                    f"<p>Read {ext('https://getnotchnook.com/', 'NotchNook')}, "
+                    f"{ext('https://getnotchnook.com/press/notchnook-pro-fact-sheet.txt', 'the press fact sheet')}, "
+                    f"and {ext('https://lo.cafe/notchnook/pro/', 'lo.cafe')}.</p>"
+                ),
+            ],
+            [
+                ("Should I choose NotchNook or Snapnotch?", nn_quick),
+                ("When should I choose NotchNook instead?", nn_when),
+                ("What price did NotchNook show on 2026-11-29?", nn_price),
+            ],
+        ),
+        _page(
+            "boring-notch",
+            "Snapnotch and Boring Notch",
+            "Boring Notch is free and GPL-3.0, for music and a file shelf. Snapnotch is screenshots and recording from the notch. Prices checked 2026-11-29.",
+            bn_quick,
+            [
+                ("which-job", "Which job", f"<p>{esc(bn_quick)}</p><p>{esc(capture_copy)}</p>"),
+                ("when-boring-notch", "When to choose Boring Notch instead", f"<p>{esc(bn_when)}</p>"),
+                ("prices", "Prices", f"<p>{esc(bn_price)}</p><p>{unsold}</p>"),
+                sources(
+                    f"<p>Read {ext('https://theboring.name/', 'theboring.name')} and "
+                    f"{ext('https://github.com/TheBoredTeam/boring.notch', 'the GitHub project')}.</p>"
+                ),
+            ],
+            [
+                ("Should I choose Boring Notch or Snapnotch?", bn_quick),
+                ("When should I choose Boring Notch instead?", bn_when),
+                ("What did Boring Notch cost on 2026-11-29?", bn_price),
+            ],
+        ),
+        _page(
+            "alcove",
+            "Snapnotch and Alcove",
+            "Alcove is a Dynamic Island for Mac, with notifications and Live Activities. Snapnotch is screenshots and recording from the notch. Prices checked 2026-11-29.",
+            al_quick,
+            [
+                ("which-job", "Which job", f"<p>{esc(al_quick)}</p><p>{esc(capture_copy)}</p>"),
+                ("when-alcove", "When to choose Alcove instead", f"<p>{esc(al_when)}</p>"),
+                ("prices", "Prices", f"<p>{esc(al_price)}</p><p>{unsold}</p>"),
+                sources(
+                    f"<p>Read {ext('https://tryalcove.com/', 'Alcove')} and "
+                    f"{ext('https://www.tryalcove.com/faqs', 'the Alcove FAQ')}.</p>"
+                ),
+            ],
+            [
+                ("Should I choose Alcove or Snapnotch?", al_quick),
+                ("When should I choose Alcove instead?", al_when),
+                ("What price did Alcove show on 2026-11-29?", al_price),
+            ],
+        ),
+        _page(
+            "atoll",
+            "Snapnotch and Atoll",
+            "Atoll is a GPL-3.0 Dynamic Island for notched MacBooks. Snapnotch is screenshots and recording from the notch. Prices checked 2026-11-29.",
+            at_quick,
+            [
+                ("which-job", "Which job", f"<p>{esc(at_quick)}</p><p>{esc(capture_copy)} Snapnotch does both the screenshot and the recording from the notch.</p>"),
+                ("when-atoll", "When to choose Atoll instead", f"<p>{esc(at_when)}</p>"),
+                ("prices", "Prices", f"<p>{esc(at_price)}</p><p>{unsold}</p>"),
+                sources(
+                    f"<p>Read {ext('https://getatoll.app/', 'getatoll.app')} and "
+                    f"{ext('https://github.com/Ebullioscopic/Atoll', 'the GitHub README')}.</p>"
+                ),
+            ],
+            [
+                ("Should I choose Atoll or Snapnotch?", at_quick),
+                ("When should I choose Atoll instead?", at_when),
+                ("What did Atoll cost on 2026-11-29?", at_price),
+            ],
+        ),
+        _page(
+            "cleanshot-x",
+            "Snapnotch and CleanShot X",
+            "CleanShot X is a full screenshot and recording suite. Snapnotch is capture from the notch. Prices checked 2026-11-29.",
+            cs_quick,
+            [
+                ("which-job", "Which job", f"<p>{esc(cs_quick)}</p><p>{esc(cs_product)}</p>"),
+                ("when-cleanshot", "When to choose CleanShot X instead", f"<p>{esc(cs_when)}</p>"),
+                ("prices", "Prices", f"<p>{esc(cs_price)}</p><p>{unsold}</p>"),
+                sources(
+                    f"<p>Read {ext('https://cleanshot.com/', 'CleanShot X')} and "
+                    f"{ext('https://cleanshot.com/pricing', 'CleanShot pricing')}.</p>"
+                ),
+            ],
+            [
+                ("Should I choose CleanShot X or Snapnotch?", cs_quick),
+                ("When should I choose CleanShot X instead?", cs_when),
+                ("What price did CleanShot X show on 2026-11-29?", cs_price),
+            ],
+        ),
+    ]
+    slugs = [href.strip("/").split("/")[-1] for _name, href, _title in COMPARE_LINKS]
+    if [page["slug"] for page in pages] != slugs:
+        raise SystemExit("compare pages drifted from COMPARE_LINKS")
+    return pages
+
+
+def compare_jsonld(page):
+    url = HOST + f'/compare/{page["slug"]}/'
+    graph = [
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Snapnotch", "item": HOST + "/"},
+                {"@type": "ListItem", "position": 2, "name": page["title"], "item": url},
+            ],
+        },
+        {
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": question,
+                    "acceptedAnswer": {"@type": "Answer", "text": answer},
+                }
+                for question, answer in page["faqs"]
+            ],
+        },
+    ]
+    return ld_script({"@context": "https://schema.org", "@graph": graph})
+
+
+def compare_page(page):
+    path = f'/compare/{page["slug"]}/'
+    toc = "".join(f'<li><a href="#{i}">{esc(h)}</a></li>' for i, h, _body in page["sections"])
+    toc += '<li><a href="#questions">Questions</a></li>'
+    prose = "".join(f'<h2 id="{i}">{esc(h)}</h2>{body}' for i, h, body in page["sections"])
+    faqs = "".join(
+        f"<details><summary>{esc(question)}</summary><p>{esc(answer)}</p></details>"
+        for question, answer in page["faqs"]
+    )
+    body = f"""<main>
+<div class="post-grid">
+  <aside class="toc-side"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol>{toc}</ol></nav></aside>
+  <article class="post">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Snapnotch</a></li><li aria-current="page">{esc(page["title"])}</li></ol></nav>
+    <h1>{esc(page["title"])}</h1>
+    <p class="byline">Prices checked <time datetime="2026-11-29">November 29, 2026</time>.</p>
+    <aside class="quick-answer" aria-label="Quick answer"><p class="qa-label">Quick answer</p><p>{esc(page["quick"])}</p></aside>
+    <details class="toc-inline"><summary>On this page</summary><ol>{toc}</ol></details>
+    <div class="prose">{prose}
+      <h2 id="questions">Questions</h2>
+      <div class="qa">{faqs}</div>
+    </div>
+  </article>
+</div>
+</main>"""
+    return shell(
+        f'{page["title"]} · Snapnotch',
+        page["description"],
+        body,
+        path,
+        blog=True,
+        extra_head=compare_jsonld(page),
+    )
+
+
+LLMS_GUIDES = [
+    ("What is Snapnotch?", "/blog/what-is-snapnotch/"),
+    ("Scrolling screenshot on a Mac", "/blog/scrolling-screenshot-mac/"),
+    ("How to record your Mac screen", "/blog/record-your-mac-screen/"),
+    ("Copy text from the screen on a Mac", "/blog/copy-text-from-the-screen/"),
+    ("A color picker on the Mac", "/blog/color-picker-mac/"),
+    ("A focus timer on the Mac", "/blog/focus-timer-mac/"),
+    ("What is the MacBook notch for?", "/blog/what-is-the-macbook-notch/"),
+    ("A NotchNook alternative", "/blog/notchnook-alternative/"),
+    ("What else lives in the notch", "/blog/other-notch-apps/"),
+]
+
+
+def llms_txt():
+    listed = {path for _title, path in LLMS_GUIDES}
+    rest = []
+    for post in sorted(POSTS, key=lambda item: item["date"], reverse=True):
+        path = f'/blog/{post["slug"]}/'
+        if path not in listed:
+            rest.append((post["title"], path))
+
+    def link(title, path):
+        return f"- [{title}]({HOST}{path})"
+
+    guides = "\n".join(link(title, path) for title, path in LLMS_GUIDES + rest)
+    compare = "\n".join(link(title, href) for _name, href, title in COMPARE_LINKS)
+    return f"""# Snapnotch
+
+> Snapnotch is a Mac app from Jabble Super Intelligence Inc. that turns the MacBook notch into a panel for screenshots, screen recording, app shortcuts and small tools. Site: {HOST}.
+
+Snapnotch was previously called Notchy.
+
+Snapnotch is not related to notchy.dev.
+
+- Glow: a soft light appears as the pointer nears the notch and brightens as it gets closer. Amber = needs approval, green = done.
+- Panel: rest on the notch or click it. App shortcuts (Finder, Safari, Terminal by default), screenshots, recording, tools, Settings and Quit.
+- Screenshots: whole screen (Ctrl-Opt-Cmd-3), area (Ctrl-Opt-Cmd-4), scrolling page (Ctrl-Opt-Cmd-7).
+- Recording: whole screen (Ctrl-Opt-Cmd-5), area (Ctrl-Opt-Cmd-6), with a timer and Stop.
+- Tools: 25-minute focus timer, drop shelf, copy text from the screen, Scan QR, color picker, keep awake, world clock. Optional: camera mirror, Downloads alerts, next meeting.
+- Full-screen apps: the glow stays off; only a click opens the panel.
+- Availability: not sold on this site. Contact hello@jabble.si.
+- Made by Jabble Super Intelligence Inc. (https://jabble.si). Sister apps: Bondi (https://trybondi.app), Wiggle (https://wigglemac.com).
+
+## Guides
+{guides}
+
+## Compare
+{compare}
+
+## Optional
+- [Privacy]({HOST}/privacy.html) · [Terms]({HOST}/terms.html) · [Your data]({HOST}/your-data.html)
+- [Sitemap]({HOST}/sitemap.xml)
+"""
 
 
 def sitemap():
@@ -1196,6 +1743,8 @@ def sitemap():
         urls.append((f'/blog/{post["slug"]}/', post["date"]))
     for slug, _name, _intro in TOPICS:
         urls.append((f"/blog/topic/{slug}/", None))
+    for _name, href, _title in COMPARE_LINKS:
+        urls.append((href, "2026-11-29"))
     for page in ("privacy.html", "terms.html", "license.html", "refunds.html", "your-data.html"):
         urls.append((f"/{page}", None))
     lines = [
@@ -1213,6 +1762,8 @@ def robots():
     return f"""User-agent: *
 Allow: /
 
+# AI summaries: {HOST}/llms.txt
+
 Sitemap: {HOST}/sitemap.xml
 """
 
@@ -1227,7 +1778,7 @@ def check_pages():
         text = path.read_text(encoding="utf-8")
         title = html.unescape(re.search(r"<title>(.*?)</title>", text).group(1))
         description = html.unescape(re.search(r'<meta name="description" content="(.*?)">', text).group(1))
-        canonical = re.search(r'<link rel="canonical" href="(https://www\.trynotchy\.app[^"]*)">', text)
+        canonical = re.search(r'<link rel="canonical" href="(' + re.escape(HOST) + r'[^"]*)">', text)
         if canonical is None:
             raise SystemExit(f"missing canonical: {path}")
         if not title or not description or "<" in description or len(description) > 160:
@@ -1248,21 +1799,224 @@ def check_pages():
         raise SystemExit("robots.txt is not allow-all with a sitemap")
     if "Disallow" in robots_text:
         raise SystemExit("robots.txt disallows something")
+    if f"# AI summaries: {HOST}/llms.txt" not in robots_text:
+        raise SystemExit("robots.txt is missing the llms.txt note")
+    for sentence in FEATURES:
+        if sentence not in home:
+            raise SystemExit(f"homepage is missing a feature sentence: {sentence}")
+    llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+    if "Availability: not sold on this site. Contact hello@jabble.si." not in llms:
+        raise SystemExit("llms.txt availability line changed")
+    for post in POSTS:
+        url = f"{HOST}/blog/{post['slug']}/"
+        if f"]({url})" not in llms:
+            raise SystemExit(f"llms.txt missing {url}")
+        if not (ROOT / "blog" / f"{post['slug']}.md").is_file():
+            raise SystemExit(f"missing markdown twin for {post['slug']}")
+    for _name, href, title in COMPARE_LINKS:
+        if f"]({HOST}{href})" not in llms:
+            raise SystemExit(f"llms.txt missing {href}")
+        page = (ROOT / href.lstrip("/") / "index.html").read_text(encoding="utf-8")
+        if "When to choose" not in page or "Prices checked 2026-11-29." not in page:
+            raise SystemExit(f"compare page incomplete: {href}")
+        if "aggregateRating" in page or '"offers"' in page:
+            raise SystemExit(f"compare page has rating or offers: {href}")
+    check_schema()
+    check_internal_links()
+    check_old_name()
+
+
+def jsonld_nodes(text):
+    nodes = []
+    for block in re.findall(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', text, re.S):
+        data = json.loads(block)
+        if isinstance(data, dict) and "@graph" in data:
+            nodes.extend(data["@graph"])
+        else:
+            nodes.append(data)
+    return nodes
+
+
+def forbid_schema(node, path):
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if key in {"aggregateRating", "offers", "review", "reviewCount", "ratingValue"}:
+                raise SystemExit(f"forbidden schema key {key} on {path}")
+            forbid_schema(value, path)
+    elif isinstance(node, list):
+        for item in node:
+            forbid_schema(item, path)
+
+
+def check_schema():
+    home = (ROOT / "index.html").read_text(encoding="utf-8")
+    home_nodes = jsonld_nodes(home)
+    forbid_schema(home_nodes, "index.html")
+    types = {node.get("@type") for node in home_nodes}
+    for needed in ("Organization", "WebSite", "SoftwareApplication", "FAQPage"):
+        if needed not in types:
+            raise SystemExit(f"homepage schema missing {needed}")
+    app = next(node for node in home_nodes if node.get("@type") == "SoftwareApplication")
+    if app.get("name") != "Snapnotch" or app.get("alternateName") != "Snapnotch for Mac":
+        raise SystemExit("SoftwareApplication name mismatch")
+    if app.get("applicationCategory") != "UtilitiesApplication" or app.get("operatingSystem") != "macOS":
+        raise SystemExit("SoftwareApplication category mismatch")
+    if app.get("featureList") != FEATURES or app.get("url") != HOST + "/":
+        raise SystemExit("SoftwareApplication features or url mismatch")
+    if app.get("sameAs") != ["https://trybondi.app/", "https://wigglemac.com/"]:
+        raise SystemExit("SoftwareApplication sameAs mismatch")
+    if "offers" in app:
+        raise SystemExit("SoftwareApplication must not include offers yet")
+    org = next(node for node in home_nodes if node.get("@type") == "Organization")
+    if org.get("name") != "Jabble Super Intelligence Inc." or org.get("url") != "https://jabble.si":
+        raise SystemExit("Organization mismatch")
+    if org.get("email") != "hello@jabble.si":
+        raise SystemExit("Organization email mismatch")
+    home_visible = plain_text(home)
+    faq = next(node for node in home_nodes if node.get("@type") == "FAQPage")
+    if [item["name"] for item in faq["mainEntity"]] != [question for question, _answer, _rich in HOME_FAQ]:
+        raise SystemExit("homepage FAQ questions drifted")
+    for item in faq["mainEntity"]:
+        answer = item["acceptedAnswer"]["text"]
+        if answer not in home_visible:
+            raise SystemExit(f"homepage FAQ answer is not visible: {answer}")
+    direct_openings = {
+        "notch-app-screenshot-and-recording": "Yes. Snapnotch puts screenshots and screen recording in the MacBook notch",
+        "scan-qr-code-on-mac-screen": "Open Snapnotch's panel from the notch and choose Scan QR",
+        "what-is-the-macbook-notch": "The MacBook notch is the black cutout around the camera",
+        "record-your-mac-screen": "To record your Mac screen, press Shift Command 5",
+        "copy-text-from-the-screen": "To copy text from the Mac screen, open the notch and choose Copy Text",
+        "color-picker-mac": "To pick a color on the Mac, open the notch and choose Color",
+        "scrolling-screenshot-mac": "A scrolling screenshot on a Mac is one image of a page",
+        "focus-timer-mac": "A focus timer on the Mac can sit in the notch",
+    }
+    for post in POSTS:
+        text = (ROOT / "blog" / post["slug"] / "index.html").read_text(encoding="utf-8")
+        nodes = jsonld_nodes(text)
+        forbid_schema(nodes, post["slug"])
+        types = {node.get("@type") for node in nodes}
+        if "BlogPosting" not in types or "BreadcrumbList" not in types or "FAQPage" not in types:
+            raise SystemExit(f"blog schema missing a type: {post['slug']} {types}")
+        posting = next(node for node in nodes if node.get("@type") == "BlogPosting")
+        url = HOST + f'/blog/{post["slug"]}/'
+        if posting.get("headline") != post["title"] or posting.get("datePublished") != post["date"]:
+            raise SystemExit(f"BlogPosting fields mismatch: {post['slug']}")
+        if posting.get("url") != url or posting.get("mainEntityOfPage") != url:
+            raise SystemExit(f"BlogPosting url mismatch: {post['slug']}")
+        author = posting.get("author") or {}
+        if author.get("@type") != "Person" or author.get("name") != "Noaman Khalil":
+            raise SystemExit(f"BlogPosting author mismatch: {post['slug']}")
+        if "Noaman Khalil" not in text:
+            raise SystemExit(f"author name is not visible: {post['slug']}")
+        visible = plain_text(text)
+        if post["quick"] not in visible:
+            raise SystemExit(f"quick answer is not visible: {post['slug']}")
+        faq = next(node for node in nodes if node.get("@type") == "FAQPage")
+        answer = faq["mainEntity"][0]["acceptedAnswer"]["text"]
+        if answer != post["quick"] or faq["mainEntity"][0]["name"] != post["title"]:
+            raise SystemExit(f"FAQ schema mismatch: {post['slug']}")
+        opening = direct_openings.get(post["slug"])
+        if opening:
+            first = re.search(r'<div class="prose"><h2[^>]*>.*?</h2>\s*<p>(.*?)</p>', text, re.S)
+            if first is None or not plain_text(first.group(1)).startswith(opening):
+                raise SystemExit(f"first paragraph does not answer directly: {post['slug']}")
+    for page in compare_documents():
+        text = (ROOT / "compare" / page["slug"] / "index.html").read_text(encoding="utf-8")
+        nodes = jsonld_nodes(text)
+        forbid_schema(nodes, page["slug"])
+        faq = next(node for node in nodes if node.get("@type") == "FAQPage")
+        visible = plain_text(text)
+        if page["quick"] not in visible or "Prices checked 2026-11-29." not in visible:
+            raise SystemExit(f"compare answer or price note missing: {page['slug']}")
+        first = re.search(r'<div class="prose"><h2[^>]*>.*?</h2>\s*<p>(.*?)</p>', text, re.S)
+        if first is None or plain_text(first.group(1)) != page["quick"]:
+            raise SystemExit(f"compare first paragraph mismatch: {page['slug']}")
+        for item in faq["mainEntity"]:
+            if item["acceptedAnswer"]["text"] not in visible or item["name"] not in visible:
+                raise SystemExit(f"compare FAQ is not visible: {page['slug']} {item['name']}")
+
+
+def local_file(url, source):
+    if url.startswith(("mailto:", "javascript:", "data:")):
+        return None, ""
+    fragment = ""
+    url = url.split("?", 1)[0]
+    if "#" in url:
+        url, fragment = url.split("#", 1)
+    if url.startswith(HOST):
+        url = url[len(HOST):] or "/"
+    elif url.startswith(("http://", "https://")):
+        return None, ""
+    if url in ("",):
+        return source, fragment
+    if not url.startswith("/"):
+        return None, ""
+    if url == "/":
+        return ROOT / "index.html", fragment
+    rel = url.lstrip("/")
+    target = ROOT / rel / "index.html" if rel.endswith("/") else ROOT / rel
+    return target, fragment
+
+
+def check_old_name():
+    allowed = "Snapnotch was previously called Not" + "chy."
+    old_host = "try" + "not" + "chy"
+    old_name = "Not" + "chy"
+    suffixes = {".py", ".html", ".md", ".txt", ".xml", ".js", ".css"}
+    for path in ROOT.rglob("*"):
+        if not path.is_file() or path.suffix not in suffixes or "__pycache__" in path.parts:
+            continue
+        text = path.read_text(encoding="utf-8").replace(allowed, "")
+        if old_host in text.lower():
+            raise SystemExit(f"old host remains in {path.relative_to(ROOT)}")
+        if old_name in text:
+            raise SystemExit(f"old name remains in {path.relative_to(ROOT)}")
+
+
+def check_internal_links():
+    files = list(ROOT.glob("**/*.html")) + list(ROOT.glob("**/*.md")) + [ROOT / "llms.txt", ROOT / "sitemap.xml"]
+    missing = []
+    seen = set()
+    for path in files:
+        text = path.read_text(encoding="utf-8")
+        refs = set(re.findall(r'href="([^"]+)"', text))
+        refs.update(re.findall(r"\((" + re.escape(HOST) + r"[^)\s]+)\)", text))
+        refs.update(re.findall(r"<loc>([^<]+)</loc>", text))
+        for ref in refs:
+            if ref in seen and not ref.startswith("#"):
+                continue
+            target, fragment = local_file(ref, path)
+            if target is None:
+                continue
+            if not target.is_file():
+                missing.append(f"{path.relative_to(ROOT)} -> {ref}")
+                continue
+            if fragment:
+                page = target.read_text(encoding="utf-8")
+                if f'id="{fragment}"' not in page and f"id='{fragment}'" not in page:
+                    missing.append(f"{path.relative_to(ROOT)} -> {ref}")
+            seen.add(ref)
+    if missing:
+        raise SystemExit("broken internal links:\n" + "\n".join(missing[:50]))
 
 
 def main():
     print("thumbs", render_thumbs())
     write("index.html", shell(
-        "Notchy for Mac · Screenshot, record, focus, from the notch",
-        "Notchy turns the notch on your Mac into shortcuts, screenshots, screen recording and tools. The glow brightens as the pointer gets close.",
+        "Snapnotch for Mac · Screenshot, record, focus, from the notch",
+        "Snapnotch turns the notch on your Mac into shortcuts, screenshots, screen recording and tools. The glow brightens as the pointer gets close.",
         HOME,
         "/",
         verify=True,
+        extra_head=home_jsonld(),
     ))
     write("blog/index.html", blog_index())
     write("blog/rss.xml", rss())
+    for page in compare_documents():
+        write(f'compare/{page["slug"]}/index.html', compare_page(page))
     write("sitemap.xml", sitemap())
     write("robots.txt", robots())
+    write("llms.txt", llms_txt())
     for i, post in enumerate(POSTS):
         nxt = [POSTS[(i + 1 + n) % len(POSTS)] for n in range(3) if POSTS[(i + 1 + n) % len(POSTS)] is not post]
         # next 3 forward, not wrapping onto itself only
@@ -1280,21 +2034,21 @@ def main():
         "On the Mac, a finished screenshot can be saved to the Desktop. This site has no library of those files.",
     ], "/privacy.html"))
     write("terms.html", doc("Terms", [
-        "This site describes Notchy, a Mac app from Jabble Super Intelligence Inc. The preview on the home page is an explanation. It is not the app.",
+        "This site describes Snapnotch, a Mac app from Jabble Super Intelligence Inc. The preview on the home page is an explanation. It is not the app.",
         'There is no checkout on this site. Writing to <a href="mailto:hello@jabble.si">hello@jabble.si</a> asks about the Mac app. It does not buy a license.',
-        "Apple, Mac, macOS and Finder are trademarks of Apple Inc. Notchy isn't made or endorsed by Apple.",
+        "Apple, Mac, macOS and Finder are trademarks of Apple Inc. Snapnotch isn't made or endorsed by Apple.",
     ], "/terms.html"))
     write("license.html", doc("License", [
         "A license for the Mac app is not sold on this website.",
-        "Email <a href=\"mailto:hello@jabble.si\">hello@jabble.si</a> and we'll say how to try Notchy.",
+        "Email <a href=\"mailto:hello@jabble.si\">hello@jabble.si</a> and we'll say how to try Snapnotch.",
     ], "/license.html"))
     write("refunds.html", doc("Refunds", [
         "This site does not take payment, so there is nothing to refund.",
     ], "/refunds.html"))
     write("your-data.html", doc("Your data", [
-        'This website does not have accounts. Loading a page does not create a Notchy profile. Pages load Google Tag Manager (GTM-NZKZ98FV). The only message we receive is an email you send yourself to <a href="mailto:hello@jabble.si">hello@jabble.si</a>.',
+        'This website does not have accounts. Loading a page does not create a Snapnotch profile. Pages load Google Tag Manager (GTM-NZKZ98FV). The only message we receive is an email you send yourself to <a href="mailto:hello@jabble.si">hello@jabble.si</a>.',
         "The preview does not capture your screen. On the Mac, the panel can report a screenshot saved to the Desktop. This site does not upload that file.",
-    ], "/your-data.html", "This site has no accounts and does not build a Notchy profile. An email you send to hello@jabble.si is the only message we receive."))
+    ], "/your-data.html", "This site has no accounts and does not build a Snapnotch profile. An email you send to hello@jabble.si is the only message we receive."))
     check_pages()
     print("wrote", len(list(ROOT.glob("**/*.html"))), "html files")
 

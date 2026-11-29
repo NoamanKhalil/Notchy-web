@@ -283,7 +283,7 @@
       if (recording) stopRec(false);
       setOpen(false);
       status.hidden = true;
-      say("Quit closes Notchy. This preview only closed the panel.");
+      say("Quit closes Snapnotch. This preview only closed the panel.");
       return;
     }
     if (act === "finder") {
