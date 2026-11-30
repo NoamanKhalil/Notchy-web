@@ -25,6 +25,7 @@ Snapnotch is not related to notchy.dev.
 - [What is the MacBook notch for?](https://snapnotch.app/blog/what-is-the-macbook-notch/)
 - [A NotchNook alternative](https://snapnotch.app/blog/notchnook-alternative/)
 - [What else lives in the notch](https://snapnotch.app/blog/other-notch-apps/)
+- [Snapnotch Is Not the “Notchy” at notchy.dev](https://snapnotch.app/blog/snapnotch-is-not-notchy/)
 - [Is there a notch app that takes screenshots and records the screen?](https://snapnotch.app/blog/notch-app-screenshot-and-recording/)
 - [How do I scan a QR code on my Mac screen?](https://snapnotch.app/blog/scan-qr-code-on-mac-screen/)
 - [Dynamic Island for Mac](https://snapnotch.app/blog/dynamic-island-for-mac/)
