@@ -63,6 +63,7 @@ MORE_GUIDES = [
     ("The Mac's own keys", "/blog/mac-already-screenshots/"),
     ("Screenshots and recording", "/blog/notch-app-screenshot-and-recording/"),
     ("Scan a QR code", "/blog/scan-qr-code-on-mac-screen/"),
+    ("Snapnotch vs " + "Not" + "chy", "/blog/snapnotch-is-not-notchy/"),
     ("Notch guides", "/blog/topic/the-notch/"),
     ("Capture guides", "/blog/topic/capture/"),
     ("Tool guides", "/blog/topic/tools/"),
@@ -74,6 +75,9 @@ TOPICS = [
     ("tools", "Tools", "Focus timer, shelf, copy text, Scan QR, color, and the optional tools."),
     ("the-app", "The app", "Full-screen apps, where a screenshot is saved, and the other apps in the notch."),
 ]
+# The disambiguation post names another product. Keep that spelling out of this file as a literal.
+_OTHER_NAME = "Not" + "chy"
+_OLD_SITE = "try" + "not" + "chy.app"
 
 POSTS = [
     {
@@ -525,6 +529,41 @@ POSTS = [
 <p>Take a screenshot of the code, then open that picture in a QR reader. The Mac's own screenshot keys are Shift Command 3 for the screen and Shift Command 4 for an area. <a href="/blog/mac-already-screenshots/">The Mac already takes the shot</a> is that set of keys.</p>"""),
             ("preview", "The preview does not scan", """
 <p>The Scan QR button on this website names the tool, then stops. It does not read a code on the page you are looking at.</p>"""),
+        ],
+    },
+    {
+        "slug": "snapnotch-is-not-notchy",
+        "title": "Snapnotch Is Not the “" + _OTHER_NAME + "” at notchy.dev",
+        "topic": "The app",
+        "topic_slug": "the-app",
+        "thumb": "app",
+        "date": "2026-11-30",
+        "minutes": 2,
+        "description": "Snapnotch at snapnotch.app is not the " + _OTHER_NAME + " app sold at notchy.dev, and it is not notchy.app.",
+        "quick": "No. Snapnotch (snapnotch.app) is not the " + _OTHER_NAME + " app sold at notchy.dev, and it is not the site at notchy.app. It is made by Jabble Super Intelligence Inc.",
+        "sections": [
+            ("snapnotch-vs-notchy", "Snapnotch vs " + _OTHER_NAME, f"""
+<p>No, Snapnotch (snapnotch.app) is not the {_OTHER_NAME} app sold at notchy.dev, and it is not the site at notchy.app. Snapnotch is made by Jabble Super Intelligence Inc. It was previously called {_OTHER_NAME} at {_OLD_SITE} and was renamed to Snapnotch. Old {_OLD_SITE} references mean Snapnotch. If you searched snapnotch vs notchy, this is the answer.</p>"""),
+            ("what-it-does", "What Snapnotch does", """
+<p>Snapnotch turns the MacBook notch into a panel for screenshots, recording, shortcuts and small tools. Rest the pointer on the notch, or click it, and the panel drops down. Finder, Safari and Terminal are the shortcuts at the start. Screenshots cover the whole screen, an area, or a scrolling page. Recording covers the screen or an area, with a timer and Stop.</p>
+<p><a href="/blog/what-is-snapnotch/">What is Snapnotch?</a> is the overview. <a href="/blog/notch-app-screenshot-and-recording/">Is there a notch app that takes screenshots and records the screen?</a> is the capture page.</p>"""),
+            ("tell-them-apart", "How to tell them apart", f"""
+<p>Use the domain, the maker and the name.</p>
+<ul>
+<li>Domain. Snapnotch is snapnotch.app. Snapnotch is not related to notchy.dev. notchy.app is a different site.</li>
+<li>Maker. Snapnotch is made by Jabble Super Intelligence Inc. The other product is from a different maker.</li>
+<li>Name. This app is Snapnotch. The other product is called {_OTHER_NAME}.</li>
+</ul>
+<p>A search for a notchy mac app can mean either name. The domain and the maker tell you which one you opened.</p>"""),
+            ("early-access", "Early access", """
+<p>Snapnotch is in early access. Write to <a href="mailto:hello@jabble.si">hello@jabble.si</a>. This site does not list a price and does not take payment.</p>"""),
+            ("questions", "Questions", f"""
+<div class="qa">
+<details><summary>Is Snapnotch the same as {_OTHER_NAME}?</summary><p>No. They are different products from different makers. Snapnotch is the one at snapnotch.app.</p></details>
+<details><summary>Is Snapnotch the site at notchy.app?</summary><p>No. Snapnotch is snapnotch.app. notchy.app is a different site.</p></details>
+<details><summary>Was this app renamed?</summary><p>Yes. It was previously called {_OTHER_NAME} at {_OLD_SITE} and was renamed to Snapnotch. An old reference to that address means Snapnotch.</p></details>
+<details><summary>How do I get Snapnotch?</summary><p>Snapnotch is in early access. Write to <a href="mailto:hello@jabble.si">hello@jabble.si</a>. This site does not list a price and does not take payment.</p></details>
+</div>"""),
         ],
     },
 ]
@@ -1225,6 +1264,13 @@ def markdown(post):
         lines.append(f'## {heading}')
         text = body
         text = re.sub(r'<span class="vh">.*?</span>', "", text)
+        text = re.sub(
+            r"<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>\s*</details>",
+            r"\1 \2\n\n",
+            text,
+            flags=re.S,
+        )
+        text = text.replace('<div class="qa">', "").replace("</div>", "")
         text = re.sub(r'<a [^>]*href="([^"]+)"[^>]*>', r"\1 ", text)
         text = text.replace("</a>", "")
         text = text.replace("<ul>", "").replace("</ul>", "")
@@ -1889,6 +1935,7 @@ def check_schema():
         "color-picker-mac": "To pick a color on the Mac, open the notch and choose Color",
         "scrolling-screenshot-mac": "A scrolling screenshot on a Mac is one image of a page",
         "focus-timer-mac": "A focus timer on the Mac can sit in the notch",
+        "snapnotch-is-not-notchy": "No, Snapnotch (snapnotch.app) is not the " + "Not" + "chy" + " app sold at notchy.dev",
     }
     for post in POSTS:
         text = (ROOT / "blog" / post["slug"] / "index.html").read_text(encoding="utf-8")
@@ -1962,11 +2009,19 @@ def check_old_name():
     allowed = "Snapnotch was previously called Not" + "chy."
     old_host = "try" + "not" + "chy"
     old_name = "Not" + "chy"
+    post = next(item for item in POSTS if item["slug"] == "snapnotch-is-not-notchy")
+    # Title, description and the short footer label are republished outside the post.
+    republished = (post["title"], post["description"], "Snapnotch vs " + old_name)
     suffixes = {".py", ".html", ".md", ".txt", ".xml", ".js", ".css"}
     for path in ROOT.rglob("*"):
         if not path.is_file() or path.suffix not in suffixes or "__pycache__" in path.parts:
             continue
+        # The post itself is the disambiguation, so it may name the other product and the old address.
+        if post["slug"] in path.parts or path.name == post["slug"] + ".md":
+            continue
         text = path.read_text(encoding="utf-8").replace(allowed, "")
+        for piece in republished:
+            text = text.replace(piece, "")
         if old_host in text.lower():
             raise SystemExit(f"old host remains in {path.relative_to(ROOT)}")
         if old_name in text:
