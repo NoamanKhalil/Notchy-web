@@ -53,6 +53,7 @@ MORE_GUIDES = [
     ("Tools", "/blog/tools/"),
     ("Saved to Desktop", "/blog/saved-to-desktop/"),
     ("Other notch apps", "/blog/other-notch-apps/"),
+    ("Boring Notch alternative", "/blog/boring-notch-alternative/"),
     ("Dynamic Island for Mac", "/blog/dynamic-island-for-mac/"),
     ("NotchNook alternative", "/blog/notchnook-alternative/"),
     ("Scrolling screenshot", "/blog/scrolling-screenshot-mac/"),
@@ -488,6 +489,34 @@ POSTS = [
 <p>This website repeats the sentence so you can see where the line sits. Pressing the preview button does not create an image and does not open Finder.</p>"""),
             ("not-a-library", "Not a library on this site", """
 <p>There is no account on this website and no place here to upload a shot. The home page says so under the preview. Email to <a href="mailto:hello@jabble.si">hello@jabble.si</a> is the message you send. It is not a screenshot.</p>"""),
+        ],
+    },
+    {
+        "slug": "boring-notch-alternative",
+        "title": "A Boring Notch Alternative (and Other Free Notch Apps)",
+        "topic": "The app",
+        "topic_slug": "the-app",
+        "thumb": "app",
+        "date": "2026-12-04",
+        "minutes": 4,
+        "description": "Boring Notch is a free notch app for music and a file shelf. Atoll lists no price. Snapnotch is for a screenshot or a recording.",
+        "quick": "A Boring Notch alternative depends on the job. Boring Notch is a free notch app for Mac: music and a file shelf. Atoll is a GPL-3.0 Dynamic Island and its pages list no price. Snapnotch is the panel for a screenshot, a recording and a focus timer, and this site does not name a price for it.",
+        "sections": [
+            ("which-job", "The job decides it", """
+<p>A Boring Notch alternative depends on the job you wanted. Boring Notch is a free notch app for Mac. It plays music in the notch and keeps a file shelf. Atoll is the other app on this page with no price listed. Snapnotch is a different job: a screenshot, a recording and a focus timer. This site does not name a price for Snapnotch.</p>
+<p>People also search "boring notch mac alternative" and "free notch app for mac". The split is still the job. <a href="/blog/music-or-capture/">Music, a file tray, or a capture</a> walks through it. <a href="/blog/other-notch-apps/">What else lives in the notch</a> names the apps that come up first.</p>"""),
+            ("boring-notch", "When Boring Notch is the better pick", """
+<p>Choose Boring Notch when you want music in the notch, a file shelf, and an app that calls itself free. Checked 2026-12-04, <a href="https://theboring.name/" target="_blank" rel="noopener">theboring.name<span class="vh"> (opens in a new tab)</span></a> calls Boring Notch free and open source, and says it turns the MacBook notch into a music player.</p>
+<p>The <a href="https://github.com/TheBoredTeam/boring.notch" target="_blank" rel="noopener">GitHub project<span class="vh"> (opens in a new tab)</span></a> is GPL-3.0. The README describes a music control with a visualizer, calendar integration, a file shelf with AirDrop, and a replacement for the Mac's volume and brightness display. It asks for macOS 14 Sonoma or later, on Apple silicon or Intel. The download linked there is a DMG from the GitHub releases. No purchase price was listed.</p>
+<p>If the song and the shelf are the point, Boring Notch is the closer match. The comparison on this site is <a href="/compare/boring-notch/">Snapnotch and Boring Notch</a>.</p>"""),
+            ("atoll", "When Atoll is the better pick", """
+<p>Choose Atoll when you want a Dynamic Island on a MacBook and the page does not list a price. Checked 2026-12-04, <a href="https://getatoll.app/" target="_blank" rel="noopener">getatoll.app<span class="vh"> (opens in a new tab)</span></a> calls Atoll a Dynamic Island on your Mac and does not list a price. The <a href="https://github.com/Ebullioscopic/Atoll" target="_blank" rel="noopener">README<span class="vh"> (opens in a new tab)</span></a> says Atoll turns the MacBook notch into a surface for media, live activities, timers and system HUDs. The license is GPL-3.0. The install steps are a DMG download, with no purchase step.</p>
+<p>That README asks for macOS 14.6 or later. It says Atoll is designed for MacBooks with a notch, and that external displays are supported. That sentence is about Atoll. This site does not say whether Snapnotch runs on a Mac without a notch or on an external display.</p>
+<p>The comparison on this site is <a href="/compare/atoll/">Snapnotch and Atoll</a>. That page records a check from 2026-11-29. The links above are the current wording.</p>"""),
+            ("capture", "When the job is a screenshot or a recording", """
+<p>Choose Snapnotch when the job is capture. The panel takes a screenshot of the whole screen, an area, or a scrolling page, and it records the screen or an area with a timer and Stop. A 25-minute focus timer sits in the same panel, with a drop shelf, copy text, a color picker and Scan QR. The shelf is one tool in that row. The app is not built around a file tray.</p>
+<p>Snapnotch does not play music in the notch. If that is the job, Boring Notch is the closer free pick, and NotchNook is the closer paid workspace. NotchNook and Alcove list a price on their own sites, so they are outside this free-notch-app list. Their pages here are <a href="/compare/notchnook/">Snapnotch and NotchNook</a> and <a href="/compare/alcove/">Snapnotch and Alcove</a>.</p>
+<p>Snapnotch is in early access. Write to <a href="mailto:hello@jabble.si">hello@jabble.si</a>. This site does not name a price and does not take payment.</p>"""),
         ],
     },
     {
