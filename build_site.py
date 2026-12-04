@@ -190,21 +190,25 @@ POSTS = [
     },
     {
         "slug": "scrolling-screenshot-mac",
-        "title": "Scrolling screenshot on a Mac",
+        "title": "Scrolling Screenshots on a Mac, and Where Snapnotch Fits",
         "topic": "Capture",
         "topic_slug": "capture",
         "thumb": "capture",
         "date": "2026-11-02",
-        "minutes": 2,
-        "description": "A scrolling screenshot is one long image of a page that does not fit on the Mac screen. Snapnotch's Scroll button is that shot.",
-        "quick": "A scrolling screenshot on a Mac is one image of a page that runs past the bottom of the window. Shift Command 3 and 4 do not do that. In Snapnotch it is Scroll, and Control Option Command 7.",
+        "minutes": 3,
+        "description": "A scrolling screenshot on a Mac is one long image of a page. Snapnotch's Scroll button is that shot. CleanShot X is a full suite.",
+        "quick": "A scrolling screenshot on a Mac is one image of a page that runs past the bottom of the window. Shift Command 3 and 4 do not do that. In Snapnotch it is Scroll, and Control Option Command 7. CleanShot X is a full suite that also captures a long page.",
         "sections": [
             ("the-long-page", "The page that does not fit", """
-<p>A scrolling screenshot on a Mac is one image of a page that runs past the bottom of the window. Shift Command 3 and 4 do not do that. People also search "capture a long page" or "full page screenshot Mac" when one picture of the screen cuts the page in half. A chat, a document, or a web page keeps going. The shot they want is the whole of it, stitched into one image.</p>
-<p>Shift Command 3 takes the screen. Shift Command 4 takes an area. Shift Command 5 opens the Mac's own panel. None of those follow the page as it moves. <a href="/blog/mac-already-screenshots/">The Mac already takes the shot</a> is that set of keys.</p>"""),
+<p>A scrolling screenshot on a Mac is one image of a page that runs past the bottom of the window. Shift Command 3 and 4 do not do that. To take a scrolling screenshot on a Mac, the tool has to follow the page. People also search "capture a long page" or "full page screenshot Mac" when one picture of the screen cuts the page in half. A chat, a document, or a web page keeps going. The shot they want is the whole of it, stitched into one image.</p>
+<p>Shift Command 3 takes the screen. Shift Command 4 takes an area. Shift Command 5 opens the Mac's own panel. None of those follow the page as it moves. That is the same for a page open in Chrome or in Safari: those keys photograph the screen you see, not the rest of the page. <a href="/blog/mac-already-screenshots/">The Mac already takes the shot</a> is that set of keys.</p>
+<p>A search for a scrolling screenshot on Mac, including one that says free, still starts with those keys. They do not follow the page. This page does not call Snapnotch free.</p>"""),
             ("scroll-in-the-notch", "Scroll, in the notch", """
 <p>In Snapnotch the button is Scroll. It sits with Screen and Area. The keys are <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>7</kbd>. When the shot finishes, the glow pulses green, and the panel can say it was saved to the Desktop, with Show in Finder.</p>
 <p>The button on this website is a preview. It does not capture the page you are reading. The Mac app is the one that does.</p>"""),
+            ("where-snapnotch-fits", "Where Snapnotch fits", """
+<p>Snapnotch fits when you want that long image from the notch. Scroll is the button for it, next to Screen and Area. It is the start of the shot, not a markup suite.</p>
+<p>CleanShot X is a full screenshot and recording suite. Checked 2026-12-04, <a href="https://cleanshot.com/" target="_blank" rel="noopener">CleanShot's site<span class="vh"> (opens in a new tab)</span></a> describes scrolling capture of full pages, long chats, documents and code, plus markup, screen recording and sharing. Snapnotch's site does not describe that editing suite. The comparison is <a href="/compare/cleanshot-x/">Snapnotch and CleanShot X</a>. Read the current price on CleanShot's site.</p>"""),
         ],
     },
     {
@@ -1852,7 +1856,7 @@ def compare_page(page):
 
 LLMS_GUIDES = [
     ("What is Snapnotch?", "/blog/what-is-snapnotch/"),
-    ("Scrolling screenshot on a Mac", "/blog/scrolling-screenshot-mac/"),
+    ("Scrolling Screenshots on a Mac, and Where Snapnotch Fits", "/blog/scrolling-screenshot-mac/"),
     ("How to record your Mac screen", "/blog/record-your-mac-screen/"),
     ("Copy text from the screen on a Mac", "/blog/copy-text-from-the-screen/"),
     ("A color picker on the Mac", "/blog/color-picker-mac/"),

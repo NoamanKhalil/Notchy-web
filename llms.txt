@@ -17,7 +17,7 @@ Snapnotch is not related to notchy.dev.
 
 ## Guides
 - [What is Snapnotch?](https://snapnotch.app/blog/what-is-snapnotch/)
-- [Scrolling screenshot on a Mac](https://snapnotch.app/blog/scrolling-screenshot-mac/)
+- [Scrolling Screenshots on a Mac, and Where Snapnotch Fits](https://snapnotch.app/blog/scrolling-screenshot-mac/)
 - [How to record your Mac screen](https://snapnotch.app/blog/record-your-mac-screen/)
 - [Copy text from the screen on a Mac](https://snapnotch.app/blog/copy-text-from-the-screen/)
 - [A color picker on the Mac](https://snapnotch.app/blog/color-picker-mac/)
