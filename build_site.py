@@ -54,6 +54,7 @@ MORE_GUIDES = [
     ("Saved to Desktop", "/blog/saved-to-desktop/"),
     ("Other notch apps", "/blog/other-notch-apps/"),
     ("Boring Notch alternative", "/blog/boring-notch-alternative/"),
+    ("Best notch apps", "/blog/best-notch-apps-for-macbook/"),
     ("Dynamic Island for Mac", "/blog/dynamic-island-for-mac/"),
     ("NotchNook alternative", "/blog/notchnook-alternative/"),
     ("Scrolling screenshot", "/blog/scrolling-screenshot-mac/"),
@@ -517,6 +518,48 @@ POSTS = [
 <p>Choose Snapnotch when the job is capture. The panel takes a screenshot of the whole screen, an area, or a scrolling page, and it records the screen or an area with a timer and Stop. A 25-minute focus timer sits in the same panel, with a drop shelf, copy text, a color picker and Scan QR. The shelf is one tool in that row. The app is not built around a file tray.</p>
 <p>Snapnotch does not play music in the notch. If that is the job, Boring Notch is the closer free pick, and NotchNook is the closer paid workspace. NotchNook and Alcove list a price on their own sites, so they are outside this free-notch-app list. Their pages here are <a href="/compare/notchnook/">Snapnotch and NotchNook</a> and <a href="/compare/alcove/">Snapnotch and Alcove</a>.</p>
 <p>Snapnotch is in early access. Write to <a href="mailto:hello@jabble.si">hello@jabble.si</a>. This site does not name a price and does not take payment.</p>"""),
+        ],
+    },
+    {
+        "slug": "best-notch-apps-for-macbook",
+        "title": "Best Notch Apps for MacBook (What Each One Actually Does)",
+        "topic": "The app",
+        "topic_slug": "the-app",
+        "thumb": "app",
+        "date": "2026-12-04",
+        "minutes": 5,
+        "description": "The best notch app for a MacBook is the one that does your job. NotchNook, Boring Notch, Alcove, Atoll and Snapnotch do different things.",
+        "quick": "The best notch app for a MacBook is the one whose job you wanted. NotchNook is music, a calendar, files, a teleprompter and AI agents. Boring Notch is a free music player and file shelf. Alcove is a Dynamic Island for notifications and Live Activities. Atoll is a GPL-3.0 Dynamic Island for media, live activities, timers and system HUDs, and its pages list no price. Snapnotch is screenshots, recording and a focus timer from the notch. This site does not name a price for Snapnotch.",
+        "sections": [
+            ("what-each-does", "What each one actually does", """
+<p>The best notch app for a MacBook is the one that does the job you actually wanted. A notch app for Mac, a MacBook Air, or a MacBook Pro is the same search. NotchNook, Boring Notch, Alcove, Atoll and Snapnotch do not do the same thing.</p>
+<p><a href="/blog/other-notch-apps/">What else lives in the notch</a> is the longer note on the first three. The rows below are what each app says it does, checked 2026-12-04 on its own site.</p>
+<div class="table-scroll"><table>
+<caption class="vh">What each notch app does</caption>
+<thead><tr><th scope="col">App</th><th scope="col">What it does</th><th scope="col">Choose it when</th></tr></thead>
+<tbody>
+<tr><td>NotchNook</td><td>Music with live lyrics, a calendar, a file tray, a teleprompter and AI agents. The product page says it works on Macs without a notch. The press fact sheet asks for macOS 14.6 or later and Apple silicon for Pro.</td><td>You want that workspace in the notch. <a href="/compare/notchnook/">Snapnotch and NotchNook</a>.</td></tr>
+<tr><td>Boring Notch</td><td>Free and GPL-3.0. A music control with a visualizer, calendar integration, a file shelf with AirDrop, and a replacement for the Mac's volume and brightness display. It asks for macOS 14 Sonoma or later, on Apple silicon or Intel.</td><td>You want the music and the shelf, and a free app. <a href="/compare/boring-notch/">Snapnotch and Boring Notch</a>.</td></tr>
+<tr><td>Alcove</td><td>A Dynamic Island for Mac: instant notifications, Live Activities, swipe gestures, customizable HUDs and lock screen widgets. It asks for macOS 15 or later.</td><td>You want the island, not a capture panel. <a href="/compare/alcove/">Snapnotch and Alcove</a>.</td></tr>
+<tr><td>Atoll</td><td>GPL-3.0. Media, live activities, timers and system HUDs. The README says it is designed for MacBooks with a notch, and that external displays are supported. It asks for macOS 14.6 or later. No price is listed.</td><td>You want that open-source island. <a href="/compare/atoll/">Snapnotch and Atoll</a>.</td></tr>
+<tr><td>Snapnotch</td><td>Screenshots of the whole screen, an area, or a scrolling page. A recording of the screen or an area, with a timer and Stop. A 25-minute focus timer, a drop shelf, copy text, a color picker and Scan QR. No music player.</td><td>You want the shot, the recording, or the focus timer.</td></tr>
+</tbody>
+</table></div>
+<p>The notchless line and the external-display line are NotchNook's and Atoll's. This site does not say whether Snapnotch runs on a Mac without a notch or on an external display.</p>"""),
+            ("when-another-app", "When another app is the better pick", """
+<p>Choose NotchNook when the notch should hold music, a calendar, files, a teleprompter and AI agents. Checked 2026-12-04, <a href="https://getnotchnook.com/" target="_blank" rel="noopener">getnotchnook.com<span class="vh"> (opens in a new tab)</span></a> describes that set, and the <a href="https://getnotchnook.com/press/notchnook-pro-fact-sheet.txt" target="_blank" rel="noopener">press fact sheet<span class="vh"> (opens in a new tab)</span></a> matches it. There is a 48-hour trial with no card.</p>
+<p>Choose Boring Notch when you want a free notch app for the song and the file shelf. <a href="https://theboring.name/" target="_blank" rel="noopener">theboring.name<span class="vh"> (opens in a new tab)</span></a> calls it free and open source. <a href="/blog/boring-notch-alternative/">A Boring Notch alternative</a> is the page for that search.</p>
+<p>Choose Alcove when you want notifications and Live Activities in the notch, in the style of a Dynamic Island. <a href="https://tryalcove.com/" target="_blank" rel="noopener">tryalcove.com<span class="vh"> (opens in a new tab)</span></a> says so, and the purchase button showed $12.99.</p>
+<p>Choose Atoll when you want media, live activities, timers and system HUDs from a GPL-3.0 project whose pages do not list a price. <a href="https://getatoll.app/" target="_blank" rel="noopener">getatoll.app<span class="vh"> (opens in a new tab)</span></a> and the <a href="https://github.com/Ebullioscopic/Atoll" target="_blank" rel="noopener">README<span class="vh"> (opens in a new tab)</span></a> are the source for that row.</p>"""),
+            ("prices", "Prices checked 2026-12-04", """
+<p>NotchNook's product page showed Pro at US$15 once, with US$24 struck through and labeled a Christmas sale, or US$3 a month. The same page showed Classic at US$15 once. The press fact sheet still lists Pro at US$19 once or US$3 a month, a 48-hour trial with no card, and one license for two Macs. Read the current price on NotchNook's site. Sale figures change.</p>
+<p>Boring Notch listed no purchase price. theboring.name calls the app free, and the GitHub project is GPL-3.0.</p>
+<p>Alcove's site showed $12.99. The FAQ says the purchase is one-time, updates are included, there is a 72-hour trial, and a license covers up to 3 devices.</p>
+<p>Atoll's site did not list a price. The README's install steps are a DMG download, with no purchase step. The license is GPL-3.0.</p>
+<p>Snapnotch is not sold on this site. It is in early access. Write to <a href="mailto:hello@jabble.si">hello@jabble.si</a>. This site does not name a price and does not take payment.</p>"""),
+            ("where-snapnotch-fits", "Where Snapnotch fits", """
+<p>Snapnotch is the capture column. Screen, Area and Scroll are the screenshots. Screen and Area are the recordings, with a timer and Stop. The focus timer starts at 25 minutes. The drop shelf is one tool in the row, not the reason for the app. <a href="/blog/music-or-capture/">Music, a file tray, or a capture</a> is that split.</p>
+<p>CleanShot X is a full screenshot and recording suite, and its site does not present it as a notch app. The comparison is <a href="/compare/cleanshot-x/">Snapnotch and CleanShot X</a>.</p>"""),
         ],
     },
     {
@@ -1299,9 +1342,22 @@ def markdown(post):
             text,
             flags=re.S,
         )
-        text = text.replace('<div class="qa">', "").replace("</div>", "")
         text = re.sub(r'<a [^>]*href="([^"]+)"[^>]*>', r"\1 ", text)
         text = text.replace("</a>", "")
+
+        def table_to_text(match):
+            lines = []
+            for row in re.findall(r"<tr>(.*?)</tr>", match.group(0), flags=re.S):
+                cells = [
+                    " ".join(re.sub(r"<[^>]+>", "", cell).split())
+                    for cell in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", row, flags=re.S)
+                ]
+                lines.append(" | ".join(cells))
+            return "\n".join(lines) + "\n\n"
+
+        text = re.sub(r"<table>.*?</table>", table_to_text, text, flags=re.S)
+        text = text.replace('<div class="table-scroll">', "")
+        text = text.replace('<div class="qa">', "").replace("</div>", "")
         text = text.replace("<ul>", "").replace("</ul>", "")
         text = text.replace("<li>", "- ").replace("</li>", "")
         text = text.replace("<p>", "").replace("</p>", "\n")
