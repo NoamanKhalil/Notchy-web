@@ -50,14 +50,18 @@
     if (x) x.href = `https://x.com/intent/post?text=${text}&url=${encoded}`;
     if (li) li.href = `https://www.linkedin.com/sharing/share-offsite/?url=${encoded}`;
     if (mail) mail.href = `mailto:?subject=${text}&body=${encoded}`;
+    let copiedTimer = 0;
     wrap.querySelector("[data-share-copy]")?.addEventListener("click", async () => {
       const done = wrap.querySelector("[data-share-done]");
+      let note = "Copy the address from the bar";
       try {
         await navigator.clipboard.writeText(url);
-        if (done) done.textContent = "Link copied";
-      } catch (err) {
-        if (done) done.textContent = "Copy the address from the bar";
-      }
+        note = "Copied";
+      } catch (err) {}
+      if (!done) return;
+      done.textContent = note;
+      clearTimeout(copiedTimer);
+      copiedTimer = setTimeout(() => { done.textContent = ""; }, 2000);
     });
   });
 
