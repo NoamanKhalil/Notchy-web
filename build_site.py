@@ -801,10 +801,10 @@ GTM = """<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZKZ9
 VERIFY = '<meta name="google-site-verification" content="vjSgGRWbobDUptTRhJutNGLSnC2FFEuqzRib3nmJ7TQ">'
 
 
-def shell(title, description, body, path, blog=False, blog_current=False, verify=False, extra_head=""):
+def shell(title, description, body, path, blog=False, blog_current=False, verify=False, extra_head="", blog_css="20261103b"):
     css = '<link rel="stylesheet" href="/styles.css?v=20261129a">'
     if blog:
-        css += '\n<link rel="stylesheet" href="/blog.css?v=20261103b">'
+        css += f'\n<link rel="stylesheet" href="/blog.css?v={blog_css}">'
         css += '\n<link rel="alternate" type="application/rss+xml" title="Snapnotch blog" href="/blog/rss.xml">'
     return f"""<!doctype html>
 <html lang="en">
@@ -847,8 +847,9 @@ def write(path, text):
     dest.write_text(text, encoding="utf-8")
 
 
-def icon(path):
-    return f'<svg viewBox="0 0 24 24" aria-hidden="true">{path}</svg>'
+def icon(path, size=None):
+    dims = f' width="{size}" height="{size}"' if size else ""
+    return f'<svg viewBox="0 0 24 24"{dims} aria-hidden="true">{path}</svg>'
 
 
 RECT = '<rect x="4" y="5" width="16" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>'
@@ -1145,10 +1146,10 @@ def share(path, title, end=False):
     klass = "share share-end" if end else "share"
     return f'''<div class="{klass}" data-share data-path="{esc(path)}" data-title="{esc(title)}">
   <span class="share-label">Share</span>
-  <a class="share-btn" data-share-x href="https://x.com/intent/post" target="_blank" rel="noopener" aria-label="Share on X (opens in a new tab)">{icon('<path fill="currentColor" d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9Zm-1.3 19.5h2L6.5 3.2H4.3Z"/>')}</a>
-  <a class="share-btn" data-share-li href="https://www.linkedin.com/sharing/share-offsite/" target="_blank" rel="noopener" aria-label="Share on LinkedIn (opens in a new tab)">{icon('<path fill="currentColor" d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V24h-4V8.5zM8.5 8.5h3.8v2.1h.1c.5-1 1.8-2.1 3.8-2.1 4 0 4.8 2.6 4.8 6V24h-4v-7.7c0-1.8 0-4.1-2.5-4.1s-2.9 2-2.9 4V24h-4V8.5z"/>')}</a>
-  <a class="share-btn" data-share-mail href="mailto:" aria-label="Share by email">{icon('<rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8"/>')}</a>
-  <button type="button" class="share-btn" data-share-copy aria-label="Copy link">{icon('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>')}</button>
+  <a class="share-btn" data-share-x href="https://x.com/intent/post" target="_blank" rel="noopener" aria-label="Share on X (opens in a new tab)">{icon('<path fill="currentColor" d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9Zm-1.3 19.5h2L6.5 3.2H4.3Z"/>', 18)}</a>
+  <a class="share-btn" data-share-li href="https://www.linkedin.com/sharing/share-offsite/" target="_blank" rel="noopener" aria-label="Share on LinkedIn (opens in a new tab)">{icon('<path fill="currentColor" d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V24h-4V8.5zM8.5 8.5h3.8v2.1h.1c.5-1 1.8-2.1 3.8-2.1 4 0 4.8 2.6 4.8 6V24h-4v-7.7c0-1.8 0-4.1-2.5-4.1s-2.9 2-2.9 4V24h-4V8.5z"/>', 18)}</a>
+  <a class="share-btn" data-share-mail href="mailto:" aria-label="Share by email">{icon('<rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8"/>', 18)}</a>
+  <button type="button" class="share-btn" data-share-copy aria-label="Copy link">{icon('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>', 18)}</button>
   <span class="share-done" data-share-done role="status"></span>
 </div>'''
 
@@ -1322,16 +1323,30 @@ def blog_index():
     return shell("Snapnotch blog: the notch, put to work", "Guides for Snapnotch, the Mac app that lives in the notch: glow, screenshots, recording and tools.", body, "/blog/", blog=True, blog_current=True)
 
 
+def post_social(post):
+    image = f'{HOST}/assets/blog/{post["slug"]}.jpg'
+    return (
+        f'<meta property="og:image" content="{image}">\n'
+        f'<meta name="twitter:card" content="summary_large_image">\n'
+        f'<meta name="twitter:image" content="{image}">\n'
+    )
+
+
+def related_block(posts):
+    if not posts:
+        return ""
+    items = "".join(
+        f'<li><a href="/blog/{p["slug"]}/">{card_thumb(p, "related-img")}'
+        f'<span class="related-copy"><span class="card-date">{esc(p["topic"])} · {p["minutes"]} min read</span>'
+        f'<span class="card-title">{esc(p["title"])}</span></span></a></li>'
+        for p in posts
+    )
+    return f'<section class="related" aria-labelledby="related-title"><h2 id="related-title">Keep reading</h2><ul>{items}</ul></section>'
+
+
 def post_page(post, nxt):
     toc = "".join(f'<li><a href="#{i}">{esc(h)}</a></li>' for i, h, _ in post["sections"])
     prose = "".join(f'<h2 id="{i}">{esc(h)}</h2>{body}' for i, h, body in post["sections"])
-    related = ""
-    if nxt:
-        items = "".join(
-            f'<li><a href="/blog/{p["slug"]}/"><span class="card-date">{esc(p["topic"])} · {p["minutes"]} min read</span><span class="card-title">{esc(p["title"])}</span><span class="card-desc">{esc(p["description"])}</span></a></li>'
-            for p in nxt
-        )
-        related = f'<section class="related" aria-labelledby="related-title"><h2 id="related-title">Keep reading</h2><ul>{items}</ul></section>'
     next_link = ""
     if nxt:
         p = nxt[0]
@@ -1355,8 +1370,8 @@ def post_page(post, nxt):
     {next_link}
     <p class="plain-copy">Also as <a href="/blog/{post["slug"]}.md">plain text</a>, for AI assistants and readers.</p>
     <aside class="end-cta"><p><b>Screenshot, record, focus.</b> All from the notch.</p><a class="pill primary" href="{MAIL}">Get Snapnotch</a></aside>
-    {related}
   </article>
+  {related_block(nxt)}
 </div>
 </main>"""
     return shell(
@@ -1366,7 +1381,8 @@ def post_page(post, nxt):
         path,
         blog=True,
         blog_current=True,
-        extra_head=blog_jsonld(post),
+        extra_head=post_social(post) + blog_jsonld(post),
+        blog_css="20261205a",
     )
 
 
