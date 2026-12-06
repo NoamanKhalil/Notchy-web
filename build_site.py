@@ -799,9 +799,22 @@ GTM = """<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZKZ9
 
 
 VERIFY = '<meta name="google-site-verification" content="vjSgGRWbobDUptTRhJutNGLSnC2FFEuqzRib3nmJ7TQ">'
+SITE_VERIFICATION = '<meta name="google-site-verification" content="PNq2JQ3AN3eA_hHCWwL7GVqoGKDJyL4gdXywEhZkAY8" />'
+
+
+def place_site_verification(extra_head):
+    lines = extra_head.split("\n") if extra_head else []
+    cut = 0
+    while cut < len(lines) and lines[cut].startswith("<meta "):
+        cut += 1
+    if cut:
+        lines.insert(cut, SITE_VERIFICATION)
+        return "", "\n".join(lines)
+    return SITE_VERIFICATION + "\n", extra_head
 
 
 def shell(title, description, body, path, blog=False, blog_current=False, verify=False, extra_head="", blog_css="20261103b"):
+    shared_meta, extra_head = place_site_verification(extra_head)
     css = '<link rel="stylesheet" href="/styles.css?v=20261129a">'
     if blog:
         css += f'\n<link rel="stylesheet" href="/blog.css?v={blog_css}">'
@@ -816,7 +829,7 @@ def shell(title, description, body, path, blog=False, blog_current=False, verify
 <link rel="canonical" href="{HOST}{path}">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131315" media="(prefers-color-scheme: dark)">
-<link rel="icon" id="favicon" href="/assets/icon/favicon-light.png">
+{shared_meta}<link rel="icon" id="favicon" href="/assets/icon/favicon-light.png">
 <link rel="apple-touch-icon" href="/assets/icon/apple-touch-light.png">
 {css}
 {extra_head}
