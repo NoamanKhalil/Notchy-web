@@ -25,6 +25,7 @@ Snapnotch is not related to notchy.dev.
 - [What is the MacBook notch for?](https://snapnotch.app/blog/what-is-the-macbook-notch/)
 - [A NotchNook alternative](https://snapnotch.app/blog/notchnook-alternative/)
 - [What else lives in the notch](https://snapnotch.app/blog/other-notch-apps/)
+- [Screenshot and Scrolling-Screenshot Apps for Mac](https://snapnotch.app/blog/screenshot-apps-for-mac/)
 - [A Boring Notch Alternative (and Other Free Notch Apps)](https://snapnotch.app/blog/boring-notch-alternative/)
 - [Best Notch Apps for MacBook (What Each One Actually Does)](https://snapnotch.app/blog/best-notch-apps-for-macbook/)
 - [NotchNook vs Boring Notch vs Alcove vs Snapnotch](https://snapnotch.app/blog/notchnook-vs-boring-notch-vs-alcove/)

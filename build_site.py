@@ -59,6 +59,7 @@ MORE_GUIDES = [
     ("Dynamic Island for Mac", "/blog/dynamic-island-for-mac/"),
     ("NotchNook alternative", "/blog/notchnook-alternative/"),
     ("Scrolling screenshot", "/blog/scrolling-screenshot-mac/"),
+    ("Screenshot apps", "/blog/screenshot-apps-for-mac/"),
     ("MacBook notch", "/blog/what-is-the-macbook-notch/"),
     ("Record your Mac", "/blog/record-your-mac-screen/"),
     ("Focus timer", "/blog/focus-timer-mac/"),
@@ -601,6 +602,43 @@ POSTS = [
 <p>Atoll is the fifth notch comparison. Checked 2026-12-04, its README describes media, live activities, timers and system HUDs. The license is GPL-3.0, and getatoll.app does not list a price. The README says Atoll is designed for MacBooks with a notch and that external displays are supported. That sentence is about Atoll. The page is <a href="/compare/atoll/">Snapnotch and Atoll</a>.</p>
 <p>CleanShot X is a full screenshot and recording suite. Its site does not present it as a notch app. The page is <a href="/compare/cleanshot-x/">Snapnotch and CleanShot X</a>.</p>
 <p>Snapnotch is in early access. Write to <a href="mailto:hello@jabble.si">hello@jabble.si</a>. This site does not name a price and does not take payment.</p>"""),
+        ],
+    },
+    {
+        "slug": "screenshot-apps-for-mac",
+        "title": "Screenshot and Scrolling-Screenshot Apps for Mac",
+        "topic": "Capture",
+        "topic_slug": "capture",
+        "thumb": "capture",
+        "date": "2026-12-07",
+        "minutes": 5,
+        "description": "The best screenshot app for Mac depends on the job. The built-in tool, CleanShot X, and Snapnotch do different work.",
+        "quick": "The best screenshot app for Mac is the one that does the job you have. The Mac's own Screenshot tool takes a still or a simple recording, and it does not make a scrolling screenshot. CleanShot X is a full capture and recording suite with markup and cloud sharing. Snapnotch takes the shot and the recording from the notch, including a scrolling page. This site does not name a price for Snapnotch.",
+        "sections": [
+            ("which-job", "The best screenshot app for Mac depends on the job", """
+<p>The best screenshot app for Mac depends on the job you actually have. A still of the screen is one job. A page that runs past the window is another. A recording you will mark up and send to someone else is a third. The Mac's own tool, CleanShot X, and Snapnotch each cover a different part of that list.</p>
+<div class="table-scroll"><table>
+<caption class="vh">What each screenshot option does</caption>
+<thead><tr><th scope="col">Option</th><th scope="col">What it does</th><th scope="col">Choose it when</th></tr></thead>
+<tbody>
+<tr><td>macOS Screenshot</td><td>Whole screen, a window, or an area. A recording of those. No scrolling screenshot.</td><td>The picture or the recording can stay as it is.</td></tr>
+<tr><td>CleanShot X</td><td>Screenshots and screen recording, plus scrolling capture, annotation, a video editor, and cloud sharing.</td><td>You want deep markup, editing, or a link to share.</td></tr>
+<tr><td>Snapnotch</td><td>Screenshots of the whole screen, an area, or a scrolling page, from the notch. A recording of the screen or an area, with a timer and Stop. Early access. No price on this site.</td><td>You want the capture from the notch.</td></tr>
+</tbody>
+</table></div>"""),
+            ("built-in", "When the built-in tool is enough", """
+<p>Use the Mac's own tool when you need a picture of the screen, a window, or an area, or a simple recording, and you do not need a long page.</p>
+<p>Checked on 7 December 2026 on <a href="https://support.apple.com/guide/mac-help/take-a-screenshot-mh26782/mac" target="_blank" rel="noopener">https://support.apple.com/guide/mac-help/take-a-screenshot-mh26782/mac<span class="vh"> (opens in a new tab)</span></a>, Shift Command 3 takes the whole screen. Shift Command 4 takes an area. Press the Space bar, then click a window or the menu bar. Shift Command 5 opens Screenshot, the toolbar. Its tools are a shot of the whole screen, a window, or a portion, and a recording of those same three. Pictures from the shortcuts are saved to the desktop. <a href="/blog/mac-already-screenshots/">The Mac already takes the shot</a> is that set of keys.</p>
+<p>Apple's guide does not list a scrolling screenshot. The keys and the toolbar photograph the screen you see. They do not follow a page that runs past the window. A chat, a document, or a web page that keeps going needs a tool that scrolls.</p>
+<p>A search for the best screen recorder for Mac can stop at that toolbar when the recording is simple. You stop it from the menu bar. The options include a delay before the capture starts. That delay is a wait. It is not a timer that runs while the recording is going. Afterward, a floating thumbnail can open a window to mark up the screenshot or trim the recording. That is enough for an arrow or a trim. It is not a markup suite, and it is not cloud sharing.</p>"""),
+            ("cleanshot", "When CleanShot X is the better pick", """
+<p>Choose CleanShot X when you want deep markup and editing, or cloud sharing. Checked on 7 December 2026 on <a href="https://cleanshot.com/" target="_blank" rel="noopener">https://cleanshot.com/<span class="vh"> (opens in a new tab)</span></a>, the site describes screenshots and screen recording, scrolling capture of full pages, long chats, documents and code, markup that can redact, add a background, or crop, a video editor, and CleanShot Cloud for sharing with one click.</p>
+<p>That is the better pick when you will annotate the shot before someone else sees it, or when the recording should be edited and sent as a link. Snapnotch's pages do not describe that editing suite or that cloud. The comparison on this site is <a href="/compare/cleanshot-x/">Snapnotch and CleanShot X</a>.</p>
+<p>Prices checked on 7 December 2026 on <a href="https://cleanshot.com/pricing" target="_blank" rel="noopener">https://cleanshot.com/pricing<span class="vh"> (opens in a new tab)</span></a>. CleanShot Basic was $35, pay once, with one year of updates and an optional renewal at $19 a year. The Basic card also said pay once, use forever, and it listed 1 GB of cloud storage. CleanShot Pro was $10 per user per month, billed annually. Pro stays up to date and adds unlimited cloud storage, custom branding, and team features. Both plans include the full Mac app. The page said prices are in USD, and that CleanShot requires macOS 13.0 or newer. That line is about CleanShot. The page also described a 30-day money-back guarantee.</p>"""),
+            ("scrolling-page", "A scrolling page from the notch", """
+<p>A search for the best scrolling screenshot app for Mac is about one image of a page that runs past the window. The Mac's own keys do not do that. CleanShot X does, from the check above. In Snapnotch the button is Scroll, next to Screen and Area. The keys are <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>7</kbd> for the scrolling page, and <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>3</kbd> and <kbd>4</kbd> for the screen and an area. <a href="/blog/scrolling-screenshot-mac/">Scrolling screenshots on a Mac</a> is the longer note on that button.</p>
+<p>The same panel records the whole screen or an area. The control shows a timer and Stop. <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>5</kbd> and <kbd>6</kbd> start and stop those recordings. <a href="/blog/screen-recording/">Record the screen from the notch</a> walks through that. <a href="/blog/notch-app-screenshot-and-recording/">Is there a notch app that takes screenshots and records the screen?</a> names these same controls.</p>
+<p>Snapnotch is where the shot starts. It is not the markup suite, and it is not the cloud link. Choose it when you want the capture from the notch: the whole screen, an area, a scrolling page, or a recording with a timer. It is in early access. Write to <a href="mailto:hello@jabble.si">hello@jabble.si</a>. This site does not name a price and does not take payment. The preview on this website does not take the shot. The Mac app is the one that does.</p>"""),
         ],
     },
     {
@@ -1396,7 +1434,7 @@ def post_page(post, nxt):
         blog=True,
         blog_current=True,
         extra_head=post_social(post) + blog_jsonld(post),
-        blog_css="20261205a",
+        blog_css="20261207a",
     )
 
 
