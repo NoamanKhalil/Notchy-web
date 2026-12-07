@@ -916,7 +916,8 @@ HOME = f"""
     <div class="frame">
       <div class="hero-icon" aria-hidden="true"><img class="mark-light" src="/assets/icon/light-pointer.png" alt="" width="128" height="128"><img class="mark-dark" src="/assets/icon/dark-pointer.png" alt="" width="128" height="128"></div>
       <p class="eyebrow">For Mac</p>
-      <h1>Screenshot, record, focus. All from the notch.</h1>
+      <h1>Snapnotch, the notch app for Mac</h1>
+      <p class="hero-tag">Screenshot, record, focus. All from the notch.</p>
       <p class="lede">Snapnotch is your own Mac app. It turns the notch at the top of the screen into something you can use. A soft light appears as your pointer gets near, and it gets brighter the closer it gets.</p>
       <p class="former-name">Snapnotch was previously called Notchy.</p>
       <div class="cta-row">
@@ -2213,12 +2214,28 @@ def check_internal_links():
 def main():
     print("thumbs", render_thumbs())
     write("index.html", shell(
-        "Snapnotch for Mac · Screenshot, record, focus, from the notch",
+        "Snapnotch: the notch app for Mac · Screenshot, record, focus",
         "Snapnotch turns the notch on your Mac into shortcuts, screenshots, screen recording and tools. The glow brightens as the pointer gets close.",
         HOME,
         "/",
         verify=True,
-        extra_head=home_jsonld(),
+        extra_head=(
+            "<style>\n"
+            ".hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.15rem); }\n"
+            ".hero-tag {\n"
+            "  margin: 14px auto 0;\n"
+            "  max-width: 36rem;\n"
+            "  color: var(--ink);\n"
+            "  font-family: var(--display);\n"
+            "  font-size: clamp(1.2rem, 2.4vw, 1.55rem);\n"
+            "  font-weight: 600;\n"
+            "  letter-spacing: -0.03em;\n"
+            "  line-height: 1.25;\n"
+            "  text-wrap: balance;\n"
+            "}\n"
+            "</style>\n"
+            + home_jsonld()
+        ),
     ))
     write("blog/index.html", blog_index())
     write("blog/rss.xml", rss())
