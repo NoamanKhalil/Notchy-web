@@ -251,20 +251,24 @@ POSTS = [
     },
     {
         "slug": "focus-timer-mac",
-        "title": "A focus timer on the Mac",
+        "title": "A Pomodoro / Focus Timer in the MacBook Notch",
         "topic": "Tools",
         "topic_slug": "tools",
         "thumb": "tools",
         "date": "2026-11-02",
-        "minutes": 2,
-        "description": "A focus timer on the Mac can sit in the notch. Snapnotch's starts at 25 minutes and counts down in the panel.",
-        "quick": "People search for a Pomodoro timer or a menu bar timer on the Mac. Snapnotch's focus timer starts at 25 minutes, in the notch panel, next to the screenshot and the recording.",
+        "updated": "2026-12-11",
+        "minutes": 3,
+        "description": "Yes. Snapnotch puts a Pomodoro timer in the Mac notch. The focus timer starts at 25 minutes and counts down in the panel.",
+        "quick": "Yes. Snapnotch puts a Pomodoro timer in the Mac notch. The focus timer starts at 25 minutes and counts down in the panel, next to the screenshot and the recording.",
         "sections": [
-            ("the-search", "Pomodoro, menu bar timer, focus timer", """
-<p>A focus timer on the Mac can sit in the notch: Snapnotch's starts at 25 minutes and counts down in the panel. A Pomodoro timer and a menu bar timer are the same job: a block of time, then a stop. In the tools row the button reads "25 min" until it is running, then it counts down.</p>
+            ("in-the-notch", "A Pomodoro timer in the Mac notch", """
+<p>Yes. Snapnotch puts a Pomodoro timer in the Mac notch. Its focus timer starts at 25 minutes and counts down in the panel. In the tools row the button reads "25 min" until it is running, then it counts down.</p>
 <p>It does not keep a history, and it does not schedule the break after the block. It is the 25 minutes.</p>"""),
-            ("where-it-sits", "It sits in the notch", """
-<p>You do not keep a separate timer in the Dock. Open the notch and it is in the tools row, beside Shelf, Copy Text, Color, and Scan QR. Starting it does not take a screenshot. The capture buttons stay next to it.</p>
+            ("menu-bar", "A Pomodoro timer in the Mac menu bar", """
+<p>A Pomodoro timer in the Mac menu bar is that same block of time at the top of the screen. <a href="/blog/what-is-the-macbook-notch/">The MacBook notch</a> is the black shape in the menu bar, and Snapnotch's focus timer is in the panel that drops from it. Rest the pointer on the notch, or click it. In a full-screen app the glow stays off, and only a click opens the panel.</p>
+<p>You do not keep a separate timer in the Dock.</p>"""),
+            ("focus-timer-mac", "A focus timer on the Mac", """
+<p>A focus timer on the Mac, in Snapnotch, is that countdown. It sits in the tools row, beside Shelf, Copy Text, Color, and Scan QR. Starting it does not take a screenshot. The capture buttons stay next to it.</p>
 <p><a href="/blog/tools/">Tools in the notch panel</a> lists the rest of that row, including the ones you can leave off.</p>"""),
         ],
     },
@@ -1411,7 +1415,7 @@ def post_page(post, nxt):
   <article class="post">
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Snapnotch</a></li><li><a href="/blog/">Blog</a></li><li><a href="/blog/topic/{post["topic_slug"]}/">{esc(post["topic"])}</a></li><li aria-current="page">{esc(post["title"])}</li></ol></nav>
     <h1>{esc(post["title"])}</h1>
-    <p class="byline">By Noaman Khalil, maker of Snapnotch · <time datetime="{post["date"]}">{pretty_date(post["date"])}</time> · {post["minutes"]} min read</p>
+    <p class="byline">By Noaman Khalil, maker of Snapnotch · <time datetime="{post["date"]}">{pretty_date(post["date"])}</time>{f' · Updated <time datetime="{post["updated"]}">{pretty_date(post["updated"])}</time>' if post.get("updated") else ""} · {post["minutes"]} min read</p>
     {share(path, post["title"])}
     <aside class="quick-answer" aria-label="Quick answer"><p class="qa-label">Quick answer</p><p>{esc(post["quick"])}</p></aside>
     <details class="toc-inline"><summary>On this page</summary><ol>{toc}</ol></details>
@@ -1558,6 +1562,7 @@ def blog_jsonld(post):
             "@type": "BlogPosting",
             "headline": post["title"],
             "datePublished": post["date"],
+            **({"dateModified": post["updated"]} if post.get("updated") else {}),
             "author": {"@type": "Person", "name": "Noaman Khalil"},
             "url": url,
             "mainEntityOfPage": url,
@@ -1928,7 +1933,7 @@ LLMS_GUIDES = [
     ("How to record your Mac screen", "/blog/record-your-mac-screen/"),
     ("Copy text from the screen on a Mac", "/blog/copy-text-from-the-screen/"),
     ("A color picker on the Mac", "/blog/color-picker-mac/"),
-    ("A focus timer on the Mac", "/blog/focus-timer-mac/"),
+    ("A Pomodoro / Focus Timer in the MacBook Notch", "/blog/focus-timer-mac/"),
     ("What is the MacBook notch for?", "/blog/what-is-the-macbook-notch/"),
     ("A NotchNook alternative", "/blog/notchnook-alternative/"),
     ("What else lives in the notch", "/blog/other-notch-apps/"),
@@ -1980,7 +1985,7 @@ Snapnotch is not related to notchy.dev.
 def sitemap():
     urls = [("/", None), ("/blog/", None)]
     for post in sorted(POSTS, key=lambda item: item["date"], reverse=True):
-        urls.append((f'/blog/{post["slug"]}/', post["date"]))
+        urls.append((f'/blog/{post["slug"]}/', post.get("updated") or post["date"]))
     for slug, _name, _intro in TOPICS:
         urls.append((f"/blog/topic/{slug}/", None))
     for _name, href, _title in COMPARE_LINKS:
@@ -2128,7 +2133,7 @@ def check_schema():
         "copy-text-from-the-screen": "To copy text from the Mac screen, open the notch and choose Copy Text",
         "color-picker-mac": "To pick a color on the Mac, open the notch and choose Color",
         "scrolling-screenshot-mac": "A scrolling screenshot on a Mac is one image of a page",
-        "focus-timer-mac": "A focus timer on the Mac can sit in the notch",
+        "focus-timer-mac": "Yes. Snapnotch puts a Pomodoro timer in the Mac notch",
         "snapnotch-is-not-notchy": "No, Snapnotch (snapnotch.app) is not the " + "Not" + "chy" + " app sold at notchy.dev",
     }
     for post in POSTS:
@@ -2142,6 +2147,11 @@ def check_schema():
         url = HOST + f'/blog/{post["slug"]}/'
         if posting.get("headline") != post["title"] or posting.get("datePublished") != post["date"]:
             raise SystemExit(f"BlogPosting fields mismatch: {post['slug']}")
+        if post.get("updated"):
+            if posting.get("dateModified") != post["updated"]:
+                raise SystemExit(f"BlogPosting dateModified mismatch: {post['slug']}")
+        elif "dateModified" in posting:
+            raise SystemExit(f"BlogPosting has an unexpected dateModified: {post['slug']}")
         if posting.get("url") != url or posting.get("mainEntityOfPage") != url:
             raise SystemExit(f"BlogPosting url mismatch: {post['slug']}")
         author = posting.get("author") or {}

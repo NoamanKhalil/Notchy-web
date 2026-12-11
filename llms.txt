@@ -21,7 +21,7 @@ Snapnotch is not related to notchy.dev.
 - [How to record your Mac screen](https://snapnotch.app/blog/record-your-mac-screen/)
 - [Copy text from the screen on a Mac](https://snapnotch.app/blog/copy-text-from-the-screen/)
 - [A color picker on the Mac](https://snapnotch.app/blog/color-picker-mac/)
-- [A focus timer on the Mac](https://snapnotch.app/blog/focus-timer-mac/)
+- [A Pomodoro / Focus Timer in the MacBook Notch](https://snapnotch.app/blog/focus-timer-mac/)
 - [What is the MacBook notch for?](https://snapnotch.app/blog/what-is-the-macbook-notch/)
 - [A NotchNook alternative](https://snapnotch.app/blog/notchnook-alternative/)
 - [What else lives in the notch](https://snapnotch.app/blog/other-notch-apps/)
