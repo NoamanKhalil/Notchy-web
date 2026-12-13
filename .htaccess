@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# trynotchy.app is a parked alias of this document root, and www.snapnotch.app
+# serves the same files. Send both to the canonical host in one hop.
+# The path is unchanged, and the query string is kept.
+# snapnotch.app itself is not matched, so this cannot loop.
+# HTTPS forcing, directory slashes and the 404 page stay outside this file.
+RewriteCond %{HTTP_HOST} ^(www\.)?trynotchy\.app$ [NC,OR]
+RewriteCond %{HTTP_HOST} ^www\.snapnotch\.app$ [NC]
+RewriteRule ^(.*)$ https://snapnotch.app/$1 [R=301,L]
