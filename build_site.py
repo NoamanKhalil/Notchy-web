@@ -831,7 +831,7 @@ def header(blog_current=False):
 </header>"""
 
 
-GTM = """<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZKZ98FV"></script>
+GTM = """<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5J7R7VS6"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
