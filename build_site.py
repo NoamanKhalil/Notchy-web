@@ -170,23 +170,37 @@ POSTS = [
     },
     {
         "slug": "notchnook-alternative",
-        "title": "A NotchNook alternative",
+        "title": "A NotchNook Alternative for Mac: Snapnotch and Other Options",
         "topic": "The app",
         "topic_slug": "the-app",
         "thumb": "app",
         "date": "2026-11-02",
-        "minutes": 3,
-        "description": "A NotchNook alternative only helps if you wanted a different job. NotchNook is music, files, and a calendar. Snapnotch is the screenshot and the recording.",
-        "quick": "NotchNook alternative, Boring Notch alternative, and Alcove alternative are the same search. Those apps are music, files, and a calendar. Snapnotch is the alternative when the job is a screenshot or a recording.",
+        "updated": "2026-12-14",
+        "minutes": 5,
+        "description": "A NotchNook alternative depends on the job. Snapnotch takes the screenshot and the recording. Keep NotchNook for music and files.",
+        "quick": "For a NotchNook alternative, use Snapnotch for a screenshot or a recording from the notch. Keep NotchNook for music, a calendar, files, a teleprompter and AI agents. Boring Notch is music and a file shelf. Alcove is a Dynamic Island. This site does not name a price for Snapnotch.",
         "sections": [
-            ("which-part", "Which part you actually wanted", """
-<p>"NotchNook alternative" shows up next to "Boring Notch alternative" and "Alcove alternative." Someone tried a notch app, or read about one, and wants another. The useful split is the job.</p>
-<p>On its own site, NotchNook Pro is music, a calendar, files, a teleprompter, and AI agents. Classic is media controls, Calendar, widgets, and a file tray. Boring Notch describes music with a visualizer, a calendar, a file shelf that can AirDrop, and the Mac's volume and brightness display. Alcove presents itself as a Dynamic Island for the Mac.</p>
-<p>Snapnotch does not play the song in the notch, and it does not try to be that island.</p>"""),
-            ("when-it-is-snapnotch", "When the alternative is Snapnotch", """
-<p>Snapnotch is the one to look at when the job is the screen. Screenshot the whole screen, an area, or a long scrolling page. Record the screen or an area, with a timer and Stop. A 25 minute focus timer, a drop shelf, copy text, a color picker, and Scan QR sit in the same panel.</p>
-<p>If you wanted the file tray and the music controls, NotchNook or Boring Notch is the closer match. Their pages are where to read the price and the current list. This site does not sell a license.</p>
-<p>The dated comparisons are <a href="/compare/notchnook/">Snapnotch and NotchNook</a>, <a href="/compare/boring-notch/">Snapnotch and Boring Notch</a>, and <a href="/compare/alcove/">Snapnotch and Alcove</a>.</p>"""),
+            ("what-to-open", "What to open instead", """
+<p>A NotchNook alternative for Mac is Snapnotch for the shot and the recording. NotchNook stays the better pick for music, a calendar, files, a teleprompter and AI agents.</p>
+<p>Boring Notch and Alcove are the other apps in this search. One is music and a file shelf. The other is a Dynamic Island. <a href="/blog/best-notch-apps-for-macbook/">Best notch apps for MacBook</a> is the longer table, and its price check is from 4 December 2026.</p>"""),
+            ("when-notchnook", "When NotchNook is still the better pick", """
+<p>Checked on 14 December 2026 on <a href="https://getnotchnook.com/" target="_blank" rel="noopener">https://getnotchnook.com/<span class="vh"> (opens in a new tab)</span></a>, the page describes music, a calendar, files, a teleprompter and AI agents. It says Pro and Classic both work on Macs without a notch. Pro needs Apple silicon. Classic also runs on Intel Macs. Both need macOS 14.6 or later. The trial runs 48 hours with every feature, and the FAQ says no card.</p>
+<p>On that same check, the Pro card showed $15 once, with $24 struck through, as a Christmas price until December 31. Classic showed $10 once. One license covers up to 2 Macs. Checked on 14 December 2026 on <a href="https://getnotchnook.com/press/notchnook-pro-fact-sheet.txt" target="_blank" rel="noopener">https://getnotchnook.com/press/notchnook-pro-fact-sheet.txt<span class="vh"> (opens in a new tab)</span></a>, the fact sheet still lists Pro at US$19 once or US$3 a month, a 48-hour trial with no card, and one license for two Macs. The sheet does not show the $15 Christmas price.</p>
+<p><a href="/compare/notchnook/">Snapnotch and NotchNook</a> is the comparison on this site. It keeps a price note from 29 November 2026. The figures in this section are from 14 December 2026. NotchNook's line about Macs without a notch is theirs. This site does not say whether Snapnotch runs on a Mac without a notch or on an external display.</p>"""),
+            ("when-snapnotch", "When the NotchNook alternative is Snapnotch", """
+<p>Open Snapnotch when the job is the screen. Screen, Area and Scroll take the whole screen, an area, or a scrolling page. Record Screen and Record Area show a timer and Stop. A 25-minute focus timer, a drop shelf, copy text, a color picker and Scan QR sit in the same panel.</p>
+<p>Snapnotch does not play music in the notch. The shelf is one tool in that row. Snapnotch is in early access. Write to <a href="mailto:hello@jabble.si">hello@jabble.si</a>. This site does not name a price and does not take payment.</p>"""),
+            ("other-options", "Boring Notch and Alcove", """
+<p>For "notchnook alternatives free", start with Boring Notch. Checked on 14 December 2026 on <a href="https://theboring.name/" target="_blank" rel="noopener">https://theboring.name/<span class="vh"> (opens in a new tab)</span></a>, the page description calls Boring Notch free and open source, and says it turns the MacBook notch into a music player.</p>
+<p>Checked on 14 December 2026 on <a href="https://raw.githubusercontent.com/TheBoredTeam/boring.notch/main/README.md" target="_blank" rel="noopener">https://raw.githubusercontent.com/TheBoredTeam/boring.notch/main/README.md<span class="vh"> (opens in a new tab)</span></a>, the README describes a music control with a visualizer, calendar integration, a file shelf with AirDrop, and a replacement for the Mac's volume, brightness and backlight display. It asks for macOS 14 Sonoma or later, on Apple silicon or Intel. Install is a DMG or a Homebrew cask, and those steps list no purchase price. The license file, checked the same day at <a href="https://raw.githubusercontent.com/TheBoredTeam/boring.notch/main/LICENSE" target="_blank" rel="noopener">https://raw.githubusercontent.com/TheBoredTeam/boring.notch/main/LICENSE<span class="vh"> (opens in a new tab)</span></a>, is GPL-3.0.</p>
+<p>Alcove is the Dynamic Island. Checked on 14 December 2026 on <a href="https://tryalcove.com/" target="_blank" rel="noopener">https://tryalcove.com/<span class="vh"> (opens in a new tab)</span></a>, the page lists instant notifications, Live Activities, swipe gestures, customizable HUDs and lock screen widgets, and it asks for macOS 15 or later. The purchase button showed $12.99. Checked on 14 December 2026 on <a href="https://www.tryalcove.com/faqs" target="_blank" rel="noopener">https://www.tryalcove.com/faqs<span class="vh"> (opens in a new tab)</span></a>, the FAQ says the purchase is one-time, updates are included, there is a 72-hour trial, a license covers up to 3 devices, and a full refund is available within 14 days.</p>
+<p><a href="/blog/notchnook-vs-boring-notch-vs-alcove/">NotchNook vs Boring Notch vs Alcove</a> compares those three with Snapnotch. The price column there is from 4 December 2026.</p>"""),
+            ("questions", "Questions", """
+<div class="qa">
+<details><summary>What should I open if I do not want NotchNook?</summary><p>Open Snapnotch for a screenshot or a recording. Boring Notch covers music and a file shelf. Checked on 14 December 2026 on <a href="https://theboring.name/" target="_blank" rel="noopener">https://theboring.name/<span class="vh"> (opens in a new tab)</span></a>, that page calls the app free. Alcove is the Dynamic Island. Checked on 14 December 2026 on <a href="https://tryalcove.com/" target="_blank" rel="noopener">https://tryalcove.com/<span class="vh"> (opens in a new tab)</span></a>, the button showed $12.99.</p></details>
+<details><summary>When is NotchNook the better pick?</summary><p>When you want music, a calendar, files, a teleprompter and AI agents together. Checked on 14 December 2026 on <a href="https://getnotchnook.com/" target="_blank" rel="noopener">https://getnotchnook.com/<span class="vh"> (opens in a new tab)</span></a>, the Pro card showed $15 once, with $24 struck through until December 31, and Classic showed $10 once.</p></details>
+<details><summary>Does Snapnotch play music in the notch?</summary><p>No. It takes screenshots and recordings. Write to <a href="mailto:hello@jabble.si">hello@jabble.si</a> for early access. This site does not name a price and does not take payment.</p></details>
+</div>"""),
         ],
     },
     {
@@ -1935,7 +1949,7 @@ LLMS_GUIDES = [
     ("A color picker on the Mac", "/blog/color-picker-mac/"),
     ("A Pomodoro / Focus Timer in the MacBook Notch", "/blog/focus-timer-mac/"),
     ("What is the MacBook notch for?", "/blog/what-is-the-macbook-notch/"),
-    ("A NotchNook alternative", "/blog/notchnook-alternative/"),
+    ("A NotchNook Alternative for Mac: Snapnotch and Other Options", "/blog/notchnook-alternative/"),
     ("What else lives in the notch", "/blog/other-notch-apps/"),
 ]
 
