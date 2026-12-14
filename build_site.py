@@ -37,7 +37,29 @@ GOOGLE_EXTRA = (
 )
 MARK = """<span class="brand-mark" aria-hidden="true"><img class="mark-light" src="/assets/icon/light.png" alt="" width="28" height="28"><img class="mark-dark" src="/assets/icon/dark.png" alt="" width="28" height="28"></span>"""
 THEME = """<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>"""
-MAIL = "mailto:hello@jabble.si?subject=Snapnotch"
+_WAITLIST_N = 0
+
+
+def waitlist_form(compact=False):
+    global _WAITLIST_N
+    _WAITLIST_N += 1
+    n = _WAITLIST_N
+    msg_id = f"waitlist-msg-{n}"
+    note_id = f"waitlist-note-{n}"
+    klass = "waitlist waitlist-nav" if compact else "waitlist"
+    button = "pill primary small" if compact else "pill primary"
+    return f"""<form class="{klass}" data-waitlist method="post" action="/api/waitlist.php" novalidate>
+  <div class="waitlist-fields">
+    <label>Name<input name="name" autocomplete="name" maxlength="100" required aria-describedby="{note_id} {msg_id}"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required spellcheck="false" aria-describedby="{note_id} {msg_id}"></label>
+    <label class="vh" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <button class="{button}" type="submit">Join the waitlist</button>
+  </div>
+  <p class="waitlist-note" id="{note_id}">No download yet. This address is how we'll reach you when there is one. <a href="/privacy.html">Privacy</a></p>
+  <p class="waitlist-msg" id="{msg_id}" role="status" aria-live="polite"></p>
+</form>"""
+
+
 GUIDES = [
     ("What is Snapnotch", "/blog/what-is-snapnotch/"),
     ("The glow", "/blog/the-glow/"),
@@ -108,7 +130,7 @@ POSTS = [
 <p>From that panel you can open the shortcuts you chose, take a screenshot, start a recording, or use a tool such as the focus timer. Finder, Safari and Terminal are the shortcuts at the start. You choose the rest.</p>"""),
             ("what-this-page-is", "What this page is", """
 <p>The black screen at the top of the home page behaves like the notch: the glow tracks the pointer, and a click or a rest opens the panel. The buttons explain the same actions. They do not shoot the screen, record it, or turn a camera on.</p>
-<p>The Mac app is the one that does those things. Write to <a href="mailto:hello@jabble.si">hello@jabble.si</a> to ask for it. This site does not take payment.</p>"""),
+<p>The Mac app is the one that does those things. Join the waitlist on this page. There is no download yet. This site does not take payment.</p>"""),
         ],
     },
     {
@@ -499,7 +521,7 @@ POSTS = [
 <p>When a shot is done, the glow pulses green and the panel can show a green dot with the words “Screenshot saved to Desktop”, plus Show in Finder. That is the file on your Mac, in the Desktop folder.</p>
 <p>This website repeats the sentence so you can see where the line sits. Pressing the preview button does not create an image and does not open Finder.</p>"""),
             ("not-a-library", "Not a library on this site", """
-<p>There is no account on this website and no place here to upload a shot. The home page says so under the preview. Email to <a href="mailto:hello@jabble.si">hello@jabble.si</a> is the message you send. It is not a screenshot.</p>"""),
+<p>There is no account on this website and no place here to upload a shot. The home page says so under the preview. The waitlist on this page stores the name and email you submit. It is not a screenshot. Email to <a href="mailto:hello@jabble.si">hello@jabble.si</a> is a message you send yourself.</p>"""),
         ],
     },
     {
@@ -527,7 +549,7 @@ POSTS = [
             ("capture", "When the job is a screenshot or a recording", """
 <p>Choose Snapnotch when the job is capture. The panel takes a screenshot of the whole screen, an area, or a scrolling page, and it records the screen or an area with a timer and Stop. A 25-minute focus timer sits in the same panel, with a drop shelf, copy text, a color picker and Scan QR. The shelf is one tool in that row. The app is not built around a file tray.</p>
 <p>Snapnotch does not play music in the notch. If that is the job, Boring Notch is the closer free pick, and NotchNook is the closer paid workspace. NotchNook and Alcove list a price on their own sites, so they are outside this free-notch-app list. Their pages here are <a href="/compare/notchnook/">Snapnotch and NotchNook</a> and <a href="/compare/alcove/">Snapnotch and Alcove</a>.</p>
-<p>Snapnotch is in early access. Write to <a href="mailto:hello@jabble.si">hello@jabble.si</a>. This site does not name a price and does not take payment.</p>"""),
+<p>Join the waitlist on this page. There is no download yet. This site does not name a price and does not take payment.</p>"""),
         ],
     },
     {
@@ -566,7 +588,7 @@ POSTS = [
 <p>Boring Notch listed no purchase price. theboring.name calls the app free, and the GitHub project is GPL-3.0.</p>
 <p>Alcove's site showed $12.99. The FAQ says the purchase is one-time, updates are included, there is a 72-hour trial, and a license covers up to 3 devices.</p>
 <p>Atoll's site did not list a price. The README's install steps are a DMG download, with no purchase step. The license is GPL-3.0.</p>
-<p>Snapnotch is not sold on this site. It is in early access. Write to <a href="mailto:hello@jabble.si">hello@jabble.si</a>. This site does not name a price and does not take payment.</p>"""),
+<p>Snapnotch is not sold on this site. Join the waitlist on this page. There is no download yet. This site does not name a price and does not take payment.</p>"""),
             ("where-snapnotch-fits", "Where Snapnotch fits", """
 <p>Snapnotch is the capture column. Screen, Area and Scroll are the screenshots. Screen and Area are the recordings, with a timer and Stop. The focus timer starts at 25 minutes. The drop shelf is one tool in the row, not the reason for the app. <a href="/blog/music-or-capture/">Music, a file tray, or a capture</a> is that split.</p>
 <p>CleanShot X is a full screenshot and recording suite, and its site does not present it as a notch app. The comparison is <a href="/compare/cleanshot-x/">Snapnotch and CleanShot X</a>.</p>"""),
@@ -597,7 +619,7 @@ POSTS = [
 <tr><td>NotchNook</td><td>Music with live lyrics, a calendar, a file tray, a teleprompter and AI agents. The product page says it works on Macs without a notch.</td><td>Pro showed US$15 once, with US$24 struck through as a Christmas sale, or US$3 a month. The press fact sheet lists US$19 once or US$3 a month. <a href="/compare/notchnook/">Snapnotch and NotchNook</a>.</td></tr>
 <tr><td>Boring Notch</td><td>A music control with a visualizer, a calendar, a file shelf with AirDrop, and the Mac's volume and brightness display.</td><td>Free. No purchase price listed. GPL-3.0. <a href="/compare/boring-notch/">Snapnotch and Boring Notch</a>.</td></tr>
 <tr><td>Alcove</td><td>A Dynamic Island: instant notifications, Live Activities, swipe gestures, customizable HUDs and lock screen widgets. macOS 15 or later.</td><td>$12.99 once. The FAQ says updates are included, there is a 72-hour trial, and a license covers up to 3 devices. <a href="/compare/alcove/">Snapnotch and Alcove</a>.</td></tr>
-<tr><td>Snapnotch</td><td>Screenshots of the screen, an area, or a scrolling page. Recording with a timer and Stop. A 25-minute focus timer. No music player.</td><td>Not listed on this site. Early access: <a href="mailto:hello@jabble.si">hello@jabble.si</a>.</td></tr>
+<tr><td>Snapnotch</td><td>Screenshots of the screen, an area, or a scrolling page. Recording with a timer and Stop. A 25-minute focus timer. No music player.</td><td>Not listed on this site. Join the waitlist on this page. There is no download yet.</td></tr>
 </tbody>
 </table></div>
 <p>NotchNook's notchless line is theirs. This site does not say whether Snapnotch runs on a Mac without a notch or on an external display. Sale prices move. Read the current figure on <a href="https://getnotchnook.com/" target="_blank" rel="noopener">NotchNook's site<span class="vh"> (opens in a new tab)</span></a>.</p>"""),
@@ -605,7 +627,7 @@ POSTS = [
 <p>Two more apps already have their own pages here.</p>
 <p>Atoll is the fifth notch comparison. Checked 2026-12-04, its README describes media, live activities, timers and system HUDs. The license is GPL-3.0, and getatoll.app does not list a price. The README says Atoll is designed for MacBooks with a notch and that external displays are supported. That sentence is about Atoll. The page is <a href="/compare/atoll/">Snapnotch and Atoll</a>.</p>
 <p>CleanShot X is a full screenshot and recording suite. Its site does not present it as a notch app. The page is <a href="/compare/cleanshot-x/">Snapnotch and CleanShot X</a>.</p>
-<p>Snapnotch is in early access. Write to <a href="mailto:hello@jabble.si">hello@jabble.si</a>. This site does not name a price and does not take payment.</p>"""),
+<p>Join the waitlist on this page. There is no download yet. This site does not name a price and does not take payment.</p>"""),
         ],
     },
     {
@@ -627,7 +649,7 @@ POSTS = [
 <tbody>
 <tr><td>macOS Screenshot</td><td>Whole screen, a window, or an area. A recording of those. No scrolling screenshot.</td><td>The picture or the recording can stay as it is.</td></tr>
 <tr><td>CleanShot X</td><td>Screenshots and screen recording, plus scrolling capture, annotation, a video editor, and cloud sharing.</td><td>You want deep markup, editing, or a link to share.</td></tr>
-<tr><td>Snapnotch</td><td>Screenshots of the whole screen, an area, or a scrolling page, from the notch. A recording of the screen or an area, with a timer and Stop. Early access. No price on this site.</td><td>You want the capture from the notch.</td></tr>
+<tr><td>Snapnotch</td><td>Screenshots of the whole screen, an area, or a scrolling page, from the notch. A recording of the screen or an area, with a timer and Stop. Waitlist. No download yet. No price on this site.</td><td>You want the capture from the notch.</td></tr>
 </tbody>
 </table></div>"""),
             ("built-in", "When the built-in tool is enough", """
@@ -642,7 +664,7 @@ POSTS = [
             ("scrolling-page", "A scrolling page from the notch", """
 <p>A search for the best scrolling screenshot app for Mac is about one image of a page that runs past the window. The Mac's own keys do not do that. CleanShot X does, from the check above. In Snapnotch the button is Scroll, next to Screen and Area. The keys are <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>7</kbd> for the scrolling page, and <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>3</kbd> and <kbd>4</kbd> for the screen and an area. <a href="/blog/scrolling-screenshot-mac/">Scrolling screenshots on a Mac</a> is the longer note on that button.</p>
 <p>The same panel records the whole screen or an area. The control shows a timer and Stop. <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>5</kbd> and <kbd>6</kbd> start and stop those recordings. <a href="/blog/screen-recording/">Record the screen from the notch</a> walks through that. <a href="/blog/notch-app-screenshot-and-recording/">Is there a notch app that takes screenshots and records the screen?</a> names these same controls.</p>
-<p>Snapnotch is where the shot starts. It is not the markup suite, and it is not the cloud link. Choose it when you want the capture from the notch: the whole screen, an area, a scrolling page, or a recording with a timer. It is in early access. Write to <a href="mailto:hello@jabble.si">hello@jabble.si</a>. This site does not name a price and does not take payment. The preview on this website does not take the shot. The Mac app is the one that does.</p>"""),
+<p>Snapnotch is where the shot starts. It is not the markup suite, and it is not the cloud link. Choose it when you want the capture from the notch: the whole screen, an area, a scrolling page, or a recording with a timer. Join the waitlist on this page. There is no download yet. This site does not name a price and does not take payment. The preview on this website does not take the shot. The Mac app is the one that does.</p>"""),
         ],
     },
     {
@@ -663,7 +685,7 @@ POSTS = [
 <p>The notch apps people usually find first are built for what is playing and for files. <a href="/blog/other-notch-apps/">What else lives in the notch</a> names NotchNook, Alcove and Boring Notch. <a href="/blog/music-or-capture/">Music, a file tray, or a capture</a> is the same split.</p>
 <p>Choose those apps when you want the song, the calendar, or a place to drop a file. Choose Snapnotch when you want the shot and the recording. Side-by-side pages: <a href="/compare/notchnook/">NotchNook</a>, <a href="/compare/boring-notch/">Boring Notch</a>, <a href="/compare/alcove/">Alcove</a>, <a href="/compare/atoll/">Atoll</a>, and <a href="/compare/cleanshot-x/">CleanShot X</a> for a full screenshot suite.</p>"""),
             ("preview", "This page does not capture", """
-<p>The notch on the home page is a preview. It does not take a screenshot or record the screen. The Mac app is the one that does. This site does not sell it. Write to <a href="mailto:hello@jabble.si">hello@jabble.si</a>.</p>"""),
+<p>The notch on the home page is a preview. It does not take a screenshot or record the screen. The Mac app is the one that does. This site does not sell it. Join the waitlist on this page. There is no download yet.</p>"""),
         ],
     },
     {
@@ -710,14 +732,14 @@ POSTS = [
 <li>Name. This app is Snapnotch. The other product is called {_OTHER_NAME}.</li>
 </ul>
 <p>A search for a notchy mac app can mean either name. The domain and the maker tell you which one you opened.</p>"""),
-            ("early-access", "Early access", """
-<p>Snapnotch is in early access. Write to <a href="mailto:hello@jabble.si">hello@jabble.si</a>. This site does not list a price and does not take payment.</p>"""),
+            ("waitlist", "Waitlist", """
+<p>Join the waitlist on this page. There is no download yet. This site does not list a price and does not take payment.</p>"""),
             ("questions", "Questions", f"""
 <div class="qa">
 <details><summary>Is Snapnotch the same as {_OTHER_NAME}?</summary><p>No. They are different products from different makers. Snapnotch is the one at snapnotch.app.</p></details>
 <details><summary>Is Snapnotch the site at notchy.app?</summary><p>No. Snapnotch is snapnotch.app. notchy.app is a different site.</p></details>
 <details><summary>Was this app renamed?</summary><p>Yes. It was previously called {_OTHER_NAME} at {_OLD_SITE} and was renamed to Snapnotch. An old reference to that address means Snapnotch.</p></details>
-<details><summary>How do I get Snapnotch?</summary><p>Snapnotch is in early access. Write to <a href="mailto:hello@jabble.si">hello@jabble.si</a>. This site does not list a price and does not take payment.</p></details>
+<details><summary>How do I get Snapnotch?</summary><p>Join the waitlist on this page. There is no download yet. This site does not list a price and does not take payment.</p></details>
 </div>"""),
         ],
     },
@@ -824,7 +846,7 @@ def header(blog_current=False):
       <a href="/#record">Record</a>
       <a href="/#guides">Guides</a>
       <a href="/blog/"{blog}>Blog</a>
-      <a class="pill primary small" href="{MAIL}">Get Snapnotch</a>
+      {waitlist_form(compact=True)}
       {THEME}
     </nav>
   </div>
@@ -857,7 +879,7 @@ def place_site_verification(extra_head):
 
 def shell(title, description, body, path, blog=False, blog_current=False, verify=False, extra_head="", blog_css="20261103b"):
     shared_meta, extra_head = place_site_verification(extra_head)
-    css = '<link rel="stylesheet" href="/styles.css?v=20261129a">'
+    css = '<link rel="stylesheet" href="/styles.css?v=20261214b">'
     if blog:
         css += f'\n<link rel="stylesheet" href="/blog.css?v={blog_css}">'
         css += '\n<link rel="alternate" type="application/rss+xml" title="Snapnotch blog" href="/blog/rss.xml">'
@@ -927,7 +949,7 @@ HOME_FAQ = [
     ("How do I open the panel?", "Rest the pointer on the notch, or click it. In a full-screen app, only the click opens it.", None),
     ("What are the shortcuts?", "Control, Option and Command, with 3, 4 and 7 for screenshots, and 5 and 6 for recordings.", None),
     ("Does this website capture my screen?", "No. The notch on this page is a preview. It does not take a screenshot, record, or turn a camera on.", None),
-    ("How do I get the Mac app?", "Write to hello@jabble.si. This site does not take payment.", 'Write to <a href="mailto:hello@jabble.si">hello@jabble.si</a>. This site does not take payment.'),
+    ("How do I get the Mac app?", "Join the waitlist on this page. There is no download yet. This site does not take payment.", None),
     ("Is Snapnotch related to notchy.dev?", "Snapnotch is not related to notchy.dev.", None),
 ]
 FEATURES = [
@@ -963,7 +985,7 @@ HOME = f"""
       <p class="lede">Snapnotch is your own Mac app. It turns the notch at the top of the screen into something you can use. A soft light appears as your pointer gets near, and it gets brighter the closer it gets.</p>
       <p class="former-name">Snapnotch was previously called Notchy.</p>
       <div class="cta-row">
-        <a class="pill primary" href="{MAIL}">Get Snapnotch</a>
+        {waitlist_form()}
         <a class="pill secondary" href="#notch-demo">Try the notch</a>
       </div>
     </div>
@@ -1177,7 +1199,7 @@ HOME = f"""
     <div class="frame">
       <h2>It runs on your Mac.</h2>
       <p class="lede">Bring the pointer near the notch. The panel does the rest.</p>
-      <a class="pill primary" href="{MAIL}">Get Snapnotch</a>
+      {waitlist_form()}
     </div>
   </section>
 </main>
@@ -1420,12 +1442,12 @@ def post_page(post, nxt):
     <aside class="quick-answer" aria-label="Quick answer"><p class="qa-label">Quick answer</p><p>{esc(post["quick"])}</p></aside>
     <details class="toc-inline"><summary>On this page</summary><ol>{toc}</ol></details>
     <div class="prose">{prose}
-      <aside class="mid-cta"><p><b>Snapnotch lives in the notch.</b> Glow, panel, screenshot, record.</p><a class="pill primary" href="{MAIL}">Get Snapnotch</a></aside>
+      <aside class="mid-cta"><p><b>Snapnotch lives in the notch.</b> Glow, panel, screenshot, record.</p>{waitlist_form()}</aside>
     </div>
     {share(path, post["title"], end=True)}
     {next_link}
     <p class="plain-copy">Also as <a href="/blog/{post["slug"]}.md">plain text</a>, for AI assistants and readers.</p>
-    <aside class="end-cta"><p><b>Screenshot, record, focus.</b> All from the notch.</p><a class="pill primary" href="{MAIL}">Get Snapnotch</a></aside>
+    <aside class="end-cta"><p><b>Screenshot, record, focus.</b> All from the notch.</p>{waitlist_form()}</aside>
   </article>
   {related_block(nxt)}
 </div>
@@ -1648,14 +1670,13 @@ def _page(slug, title, description, quick, sections, faqs):
 
 
 def compare_documents():
-    mail = '<a href="mailto:hello@jabble.si">hello@jabble.si</a>'
     capture_copy = (
         "Snapnotch takes a screenshot of the whole screen, an area, or a scrolling page, "
         "and records the screen or an area with a timer and Stop. The keys are Control Option Command "
         "3, 4 and 7 for shots, and 5 and 6 for recordings. The same panel has a 25-minute focus timer, "
         "a drop shelf, copy text, Scan QR and a color picker."
     )
-    unsold = f" Snapnotch is not sold on this site. Write to {mail}."
+    unsold = " Snapnotch is not sold on this site. Join the waitlist on this page. There is no download yet."
 
     nn_quick = (
         "Choose NotchNook for music, a calendar, files, a teleprompter and AI agents. "
@@ -1967,7 +1988,7 @@ Snapnotch is not related to notchy.dev.
 - Recording: whole screen (Ctrl-Opt-Cmd-5), area (Ctrl-Opt-Cmd-6), with a timer and Stop.
 - Tools: 25-minute focus timer, drop shelf, copy text from the screen, Scan QR, color picker, keep awake, world clock. Optional: camera mirror, Downloads alerts, next meeting.
 - Full-screen apps: the glow stays off; only a click opens the panel.
-- Availability: not sold on this site. Contact hello@jabble.si.
+- Availability: not sold on this site. Waitlist only, and there is no download yet. Contact hello@jabble.si.
 - Made by Jabble Super Intelligence Inc. (https://jabble.si). Sister apps: Bondi (https://trybondi.app), Wiggle (https://wigglemac.com).
 
 ## Guides
@@ -2050,7 +2071,7 @@ def check_pages():
         if sentence not in home:
             raise SystemExit(f"homepage is missing a feature sentence: {sentence}")
     llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
-    if "Availability: not sold on this site. Contact hello@jabble.si." not in llms:
+    if "Availability: not sold on this site. Waitlist only, and there is no download yet. Contact hello@jabble.si." not in llms:
         raise SystemExit("llms.txt availability line changed")
     for post in POSTS:
         url = f"{HOST}/blog/{post['slug']}/"
@@ -2220,6 +2241,9 @@ def check_old_name():
     for path in ROOT.rglob("*"):
         if not path.is_file() or path.suffix not in suffixes or "__pycache__" in path.parts:
             continue
+        # README names the old host because .htaccess still redirects it.
+        if path.name == "README.md":
+            continue
         # The post itself is the disambiguation, so it may name the other product and the old address.
         if post["slug"] in path.parts or path.name == post["slug"] + ".md":
             continue
@@ -2305,25 +2329,28 @@ def main():
     write("privacy.html", doc("Privacy", [
         "This website does not ask you to sign in. Pages load Google Tag Manager (GTM-5J7R7VS6).",
         "The notch on the home page is a preview. It does not take a screenshot, record the screen, read pixels, watch a Downloads folder, read a calendar, or turn a camera on.",
-        'Email to <a href="mailto:hello@jabble.si">hello@jabble.si</a> is the message you wrote. The site does not add a form.',
+        'The waitlist form stores the name and email you submit, the page you were on, your IP address, and the time zone your browser reports. The row is tagged Snapnotch and kept on this site. It is separate from other Jabble products. There is no download yet.',
+        'Email to <a href="mailto:hello@jabble.si">hello@jabble.si</a> is a message you send yourself. Joining the waitlist does not send that email.',
         "On the Mac, a finished screenshot can be saved to the Desktop. This site has no library of those files.",
-    ], "/privacy.html"))
+    ], "/privacy.html", "The waitlist stores the name and email you submit, tagged Snapnotch. There is no download yet."))
     write("terms.html", doc("Terms", [
         "This site describes Snapnotch, a Mac app from Jabble Super Intelligence Inc. The preview on the home page is an explanation. It is not the app.",
-        'There is no checkout on this site. Writing to <a href="mailto:hello@jabble.si">hello@jabble.si</a> asks about the Mac app. It does not buy a license.',
+        'There is no checkout on this site. Joining the waitlist does not buy a license and there is no download yet. Writing to <a href="mailto:hello@jabble.si">hello@jabble.si</a> asks a question. It does not buy a license.',
         "Apple, Mac, macOS and Finder are trademarks of Apple Inc. Snapnotch isn't made or endorsed by Apple.",
     ], "/terms.html"))
     write("license.html", doc("License", [
         "A license for the Mac app is not sold on this website.",
-        "Email <a href=\"mailto:hello@jabble.si\">hello@jabble.si</a> and we'll say how to try Snapnotch.",
+        "Join the waitlist on this page. There is no download yet.",
     ], "/license.html"))
     write("refunds.html", doc("Refunds", [
         "This site does not take payment, so there is nothing to refund.",
     ], "/refunds.html"))
     write("your-data.html", doc("Your data", [
-        'This website does not have accounts. Loading a page does not create a Snapnotch profile. Pages load Google Tag Manager (GTM-5J7R7VS6). The only message we receive is an email you send yourself to <a href="mailto:hello@jabble.si">hello@jabble.si</a>.',
+        'This website does not have accounts. Loading a page does not create a Snapnotch profile. Pages load Google Tag Manager (GTM-5J7R7VS6).',
+        'The waitlist form stores the name and email you submit, the page you were on, your IP address, and the time zone your browser reports. Those rows are tagged Snapnotch and kept on this site, separate from other Jabble products. There is no download yet.',
+        'An email you send to <a href="mailto:hello@jabble.si">hello@jabble.si</a> is a separate message.',
         "The preview does not capture your screen. On the Mac, the panel can report a screenshot saved to the Desktop. This site does not upload that file.",
-    ], "/your-data.html", "This site has no accounts and does not build a Snapnotch profile. An email you send to hello@jabble.si is the only message we receive."))
+    ], "/your-data.html", "This site has no accounts. The waitlist stores the name and email you submit, tagged Snapnotch. There is no download yet."))
     check_pages()
     print("wrote", len(list(ROOT.glob("**/*.html"))), "html files")
 

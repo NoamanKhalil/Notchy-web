@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#131315" media="(prefers-color-scheme: dark)">
 <link rel="icon" id="favicon" href="/assets/icon/favicon-light.png">
 <link rel="apple-touch-icon" href="/assets/icon/apple-touch-light.png">
-<link rel="stylesheet" href="/styles.css?v=20261129a">
+<link rel="stylesheet" href="/styles.css?v=20261214b">
 <link rel="stylesheet" href="/blog.css?v=20261207a">
 <link rel="alternate" type="application/rss+xml" title="Snapnotch blog" href="/blog/rss.xml">
 <meta property="og:image" content="https://snapnotch.app/assets/blog/saved-to-desktop.jpg">
@@ -105,7 +105,16 @@
       <a href="/#record">Record</a>
       <a href="/#guides">Guides</a>
       <a href="/blog/" aria-current="page">Blog</a>
-      <a class="pill primary small" href="mailto:hello@jabble.si?subject=Snapnotch">Get Snapnotch</a>
+      <form class="waitlist waitlist-nav" data-waitlist method="post" action="/api/waitlist.php" novalidate>
+  <div class="waitlist-fields">
+    <label>Name<input name="name" autocomplete="name" maxlength="100" required aria-describedby="waitlist-note-69 waitlist-msg-69"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required spellcheck="false" aria-describedby="waitlist-note-69 waitlist-msg-69"></label>
+    <label class="vh" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <button class="pill primary small" type="submit">Join the waitlist</button>
+  </div>
+  <p class="waitlist-note" id="waitlist-note-69">No download yet. This address is how we'll reach you when there is one. <a href="/privacy.html">Privacy</a></p>
+  <p class="waitlist-msg" id="waitlist-msg-69" role="status" aria-live="polite"></p>
+</form>
       <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
     </nav>
   </div>
@@ -131,8 +140,17 @@
     <div class="prose"><h2 id="the-line">The line in the panel</h2>
 <p>When a shot is done, the glow pulses green and the panel can show a green dot with the words “Screenshot saved to Desktop”, plus Show in Finder. That is the file on your Mac, in the Desktop folder.</p>
 <p>This website repeats the sentence so you can see where the line sits. Pressing the preview button does not create an image and does not open Finder.</p><h2 id="not-a-library">Not a library on this site</h2>
-<p>There is no account on this website and no place here to upload a shot. The home page says so under the preview. Email to <a href="mailto:hello@jabble.si">hello@jabble.si</a> is the message you send. It is not a screenshot.</p>
-      <aside class="mid-cta"><p><b>Snapnotch lives in the notch.</b> Glow, panel, screenshot, record.</p><a class="pill primary" href="mailto:hello@jabble.si?subject=Snapnotch">Get Snapnotch</a></aside>
+<p>There is no account on this website and no place here to upload a shot. The home page says so under the preview. The waitlist on this page stores the name and email you submit. It is not a screenshot. Email to <a href="mailto:hello@jabble.si">hello@jabble.si</a> is a message you send yourself.</p>
+      <aside class="mid-cta"><p><b>Snapnotch lives in the notch.</b> Glow, panel, screenshot, record.</p><form class="waitlist" data-waitlist method="post" action="/api/waitlist.php" novalidate>
+  <div class="waitlist-fields">
+    <label>Name<input name="name" autocomplete="name" maxlength="100" required aria-describedby="waitlist-note-67 waitlist-msg-67"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required spellcheck="false" aria-describedby="waitlist-note-67 waitlist-msg-67"></label>
+    <label class="vh" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <button class="pill primary" type="submit">Join the waitlist</button>
+  </div>
+  <p class="waitlist-note" id="waitlist-note-67">No download yet. This address is how we'll reach you when there is one. <a href="/privacy.html">Privacy</a></p>
+  <p class="waitlist-msg" id="waitlist-msg-67" role="status" aria-live="polite"></p>
+</form></aside>
     </div>
     <div class="share share-end" data-share data-path="/blog/saved-to-desktop/" data-title="Where a screenshot goes">
   <span class="share-label">Share</span>
@@ -144,7 +162,16 @@
 </div>
     <p class="read-next"><a href="/blog/boring-notch-alternative/"><span class="read-next-label">Next</span><span class="read-next-title">A Boring Notch Alternative (and Other Free Notch Apps)</span><span class="read-next-more">Keep reading · 4 min</span></a></p>
     <p class="plain-copy">Also as <a href="/blog/saved-to-desktop.md">plain text</a>, for AI assistants and readers.</p>
-    <aside class="end-cta"><p><b>Screenshot, record, focus.</b> All from the notch.</p><a class="pill primary" href="mailto:hello@jabble.si?subject=Snapnotch">Get Snapnotch</a></aside>
+    <aside class="end-cta"><p><b>Screenshot, record, focus.</b> All from the notch.</p><form class="waitlist" data-waitlist method="post" action="/api/waitlist.php" novalidate>
+  <div class="waitlist-fields">
+    <label>Name<input name="name" autocomplete="name" maxlength="100" required aria-describedby="waitlist-note-68 waitlist-msg-68"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required spellcheck="false" aria-describedby="waitlist-note-68 waitlist-msg-68"></label>
+    <label class="vh" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <button class="pill primary" type="submit">Join the waitlist</button>
+  </div>
+  <p class="waitlist-note" id="waitlist-note-68">No download yet. This address is how we'll reach you when there is one. <a href="/privacy.html">Privacy</a></p>
+  <p class="waitlist-msg" id="waitlist-msg-68" role="status" aria-live="polite"></p>
+</form></aside>
   </article>
   <section class="related" aria-labelledby="related-title"><h2 id="related-title">Keep reading</h2><ul><li><a href="/blog/boring-notch-alternative/"><span class="related-img is-thumb" aria-hidden="true"><img class="thumb-light" src="/assets/blog/boring-notch-alternative.jpg" alt="" width="1200" height="630"><img class="thumb-dark" src="/assets/blog/boring-notch-alternative-dark.jpg" alt="" width="1200" height="630"></span><span class="related-copy"><span class="card-date">The app · 4 min read</span><span class="card-title">A Boring Notch Alternative (and Other Free Notch Apps)</span></span></a></li><li><a href="/blog/best-notch-apps-for-macbook/"><span class="related-img is-thumb" aria-hidden="true"><img class="thumb-light" src="/assets/blog/best-notch-apps-for-macbook.jpg" alt="" width="1200" height="630"><img class="thumb-dark" src="/assets/blog/best-notch-apps-for-macbook-dark.jpg" alt="" width="1200" height="630"></span><span class="related-copy"><span class="card-date">The app · 5 min read</span><span class="card-title">Best Notch Apps for MacBook (What Each One Actually Does)</span></span></a></li><li><a href="/blog/notchnook-vs-boring-notch-vs-alcove/"><span class="related-img is-thumb" aria-hidden="true"><img class="thumb-light" src="/assets/blog/notchnook-vs-boring-notch-vs-alcove.jpg" alt="" width="1200" height="630"><img class="thumb-dark" src="/assets/blog/notchnook-vs-boring-notch-vs-alcove-dark.jpg" alt="" width="1200" height="630"></span><span class="related-copy"><span class="card-date">The app · 5 min read</span><span class="card-title">NotchNook vs Boring Notch vs Alcove vs Snapnotch</span></span></a></li></ul></section>
 </div>

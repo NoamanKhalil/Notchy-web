@@ -13,4 +13,4 @@ The notch apps people usually find first are built for what is playing and for f
 Choose those apps when you want the song, the calendar, or a place to drop a file. Choose Snapnotch when you want the shot and the recording. Side-by-side pages: /compare/notchnook/ NotchNook, /compare/boring-notch/ Boring Notch, /compare/alcove/ Alcove, /compare/atoll/ Atoll, and /compare/cleanshot-x/ CleanShot X for a full screenshot suite.
 
 ## This page does not capture
-The notch on the home page is a preview. It does not take a screenshot or record the screen. The Mac app is the one that does. This site does not sell it. Write to mailto:hello@jabble.si hello@jabble.si.
+The notch on the home page is a preview. It does not take a screenshot or record the screen. The Mac app is the one that does. This site does not sell it. Join the waitlist on this page. There is no download yet.

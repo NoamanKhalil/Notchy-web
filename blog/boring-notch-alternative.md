@@ -26,4 +26,4 @@ Choose Snapnotch when the job is capture. The panel takes a screenshot of the wh
 
 Snapnotch does not play music in the notch. If that is the job, Boring Notch is the closer free pick, and NotchNook is the closer paid workspace. NotchNook and Alcove list a price on their own sites, so they are outside this free-notch-app list. Their pages here are /compare/notchnook/ Snapnotch and NotchNook and /compare/alcove/ Snapnotch and Alcove.
 
-Snapnotch is in early access. Write to mailto:hello@jabble.si hello@jabble.si. This site does not name a price and does not take payment.
+Join the waitlist on this page. There is no download yet. This site does not name a price and does not take payment.

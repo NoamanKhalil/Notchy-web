@@ -35,7 +35,7 @@ Alcove's site showed $12.99. The FAQ says the purchase is one-time, updates are 
 
 Atoll's site did not list a price. The README's install steps are a DMG download, with no purchase step. The license is GPL-3.0.
 
-Snapnotch is not sold on this site. It is in early access. Write to mailto:hello@jabble.si hello@jabble.si. This site does not name a price and does not take payment.
+Snapnotch is not sold on this site. Join the waitlist on this page. There is no download yet. This site does not name a price and does not take payment.
 
 ## Where Snapnotch fits
 Snapnotch is the capture column. Screen, Area and Scroll are the screenshots. Screen and Area are the recordings, with a timer and Stop. The focus timer starts at 25 minutes. The drop shelf is one tool in the row, not the reason for the app. /blog/music-or-capture/ Music, a file tray, or a capture is that split.

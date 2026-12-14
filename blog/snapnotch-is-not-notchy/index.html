@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#131315" media="(prefers-color-scheme: dark)">
 <link rel="icon" id="favicon" href="/assets/icon/favicon-light.png">
 <link rel="apple-touch-icon" href="/assets/icon/apple-touch-light.png">
-<link rel="stylesheet" href="/styles.css?v=20261129a">
+<link rel="stylesheet" href="/styles.css?v=20261214b">
 <link rel="stylesheet" href="/blog.css?v=20261207a">
 <link rel="alternate" type="application/rss+xml" title="Snapnotch blog" href="/blog/rss.xml">
 <meta property="og:image" content="https://snapnotch.app/assets/blog/snapnotch-is-not-notchy.jpg">
@@ -105,7 +105,16 @@
       <a href="/#record">Record</a>
       <a href="/#guides">Guides</a>
       <a href="/blog/" aria-current="page">Blog</a>
-      <a class="pill primary small" href="mailto:hello@jabble.si?subject=Snapnotch">Get Snapnotch</a>
+      <form class="waitlist waitlist-nav" data-waitlist method="post" action="/api/waitlist.php" novalidate>
+  <div class="waitlist-fields">
+    <label>Name<input name="name" autocomplete="name" maxlength="100" required aria-describedby="waitlist-note-90 waitlist-msg-90"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required spellcheck="false" aria-describedby="waitlist-note-90 waitlist-msg-90"></label>
+    <label class="vh" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <button class="pill primary small" type="submit">Join the waitlist</button>
+  </div>
+  <p class="waitlist-note" id="waitlist-note-90">No download yet. This address is how we'll reach you when there is one. <a href="/privacy.html">Privacy</a></p>
+  <p class="waitlist-msg" id="waitlist-msg-90" role="status" aria-live="polite"></p>
+</form>
       <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
     </nav>
   </div>
@@ -113,7 +122,7 @@
 <main>
 <nav class="subnav" aria-label="Blog topics"><div class="subnav-inner"><a href="/blog/">Blog</a><a href="/blog/topic/the-notch/">The notch</a><a href="/blog/topic/capture/">Capture</a><a href="/blog/topic/tools/">Tools</a><a href="/blog/topic/the-app/" aria-current="page">The app</a></div></nav>
 <div class="post-grid">
-  <aside class="toc-side"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li><a href="#snapnotch-vs-notchy">Snapnotch vs Notchy</a></li><li><a href="#what-it-does">What Snapnotch does</a></li><li><a href="#tell-them-apart">How to tell them apart</a></li><li><a href="#early-access">Early access</a></li><li><a href="#questions">Questions</a></li></ol></nav></aside>
+  <aside class="toc-side"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li><a href="#snapnotch-vs-notchy">Snapnotch vs Notchy</a></li><li><a href="#what-it-does">What Snapnotch does</a></li><li><a href="#tell-them-apart">How to tell them apart</a></li><li><a href="#waitlist">Waitlist</a></li><li><a href="#questions">Questions</a></li></ol></nav></aside>
   <article class="post">
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Snapnotch</a></li><li><a href="/blog/">Blog</a></li><li><a href="/blog/topic/the-app/">The app</a></li><li aria-current="page">Snapnotch Is Not the “Notchy” at notchy.dev</li></ol></nav>
     <h1>Snapnotch Is Not the “Notchy” at notchy.dev</h1>
@@ -127,7 +136,7 @@
   <span class="share-done" data-share-done role="status"></span>
 </div>
     <aside class="quick-answer" aria-label="Quick answer"><p class="qa-label">Quick answer</p><p>No. Snapnotch (snapnotch.app) is not the Notchy app sold at notchy.dev, and it is not the site at notchy.app. It is made by Jabble Super Intelligence Inc.</p></aside>
-    <details class="toc-inline"><summary>On this page</summary><ol><li><a href="#snapnotch-vs-notchy">Snapnotch vs Notchy</a></li><li><a href="#what-it-does">What Snapnotch does</a></li><li><a href="#tell-them-apart">How to tell them apart</a></li><li><a href="#early-access">Early access</a></li><li><a href="#questions">Questions</a></li></ol></details>
+    <details class="toc-inline"><summary>On this page</summary><ol><li><a href="#snapnotch-vs-notchy">Snapnotch vs Notchy</a></li><li><a href="#what-it-does">What Snapnotch does</a></li><li><a href="#tell-them-apart">How to tell them apart</a></li><li><a href="#waitlist">Waitlist</a></li><li><a href="#questions">Questions</a></li></ol></details>
     <div class="prose"><h2 id="snapnotch-vs-notchy">Snapnotch vs Notchy</h2>
 <p>No, Snapnotch (snapnotch.app) is not the Notchy app sold at notchy.dev, and it is not the site at notchy.app. Snapnotch is made by Jabble Super Intelligence Inc. It was previously called Notchy at trynotchy.app and was renamed to Snapnotch. Old trynotchy.app references mean Snapnotch. If you searched snapnotch vs notchy, this is the answer.</p><h2 id="what-it-does">What Snapnotch does</h2>
 <p>Snapnotch turns the MacBook notch into a panel for screenshots, recording, shortcuts and small tools. Rest the pointer on the notch, or click it, and the panel drops down. Finder, Safari and Terminal are the shortcuts at the start. Screenshots cover the whole screen, an area, or a scrolling page. Recording covers the screen or an area, with a timer and Stop.</p>
@@ -138,15 +147,24 @@
 <li>Maker. Snapnotch is made by Jabble Super Intelligence Inc. The other product is from a different maker.</li>
 <li>Name. This app is Snapnotch. The other product is called Notchy.</li>
 </ul>
-<p>A search for a notchy mac app can mean either name. The domain and the maker tell you which one you opened.</p><h2 id="early-access">Early access</h2>
-<p>Snapnotch is in early access. Write to <a href="mailto:hello@jabble.si">hello@jabble.si</a>. This site does not list a price and does not take payment.</p><h2 id="questions">Questions</h2>
+<p>A search for a notchy mac app can mean either name. The domain and the maker tell you which one you opened.</p><h2 id="waitlist">Waitlist</h2>
+<p>Join the waitlist on this page. There is no download yet. This site does not list a price and does not take payment.</p><h2 id="questions">Questions</h2>
 <div class="qa">
 <details><summary>Is Snapnotch the same as Notchy?</summary><p>No. They are different products from different makers. Snapnotch is the one at snapnotch.app.</p></details>
 <details><summary>Is Snapnotch the site at notchy.app?</summary><p>No. Snapnotch is snapnotch.app. notchy.app is a different site.</p></details>
 <details><summary>Was this app renamed?</summary><p>Yes. It was previously called Notchy at trynotchy.app and was renamed to Snapnotch. An old reference to that address means Snapnotch.</p></details>
-<details><summary>How do I get Snapnotch?</summary><p>Snapnotch is in early access. Write to <a href="mailto:hello@jabble.si">hello@jabble.si</a>. This site does not list a price and does not take payment.</p></details>
+<details><summary>How do I get Snapnotch?</summary><p>Join the waitlist on this page. There is no download yet. This site does not list a price and does not take payment.</p></details>
 </div>
-      <aside class="mid-cta"><p><b>Snapnotch lives in the notch.</b> Glow, panel, screenshot, record.</p><a class="pill primary" href="mailto:hello@jabble.si?subject=Snapnotch">Get Snapnotch</a></aside>
+      <aside class="mid-cta"><p><b>Snapnotch lives in the notch.</b> Glow, panel, screenshot, record.</p><form class="waitlist" data-waitlist method="post" action="/api/waitlist.php" novalidate>
+  <div class="waitlist-fields">
+    <label>Name<input name="name" autocomplete="name" maxlength="100" required aria-describedby="waitlist-note-88 waitlist-msg-88"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required spellcheck="false" aria-describedby="waitlist-note-88 waitlist-msg-88"></label>
+    <label class="vh" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <button class="pill primary" type="submit">Join the waitlist</button>
+  </div>
+  <p class="waitlist-note" id="waitlist-note-88">No download yet. This address is how we'll reach you when there is one. <a href="/privacy.html">Privacy</a></p>
+  <p class="waitlist-msg" id="waitlist-msg-88" role="status" aria-live="polite"></p>
+</form></aside>
     </div>
     <div class="share share-end" data-share data-path="/blog/snapnotch-is-not-notchy/" data-title="Snapnotch Is Not the “Notchy” at notchy.dev">
   <span class="share-label">Share</span>
@@ -158,7 +176,16 @@
 </div>
     <p class="read-next"><a href="/blog/what-is-snapnotch/"><span class="read-next-label">Next</span><span class="read-next-title">What is Snapnotch?</span><span class="read-next-more">Keep reading · 3 min</span></a></p>
     <p class="plain-copy">Also as <a href="/blog/snapnotch-is-not-notchy.md">plain text</a>, for AI assistants and readers.</p>
-    <aside class="end-cta"><p><b>Screenshot, record, focus.</b> All from the notch.</p><a class="pill primary" href="mailto:hello@jabble.si?subject=Snapnotch">Get Snapnotch</a></aside>
+    <aside class="end-cta"><p><b>Screenshot, record, focus.</b> All from the notch.</p><form class="waitlist" data-waitlist method="post" action="/api/waitlist.php" novalidate>
+  <div class="waitlist-fields">
+    <label>Name<input name="name" autocomplete="name" maxlength="100" required aria-describedby="waitlist-note-89 waitlist-msg-89"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required spellcheck="false" aria-describedby="waitlist-note-89 waitlist-msg-89"></label>
+    <label class="vh" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <button class="pill primary" type="submit">Join the waitlist</button>
+  </div>
+  <p class="waitlist-note" id="waitlist-note-89">No download yet. This address is how we'll reach you when there is one. <a href="/privacy.html">Privacy</a></p>
+  <p class="waitlist-msg" id="waitlist-msg-89" role="status" aria-live="polite"></p>
+</form></aside>
   </article>
   <section class="related" aria-labelledby="related-title"><h2 id="related-title">Keep reading</h2><ul><li><a href="/blog/what-is-snapnotch/"><span class="related-img is-thumb" aria-hidden="true"><img class="thumb-light" src="/assets/blog/what-is-snapnotch.jpg" alt="" width="1200" height="630"><img class="thumb-dark" src="/assets/blog/what-is-snapnotch-dark.jpg" alt="" width="1200" height="630"></span><span class="related-copy"><span class="card-date">The notch · 3 min read</span><span class="card-title">What is Snapnotch?</span></span></a></li><li><a href="/blog/color-picker-mac/"><span class="related-img is-thumb" aria-hidden="true"><img class="thumb-light" src="/assets/blog/color-picker-mac.jpg" alt="" width="1200" height="630"><img class="thumb-dark" src="/assets/blog/color-picker-mac-dark.jpg" alt="" width="1200" height="630"></span><span class="related-copy"><span class="card-date">Tools · 2 min read</span><span class="card-title">A color picker on the Mac</span></span></a></li><li><a href="/blog/copy-text-from-the-screen/"><span class="related-img is-thumb" aria-hidden="true"><img class="thumb-light" src="/assets/blog/copy-text-from-the-screen.jpg" alt="" width="1200" height="630"><img class="thumb-dark" src="/assets/blog/copy-text-from-the-screen-dark.jpg" alt="" width="1200" height="630"></span><span class="related-copy"><span class="card-date">Tools · 2 min read</span><span class="card-title">Copy text from the screen on a Mac</span></span></a></li></ul></section>
 </div>

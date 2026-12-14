@@ -18,7 +18,7 @@ App | What it is for | Price, checked 2026-12-04
 NotchNook | Music with live lyrics, a calendar, a file tray, a teleprompter and AI agents. The product page says it works on Macs without a notch. | Pro showed US$15 once, with US$24 struck through as a Christmas sale, or US$3 a month. The press fact sheet lists US$19 once or US$3 a month. /compare/notchnook/ Snapnotch and NotchNook.
 Boring Notch | A music control with a visualizer, a calendar, a file shelf with AirDrop, and the Mac's volume and brightness display. | Free. No purchase price listed. GPL-3.0. /compare/boring-notch/ Snapnotch and Boring Notch.
 Alcove | A Dynamic Island: instant notifications, Live Activities, swipe gestures, customizable HUDs and lock screen widgets. macOS 15 or later. | $12.99 once. The FAQ says updates are included, there is a 72-hour trial, and a license covers up to 3 devices. /compare/alcove/ Snapnotch and Alcove.
-Snapnotch | Screenshots of the screen, an area, or a scrolling page. Recording with a timer and Stop. A 25-minute focus timer. No music player. | Not listed on this site. Early access: mailto:hello@jabble.si hello@jabble.si.
+Snapnotch | Screenshots of the screen, an area, or a scrolling page. Recording with a timer and Stop. A 25-minute focus timer. No music player. | Not listed on this site. Join the waitlist on this page. There is no download yet.
 
 
 NotchNook's notchless line is theirs. This site does not say whether Snapnotch runs on a Mac without a notch or on an external display. Sale prices move. Read the current figure on https://getnotchnook.com/ NotchNook's site.
@@ -30,4 +30,4 @@ Atoll is the fifth notch comparison. Checked 2026-12-04, its README describes me
 
 CleanShot X is a full screenshot and recording suite. Its site does not present it as a notch app. The page is /compare/cleanshot-x/ Snapnotch and CleanShot X.
 
-Snapnotch is in early access. Write to mailto:hello@jabble.si hello@jabble.si. This site does not name a price and does not take payment.
+Join the waitlist on this page. There is no download yet. This site does not name a price and does not take payment.

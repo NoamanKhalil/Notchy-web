@@ -8,7 +8,7 @@ The best screenshot app for Mac depends on the job you actually have. A still of
 Option | What it does | Choose it when
 macOS Screenshot | Whole screen, a window, or an area. A recording of those. No scrolling screenshot. | The picture or the recording can stay as it is.
 CleanShot X | Screenshots and screen recording, plus scrolling capture, annotation, a video editor, and cloud sharing. | You want deep markup, editing, or a link to share.
-Snapnotch | Screenshots of the whole screen, an area, or a scrolling page, from the notch. A recording of the screen or an area, with a timer and Stop. Early access. No price on this site. | You want the capture from the notch.
+Snapnotch | Screenshots of the whole screen, an area, or a scrolling page, from the notch. A recording of the screen or an area, with a timer and Stop. Waitlist. No download yet. No price on this site. | You want the capture from the notch.
 
 ## When the built-in tool is enough
 Use the Mac's own tool when you need a picture of the screen, a window, or an area, or a simple recording, and you do not need a long page.
@@ -31,4 +31,4 @@ A search for the best scrolling screenshot app for Mac is about one image of a p
 
 The same panel records the whole screen or an area. The control shows a timer and Stop. Ctrl Opt Cmd 5 and 6 start and stop those recordings. /blog/screen-recording/ Record the screen from the notch walks through that. /blog/notch-app-screenshot-and-recording/ Is there a notch app that takes screenshots and records the screen? names these same controls.
 
-Snapnotch is where the shot starts. It is not the markup suite, and it is not the cloud link. Choose it when you want the capture from the notch: the whole screen, an area, a scrolling page, or a recording with a timer. It is in early access. Write to mailto:hello@jabble.si hello@jabble.si. This site does not name a price and does not take payment. The preview on this website does not take the shot. The Mac app is the one that does.
+Snapnotch is where the shot starts. It is not the markup suite, and it is not the cloud link. Choose it when you want the capture from the notch: the whole screen, an area, a scrolling page, or a recording with a timer. Join the waitlist on this page. There is no download yet. This site does not name a price and does not take payment. The preview on this website does not take the shot. The Mac app is the one that does.

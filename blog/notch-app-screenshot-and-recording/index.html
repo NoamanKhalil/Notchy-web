@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#131315" media="(prefers-color-scheme: dark)">
 <link rel="icon" id="favicon" href="/assets/icon/favicon-light.png">
 <link rel="apple-touch-icon" href="/assets/icon/apple-touch-light.png">
-<link rel="stylesheet" href="/styles.css?v=20261129a">
+<link rel="stylesheet" href="/styles.css?v=20261214b">
 <link rel="stylesheet" href="/blog.css?v=20261207a">
 <link rel="alternate" type="application/rss+xml" title="Snapnotch blog" href="/blog/rss.xml">
 <meta property="og:image" content="https://snapnotch.app/assets/blog/notch-app-screenshot-and-recording.jpg">
@@ -105,7 +105,16 @@
       <a href="/#record">Record</a>
       <a href="/#guides">Guides</a>
       <a href="/blog/" aria-current="page">Blog</a>
-      <a class="pill primary small" href="mailto:hello@jabble.si?subject=Snapnotch">Get Snapnotch</a>
+      <form class="waitlist waitlist-nav" data-waitlist method="post" action="/api/waitlist.php" novalidate>
+  <div class="waitlist-fields">
+    <label>Name<input name="name" autocomplete="name" maxlength="100" required aria-describedby="waitlist-note-84 waitlist-msg-84"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required spellcheck="false" aria-describedby="waitlist-note-84 waitlist-msg-84"></label>
+    <label class="vh" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <button class="pill primary small" type="submit">Join the waitlist</button>
+  </div>
+  <p class="waitlist-note" id="waitlist-note-84">No download yet. This address is how we'll reach you when there is one. <a href="/privacy.html">Privacy</a></p>
+  <p class="waitlist-msg" id="waitlist-msg-84" role="status" aria-live="polite"></p>
+</form>
       <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
     </nav>
   </div>
@@ -133,8 +142,17 @@
 <p>Screen, Area and Scroll are the shots. <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>3</kbd>, <kbd>4</kbd> and <kbd>7</kbd> are the keys. Record Screen and Record Area show a timer and Stop. <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>5</kbd> and <kbd>6</kbd> start and stop those recordings. <a href="/blog/screenshots/">Screenshots from the notch</a> and <a href="/blog/screen-recording/">Record the screen from the notch</a> go through each one.</p><h2 id="the-other-job">Music and a file tray</h2>
 <p>The notch apps people usually find first are built for what is playing and for files. <a href="/blog/other-notch-apps/">What else lives in the notch</a> names NotchNook, Alcove and Boring Notch. <a href="/blog/music-or-capture/">Music, a file tray, or a capture</a> is the same split.</p>
 <p>Choose those apps when you want the song, the calendar, or a place to drop a file. Choose Snapnotch when you want the shot and the recording. Side-by-side pages: <a href="/compare/notchnook/">NotchNook</a>, <a href="/compare/boring-notch/">Boring Notch</a>, <a href="/compare/alcove/">Alcove</a>, <a href="/compare/atoll/">Atoll</a>, and <a href="/compare/cleanshot-x/">CleanShot X</a> for a full screenshot suite.</p><h2 id="preview">This page does not capture</h2>
-<p>The notch on the home page is a preview. It does not take a screenshot or record the screen. The Mac app is the one that does. This site does not sell it. Write to <a href="mailto:hello@jabble.si">hello@jabble.si</a>.</p>
-      <aside class="mid-cta"><p><b>Snapnotch lives in the notch.</b> Glow, panel, screenshot, record.</p><a class="pill primary" href="mailto:hello@jabble.si?subject=Snapnotch">Get Snapnotch</a></aside>
+<p>The notch on the home page is a preview. It does not take a screenshot or record the screen. The Mac app is the one that does. This site does not sell it. Join the waitlist on this page. There is no download yet.</p>
+      <aside class="mid-cta"><p><b>Snapnotch lives in the notch.</b> Glow, panel, screenshot, record.</p><form class="waitlist" data-waitlist method="post" action="/api/waitlist.php" novalidate>
+  <div class="waitlist-fields">
+    <label>Name<input name="name" autocomplete="name" maxlength="100" required aria-describedby="waitlist-note-82 waitlist-msg-82"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required spellcheck="false" aria-describedby="waitlist-note-82 waitlist-msg-82"></label>
+    <label class="vh" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <button class="pill primary" type="submit">Join the waitlist</button>
+  </div>
+  <p class="waitlist-note" id="waitlist-note-82">No download yet. This address is how we'll reach you when there is one. <a href="/privacy.html">Privacy</a></p>
+  <p class="waitlist-msg" id="waitlist-msg-82" role="status" aria-live="polite"></p>
+</form></aside>
     </div>
     <div class="share share-end" data-share data-path="/blog/notch-app-screenshot-and-recording/" data-title="Is there a notch app that takes screenshots and records the screen?">
   <span class="share-label">Share</span>
@@ -146,7 +164,16 @@
 </div>
     <p class="read-next"><a href="/blog/scan-qr-code-on-mac-screen/"><span class="read-next-label">Next</span><span class="read-next-title">How do I scan a QR code on my Mac screen?</span><span class="read-next-more">Keep reading · 2 min</span></a></p>
     <p class="plain-copy">Also as <a href="/blog/notch-app-screenshot-and-recording.md">plain text</a>, for AI assistants and readers.</p>
-    <aside class="end-cta"><p><b>Screenshot, record, focus.</b> All from the notch.</p><a class="pill primary" href="mailto:hello@jabble.si?subject=Snapnotch">Get Snapnotch</a></aside>
+    <aside class="end-cta"><p><b>Screenshot, record, focus.</b> All from the notch.</p><form class="waitlist" data-waitlist method="post" action="/api/waitlist.php" novalidate>
+  <div class="waitlist-fields">
+    <label>Name<input name="name" autocomplete="name" maxlength="100" required aria-describedby="waitlist-note-83 waitlist-msg-83"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required spellcheck="false" aria-describedby="waitlist-note-83 waitlist-msg-83"></label>
+    <label class="vh" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <button class="pill primary" type="submit">Join the waitlist</button>
+  </div>
+  <p class="waitlist-note" id="waitlist-note-83">No download yet. This address is how we'll reach you when there is one. <a href="/privacy.html">Privacy</a></p>
+  <p class="waitlist-msg" id="waitlist-msg-83" role="status" aria-live="polite"></p>
+</form></aside>
   </article>
   <section class="related" aria-labelledby="related-title"><h2 id="related-title">Keep reading</h2><ul><li><a href="/blog/scan-qr-code-on-mac-screen/"><span class="related-img is-thumb" aria-hidden="true"><img class="thumb-light" src="/assets/blog/scan-qr-code-on-mac-screen.jpg" alt="" width="1200" height="630"><img class="thumb-dark" src="/assets/blog/scan-qr-code-on-mac-screen-dark.jpg" alt="" width="1200" height="630"></span><span class="related-copy"><span class="card-date">Tools · 2 min read</span><span class="card-title">How do I scan a QR code on my Mac screen?</span></span></a></li><li><a href="/blog/snapnotch-is-not-notchy/"><span class="related-img is-thumb" aria-hidden="true"><img class="thumb-light" src="/assets/blog/snapnotch-is-not-notchy.jpg" alt="" width="1200" height="630"><img class="thumb-dark" src="/assets/blog/snapnotch-is-not-notchy-dark.jpg" alt="" width="1200" height="630"></span><span class="related-copy"><span class="card-date">The app · 2 min read</span><span class="card-title">Snapnotch Is Not the “Notchy” at notchy.dev</span></span></a></li><li><a href="/blog/what-is-snapnotch/"><span class="related-img is-thumb" aria-hidden="true"><img class="thumb-light" src="/assets/blog/what-is-snapnotch.jpg" alt="" width="1200" height="630"><img class="thumb-dark" src="/assets/blog/what-is-snapnotch-dark.jpg" alt="" width="1200" height="630"></span><span class="related-copy"><span class="card-date">The notch · 3 min read</span><span class="card-title">What is Snapnotch?</span></span></a></li></ul></section>
 </div>

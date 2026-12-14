@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#131315" media="(prefers-color-scheme: dark)">
 <link rel="icon" id="favicon" href="/assets/icon/favicon-light.png">
 <link rel="apple-touch-icon" href="/assets/icon/apple-touch-light.png">
-<link rel="stylesheet" href="/styles.css?v=20261129a">
+<link rel="stylesheet" href="/styles.css?v=20261214b">
 <link rel="stylesheet" href="/blog.css?v=20261207a">
 <link rel="alternate" type="application/rss+xml" title="Snapnotch blog" href="/blog/rss.xml">
 <meta property="og:image" content="https://snapnotch.app/assets/blog/screenshot-apps-for-mac.jpg">
@@ -105,7 +105,16 @@
       <a href="/#record">Record</a>
       <a href="/#guides">Guides</a>
       <a href="/blog/" aria-current="page">Blog</a>
-      <a class="pill primary small" href="mailto:hello@jabble.si?subject=Snapnotch">Get Snapnotch</a>
+      <form class="waitlist waitlist-nav" data-waitlist method="post" action="/api/waitlist.php" novalidate>
+  <div class="waitlist-fields">
+    <label>Name<input name="name" autocomplete="name" maxlength="100" required aria-describedby="waitlist-note-81 waitlist-msg-81"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required spellcheck="false" aria-describedby="waitlist-note-81 waitlist-msg-81"></label>
+    <label class="vh" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <button class="pill primary small" type="submit">Join the waitlist</button>
+  </div>
+  <p class="waitlist-note" id="waitlist-note-81">No download yet. This address is how we'll reach you when there is one. <a href="/privacy.html">Privacy</a></p>
+  <p class="waitlist-msg" id="waitlist-msg-81" role="status" aria-live="polite"></p>
+</form>
       <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
     </nav>
   </div>
@@ -136,7 +145,7 @@
 <tbody>
 <tr><td>macOS Screenshot</td><td>Whole screen, a window, or an area. A recording of those. No scrolling screenshot.</td><td>The picture or the recording can stay as it is.</td></tr>
 <tr><td>CleanShot X</td><td>Screenshots and screen recording, plus scrolling capture, annotation, a video editor, and cloud sharing.</td><td>You want deep markup, editing, or a link to share.</td></tr>
-<tr><td>Snapnotch</td><td>Screenshots of the whole screen, an area, or a scrolling page, from the notch. A recording of the screen or an area, with a timer and Stop. Early access. No price on this site.</td><td>You want the capture from the notch.</td></tr>
+<tr><td>Snapnotch</td><td>Screenshots of the whole screen, an area, or a scrolling page, from the notch. A recording of the screen or an area, with a timer and Stop. Waitlist. No download yet. No price on this site.</td><td>You want the capture from the notch.</td></tr>
 </tbody>
 </table></div><h2 id="built-in">When the built-in tool is enough</h2>
 <p>Use the Mac's own tool when you need a picture of the screen, a window, or an area, or a simple recording, and you do not need a long page.</p>
@@ -148,8 +157,17 @@
 <p>Prices checked on 7 December 2026 on <a href="https://cleanshot.com/pricing" target="_blank" rel="noopener">https://cleanshot.com/pricing<span class="vh"> (opens in a new tab)</span></a>. CleanShot Basic was $35, pay once, with one year of updates and an optional renewal at $19 a year. The Basic card also said pay once, use forever, and it listed 1 GB of cloud storage. CleanShot Pro was $10 per user per month, billed annually. Pro stays up to date and adds unlimited cloud storage, custom branding, and team features. Both plans include the full Mac app. The page said prices are in USD, and that CleanShot requires macOS 13.0 or newer. That line is about CleanShot. The page also described a 30-day money-back guarantee.</p><h2 id="scrolling-page">A scrolling page from the notch</h2>
 <p>A search for the best scrolling screenshot app for Mac is about one image of a page that runs past the window. The Mac's own keys do not do that. CleanShot X does, from the check above. In Snapnotch the button is Scroll, next to Screen and Area. The keys are <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>7</kbd> for the scrolling page, and <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>3</kbd> and <kbd>4</kbd> for the screen and an area. <a href="/blog/scrolling-screenshot-mac/">Scrolling screenshots on a Mac</a> is the longer note on that button.</p>
 <p>The same panel records the whole screen or an area. The control shows a timer and Stop. <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>5</kbd> and <kbd>6</kbd> start and stop those recordings. <a href="/blog/screen-recording/">Record the screen from the notch</a> walks through that. <a href="/blog/notch-app-screenshot-and-recording/">Is there a notch app that takes screenshots and records the screen?</a> names these same controls.</p>
-<p>Snapnotch is where the shot starts. It is not the markup suite, and it is not the cloud link. Choose it when you want the capture from the notch: the whole screen, an area, a scrolling page, or a recording with a timer. It is in early access. Write to <a href="mailto:hello@jabble.si">hello@jabble.si</a>. This site does not name a price and does not take payment. The preview on this website does not take the shot. The Mac app is the one that does.</p>
-      <aside class="mid-cta"><p><b>Snapnotch lives in the notch.</b> Glow, panel, screenshot, record.</p><a class="pill primary" href="mailto:hello@jabble.si?subject=Snapnotch">Get Snapnotch</a></aside>
+<p>Snapnotch is where the shot starts. It is not the markup suite, and it is not the cloud link. Choose it when you want the capture from the notch: the whole screen, an area, a scrolling page, or a recording with a timer. Join the waitlist on this page. There is no download yet. This site does not name a price and does not take payment. The preview on this website does not take the shot. The Mac app is the one that does.</p>
+      <aside class="mid-cta"><p><b>Snapnotch lives in the notch.</b> Glow, panel, screenshot, record.</p><form class="waitlist" data-waitlist method="post" action="/api/waitlist.php" novalidate>
+  <div class="waitlist-fields">
+    <label>Name<input name="name" autocomplete="name" maxlength="100" required aria-describedby="waitlist-note-79 waitlist-msg-79"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required spellcheck="false" aria-describedby="waitlist-note-79 waitlist-msg-79"></label>
+    <label class="vh" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <button class="pill primary" type="submit">Join the waitlist</button>
+  </div>
+  <p class="waitlist-note" id="waitlist-note-79">No download yet. This address is how we'll reach you when there is one. <a href="/privacy.html">Privacy</a></p>
+  <p class="waitlist-msg" id="waitlist-msg-79" role="status" aria-live="polite"></p>
+</form></aside>
     </div>
     <div class="share share-end" data-share data-path="/blog/screenshot-apps-for-mac/" data-title="Screenshot and Scrolling-Screenshot Apps for Mac">
   <span class="share-label">Share</span>
@@ -161,7 +179,16 @@
 </div>
     <p class="read-next"><a href="/blog/notch-app-screenshot-and-recording/"><span class="read-next-label">Next</span><span class="read-next-title">Is there a notch app that takes screenshots and records the screen?</span><span class="read-next-more">Keep reading · 3 min</span></a></p>
     <p class="plain-copy">Also as <a href="/blog/screenshot-apps-for-mac.md">plain text</a>, for AI assistants and readers.</p>
-    <aside class="end-cta"><p><b>Screenshot, record, focus.</b> All from the notch.</p><a class="pill primary" href="mailto:hello@jabble.si?subject=Snapnotch">Get Snapnotch</a></aside>
+    <aside class="end-cta"><p><b>Screenshot, record, focus.</b> All from the notch.</p><form class="waitlist" data-waitlist method="post" action="/api/waitlist.php" novalidate>
+  <div class="waitlist-fields">
+    <label>Name<input name="name" autocomplete="name" maxlength="100" required aria-describedby="waitlist-note-80 waitlist-msg-80"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required spellcheck="false" aria-describedby="waitlist-note-80 waitlist-msg-80"></label>
+    <label class="vh" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <button class="pill primary" type="submit">Join the waitlist</button>
+  </div>
+  <p class="waitlist-note" id="waitlist-note-80">No download yet. This address is how we'll reach you when there is one. <a href="/privacy.html">Privacy</a></p>
+  <p class="waitlist-msg" id="waitlist-msg-80" role="status" aria-live="polite"></p>
+</form></aside>
   </article>
   <section class="related" aria-labelledby="related-title"><h2 id="related-title">Keep reading</h2><ul><li><a href="/blog/notch-app-screenshot-and-recording/"><span class="related-img is-thumb" aria-hidden="true"><img class="thumb-light" src="/assets/blog/notch-app-screenshot-and-recording.jpg" alt="" width="1200" height="630"><img class="thumb-dark" src="/assets/blog/notch-app-screenshot-and-recording-dark.jpg" alt="" width="1200" height="630"></span><span class="related-copy"><span class="card-date">Capture · 3 min read</span><span class="card-title">Is there a notch app that takes screenshots and records the screen?</span></span></a></li><li><a href="/blog/scan-qr-code-on-mac-screen/"><span class="related-img is-thumb" aria-hidden="true"><img class="thumb-light" src="/assets/blog/scan-qr-code-on-mac-screen.jpg" alt="" width="1200" height="630"><img class="thumb-dark" src="/assets/blog/scan-qr-code-on-mac-screen-dark.jpg" alt="" width="1200" height="630"></span><span class="related-copy"><span class="card-date">Tools · 2 min read</span><span class="card-title">How do I scan a QR code on my Mac screen?</span></span></a></li><li><a href="/blog/snapnotch-is-not-notchy/"><span class="related-img is-thumb" aria-hidden="true"><img class="thumb-light" src="/assets/blog/snapnotch-is-not-notchy.jpg" alt="" width="1200" height="630"><img class="thumb-dark" src="/assets/blog/snapnotch-is-not-notchy-dark.jpg" alt="" width="1200" height="630"></span><span class="related-copy"><span class="card-date">The app · 2 min read</span><span class="card-title">Snapnotch Is Not the “Notchy” at notchy.dev</span></span></a></li></ul></section>
 </div>

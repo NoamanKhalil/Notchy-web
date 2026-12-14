@@ -387,3 +387,68 @@
   }
   if ("inert" in panel) panel.inert = true;
 })();
+
+(() => {
+  document.querySelectorAll("[data-waitlist]").forEach((form) => {
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const msg = form.querySelector(".waitlist-msg");
+      const button = form.querySelector('button[type="submit"]');
+      const fields = form.elements;
+      const tell = (text, kind) => {
+        msg.textContent = text;
+        msg.className = "waitlist-msg" + (kind ? " " + kind : "");
+      };
+      const name = fields.name.value.trim();
+      const email = fields.email.value.trim();
+      const emailOk = email !== "" && fields.email.checkValidity();
+      fields.name.setAttribute("aria-invalid", String(name === ""));
+      fields.email.setAttribute("aria-invalid", String(!emailOk));
+      if (name === "") {
+        tell("Enter your name.", "err");
+        fields.name.focus();
+        return;
+      }
+      if (!emailOk) {
+        tell("Enter a valid email address.", "err");
+        fields.email.focus();
+        return;
+      }
+      button.disabled = true;
+      tell("");
+      let timeZone = "";
+      try { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (err) {}
+      let via = "";
+      try { via = new URLSearchParams(location.search).get("via") || ""; } catch (err) {}
+      try {
+        const response = await fetch("/api/waitlist.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            name,
+            email,
+            time_zone: timeZone,
+            page: location.pathname || "/",
+            website: fields.website.value,
+            via,
+            product: "snapnotch",
+          }),
+        });
+        const answer = await response.json().catch(() => ({}));
+        if (response.ok) {
+          const fieldsWrap = form.querySelector(".waitlist-fields");
+          const note = form.querySelector(".waitlist-note");
+          if (fieldsWrap) fieldsWrap.hidden = true;
+          if (note) note.hidden = true;
+          tell(answer.message || "You're on the waitlist. There is no download yet.", "ok");
+        } else {
+          tell(answer.message || "Couldn't add you to the waitlist. Try again in a minute.", "err");
+          button.disabled = false;
+        }
+      } catch (err) {
+        tell("Couldn't add you to the waitlist. Try again in a minute.", "err");
+        button.disabled = false;
+      }
+    });
+  });
+})();

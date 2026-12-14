@@ -17,4 +17,4 @@ From that panel you can open the shortcuts you chose, take a screenshot, start a
 ## What this page is
 The black screen at the top of the home page behaves like the notch: the glow tracks the pointer, and a click or a rest opens the panel. The buttons explain the same actions. They do not shoot the screen, record it, or turn a camera on.
 
-The Mac app is the one that does those things. Write to mailto:hello@jabble.si hello@jabble.si to ask for it. This site does not take payment.
+The Mac app is the one that does those things. Join the waitlist on this page. There is no download yet. This site does not take payment.
