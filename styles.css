@@ -269,6 +269,8 @@ button.pill.secondary { border-color: var(--accent); }
   font-size: 0.92rem;
 }
 .waitlist-nav .waitlist-note { font-size: 0.78rem; max-width: 22rem; }
+.mid-cta .waitlist-note,
+.end-cta .waitlist-note { color: var(--ink); }
 .mid-cta .waitlist,
 .end-cta .waitlist { align-items: flex-start; flex: 1 1 16rem; }
 .mid-cta .waitlist-fields,
@@ -313,7 +315,8 @@ button.pill.secondary { border-color: var(--accent); }
   color: var(--ink-3);
   font-size: 0.95rem;
 }
-.cta-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 22px; }
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: center; margin-top: 22px; }
+.cta-row > .pill { align-self: center; flex: none; height: auto; }
 
 .stage-section { padding: 12px 0 28px; }
 .modes {
@@ -704,8 +707,10 @@ footer {
   .grid-3, .grid-2 { grid-template-columns: 1fr; }
   .mac { height: 500px; }
   .desktop-hint { white-space: normal; text-align: center; }
+  .site-head { position: static; }
   .head { flex-wrap: wrap; }
   .head-nav { width: 100%; justify-content: flex-start; }
+  .site-head:has(~ main .waitlist) .waitlist-nav { display: none; }
   .waitlist, .waitlist-nav { width: 100%; align-items: stretch; }
   .waitlist-fields, .waitlist-nav .waitlist-fields { flex-direction: column; align-items: stretch; }
   .waitlist input, .waitlist-nav input { width: 100%; }

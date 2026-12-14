@@ -879,7 +879,7 @@ def place_site_verification(extra_head):
 
 def shell(title, description, body, path, blog=False, blog_current=False, verify=False, extra_head="", blog_css="20261103b"):
     shared_meta, extra_head = place_site_verification(extra_head)
-    css = '<link rel="stylesheet" href="/styles.css?v=20261214a">'
+    css = '<link rel="stylesheet" href="/styles.css?v=20261214b">'
     if blog:
         css += f'\n<link rel="stylesheet" href="/blog.css?v={blog_css}">'
         css += '\n<link rel="alternate" type="application/rss+xml" title="Snapnotch blog" href="/blog/rss.xml">'
