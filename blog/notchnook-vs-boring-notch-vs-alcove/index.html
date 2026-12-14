@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#131315" media="(prefers-color-scheme: dark)">
 <link rel="icon" id="favicon" href="/assets/icon/favicon-light.png">
 <link rel="apple-touch-icon" href="/assets/icon/apple-touch-light.png">
-<link rel="stylesheet" href="/styles.css?v=20261129a">
+<link rel="stylesheet" href="/styles.css?v=20261214a">
 <link rel="stylesheet" href="/blog.css?v=20261207a">
 <link rel="alternate" type="application/rss+xml" title="Snapnotch blog" href="/blog/rss.xml">
 <meta property="og:image" content="https://snapnotch.app/assets/blog/notchnook-vs-boring-notch-vs-alcove.jpg">
@@ -105,7 +105,16 @@
       <a href="/#record">Record</a>
       <a href="/#guides">Guides</a>
       <a href="/blog/" aria-current="page">Blog</a>
-      <a class="pill primary small" href="mailto:hello@jabble.si?subject=Snapnotch">Get Snapnotch</a>
+      <form class="waitlist waitlist-nav" data-waitlist method="post" action="/api/waitlist.php" novalidate>
+  <div class="waitlist-fields">
+    <label>Name<input name="name" autocomplete="name" maxlength="100" required aria-describedby="waitlist-note-78 waitlist-msg-78"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required spellcheck="false" aria-describedby="waitlist-note-78 waitlist-msg-78"></label>
+    <label class="vh" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <button class="pill primary small" type="submit">Join the waitlist</button>
+  </div>
+  <p class="waitlist-note" id="waitlist-note-78">No download yet. This address is how we'll reach you when there is one. <a href="/privacy.html">Privacy</a></p>
+  <p class="waitlist-msg" id="waitlist-msg-78" role="status" aria-live="polite"></p>
+</form>
       <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
     </nav>
   </div>
@@ -141,15 +150,24 @@
 <tr><td>NotchNook</td><td>Music with live lyrics, a calendar, a file tray, a teleprompter and AI agents. The product page says it works on Macs without a notch.</td><td>Pro showed US$15 once, with US$24 struck through as a Christmas sale, or US$3 a month. The press fact sheet lists US$19 once or US$3 a month. <a href="/compare/notchnook/">Snapnotch and NotchNook</a>.</td></tr>
 <tr><td>Boring Notch</td><td>A music control with a visualizer, a calendar, a file shelf with AirDrop, and the Mac's volume and brightness display.</td><td>Free. No purchase price listed. GPL-3.0. <a href="/compare/boring-notch/">Snapnotch and Boring Notch</a>.</td></tr>
 <tr><td>Alcove</td><td>A Dynamic Island: instant notifications, Live Activities, swipe gestures, customizable HUDs and lock screen widgets. macOS 15 or later.</td><td>$12.99 once. The FAQ says updates are included, there is a 72-hour trial, and a license covers up to 3 devices. <a href="/compare/alcove/">Snapnotch and Alcove</a>.</td></tr>
-<tr><td>Snapnotch</td><td>Screenshots of the screen, an area, or a scrolling page. Recording with a timer and Stop. A 25-minute focus timer. No music player.</td><td>Not listed on this site. Early access: <a href="mailto:hello@jabble.si">hello@jabble.si</a>.</td></tr>
+<tr><td>Snapnotch</td><td>Screenshots of the screen, an area, or a scrolling page. Recording with a timer and Stop. A 25-minute focus timer. No music player.</td><td>Not listed on this site. Join the waitlist on this page. There is no download yet.</td></tr>
 </tbody>
 </table></div>
 <p>NotchNook's notchless line is theirs. This site does not say whether Snapnotch runs on a Mac without a notch or on an external display. Sale prices move. Read the current figure on <a href="https://getnotchnook.com/" target="_blank" rel="noopener">NotchNook's site<span class="vh"> (opens in a new tab)</span></a>.</p><h2 id="the-other-compares">The other two comparisons</h2>
 <p>Two more apps already have their own pages here.</p>
 <p>Atoll is the fifth notch comparison. Checked 2026-12-04, its README describes media, live activities, timers and system HUDs. The license is GPL-3.0, and getatoll.app does not list a price. The README says Atoll is designed for MacBooks with a notch and that external displays are supported. That sentence is about Atoll. The page is <a href="/compare/atoll/">Snapnotch and Atoll</a>.</p>
 <p>CleanShot X is a full screenshot and recording suite. Its site does not present it as a notch app. The page is <a href="/compare/cleanshot-x/">Snapnotch and CleanShot X</a>.</p>
-<p>Snapnotch is in early access. Write to <a href="mailto:hello@jabble.si">hello@jabble.si</a>. This site does not name a price and does not take payment.</p>
-      <aside class="mid-cta"><p><b>Snapnotch lives in the notch.</b> Glow, panel, screenshot, record.</p><a class="pill primary" href="mailto:hello@jabble.si?subject=Snapnotch">Get Snapnotch</a></aside>
+<p>Join the waitlist on this page. There is no download yet. This site does not name a price and does not take payment.</p>
+      <aside class="mid-cta"><p><b>Snapnotch lives in the notch.</b> Glow, panel, screenshot, record.</p><form class="waitlist" data-waitlist method="post" action="/api/waitlist.php" novalidate>
+  <div class="waitlist-fields">
+    <label>Name<input name="name" autocomplete="name" maxlength="100" required aria-describedby="waitlist-note-76 waitlist-msg-76"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required spellcheck="false" aria-describedby="waitlist-note-76 waitlist-msg-76"></label>
+    <label class="vh" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <button class="pill primary" type="submit">Join the waitlist</button>
+  </div>
+  <p class="waitlist-note" id="waitlist-note-76">No download yet. This address is how we'll reach you when there is one. <a href="/privacy.html">Privacy</a></p>
+  <p class="waitlist-msg" id="waitlist-msg-76" role="status" aria-live="polite"></p>
+</form></aside>
     </div>
     <div class="share share-end" data-share data-path="/blog/notchnook-vs-boring-notch-vs-alcove/" data-title="NotchNook vs Boring Notch vs Alcove vs Snapnotch">
   <span class="share-label">Share</span>
@@ -161,7 +179,16 @@
 </div>
     <p class="read-next"><a href="/blog/screenshot-apps-for-mac/"><span class="read-next-label">Next</span><span class="read-next-title">Screenshot and Scrolling-Screenshot Apps for Mac</span><span class="read-next-more">Keep reading · 5 min</span></a></p>
     <p class="plain-copy">Also as <a href="/blog/notchnook-vs-boring-notch-vs-alcove.md">plain text</a>, for AI assistants and readers.</p>
-    <aside class="end-cta"><p><b>Screenshot, record, focus.</b> All from the notch.</p><a class="pill primary" href="mailto:hello@jabble.si?subject=Snapnotch">Get Snapnotch</a></aside>
+    <aside class="end-cta"><p><b>Screenshot, record, focus.</b> All from the notch.</p><form class="waitlist" data-waitlist method="post" action="/api/waitlist.php" novalidate>
+  <div class="waitlist-fields">
+    <label>Name<input name="name" autocomplete="name" maxlength="100" required aria-describedby="waitlist-note-77 waitlist-msg-77"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required spellcheck="false" aria-describedby="waitlist-note-77 waitlist-msg-77"></label>
+    <label class="vh" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <button class="pill primary" type="submit">Join the waitlist</button>
+  </div>
+  <p class="waitlist-note" id="waitlist-note-77">No download yet. This address is how we'll reach you when there is one. <a href="/privacy.html">Privacy</a></p>
+  <p class="waitlist-msg" id="waitlist-msg-77" role="status" aria-live="polite"></p>
+</form></aside>
   </article>
   <section class="related" aria-labelledby="related-title"><h2 id="related-title">Keep reading</h2><ul><li><a href="/blog/screenshot-apps-for-mac/"><span class="related-img is-thumb" aria-hidden="true"><img class="thumb-light" src="/assets/blog/screenshot-apps-for-mac.jpg" alt="" width="1200" height="630"><img class="thumb-dark" src="/assets/blog/screenshot-apps-for-mac-dark.jpg" alt="" width="1200" height="630"></span><span class="related-copy"><span class="card-date">Capture · 5 min read</span><span class="card-title">Screenshot and Scrolling-Screenshot Apps for Mac</span></span></a></li><li><a href="/blog/notch-app-screenshot-and-recording/"><span class="related-img is-thumb" aria-hidden="true"><img class="thumb-light" src="/assets/blog/notch-app-screenshot-and-recording.jpg" alt="" width="1200" height="630"><img class="thumb-dark" src="/assets/blog/notch-app-screenshot-and-recording-dark.jpg" alt="" width="1200" height="630"></span><span class="related-copy"><span class="card-date">Capture · 3 min read</span><span class="card-title">Is there a notch app that takes screenshots and records the screen?</span></span></a></li><li><a href="/blog/scan-qr-code-on-mac-screen/"><span class="related-img is-thumb" aria-hidden="true"><img class="thumb-light" src="/assets/blog/scan-qr-code-on-mac-screen.jpg" alt="" width="1200" height="630"><img class="thumb-dark" src="/assets/blog/scan-qr-code-on-mac-screen-dark.jpg" alt="" width="1200" height="630"></span><span class="related-copy"><span class="card-date">Tools · 2 min read</span><span class="card-title">How do I scan a QR code on my Mac screen?</span></span></a></li></ul></section>
 </div>

@@ -8,4 +8,4 @@ When a shot is done, the glow pulses green and the panel can show a green dot wi
 This website repeats the sentence so you can see where the line sits. Pressing the preview button does not create an image and does not open Finder.
 
 ## Not a library on this site
-There is no account on this website and no place here to upload a shot. The home page says so under the preview. Email to mailto:hello@jabble.si hello@jabble.si is the message you send. It is not a screenshot.
+There is no account on this website and no place here to upload a shot. The home page says so under the preview. The waitlist on this page stores the name and email you submit. It is not a screenshot. Email to mailto:hello@jabble.si hello@jabble.si is a message you send yourself.

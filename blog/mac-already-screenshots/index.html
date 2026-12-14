@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#131315" media="(prefers-color-scheme: dark)">
 <link rel="icon" id="favicon" href="/assets/icon/favicon-light.png">
 <link rel="apple-touch-icon" href="/assets/icon/apple-touch-light.png">
-<link rel="stylesheet" href="/styles.css?v=20261129a">
+<link rel="stylesheet" href="/styles.css?v=20261214a">
 <link rel="stylesheet" href="/blog.css?v=20261207a">
 <link rel="alternate" type="application/rss+xml" title="Snapnotch blog" href="/blog/rss.xml">
 <meta property="og:image" content="https://snapnotch.app/assets/blog/mac-already-screenshots.jpg">
@@ -105,7 +105,16 @@
       <a href="/#record">Record</a>
       <a href="/#guides">Guides</a>
       <a href="/blog/" aria-current="page">Blog</a>
-      <a class="pill primary small" href="mailto:hello@jabble.si?subject=Snapnotch">Get Snapnotch</a>
+      <form class="waitlist waitlist-nav" data-waitlist method="post" action="/api/waitlist.php" novalidate>
+  <div class="waitlist-fields">
+    <label>Name<input name="name" autocomplete="name" maxlength="100" required aria-describedby="waitlist-note-45 waitlist-msg-45"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required spellcheck="false" aria-describedby="waitlist-note-45 waitlist-msg-45"></label>
+    <label class="vh" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <button class="pill primary small" type="submit">Join the waitlist</button>
+  </div>
+  <p class="waitlist-note" id="waitlist-note-45">No download yet. This address is how we'll reach you when there is one. <a href="/privacy.html">Privacy</a></p>
+  <p class="waitlist-msg" id="waitlist-msg-45" role="status" aria-live="polite"></p>
+</form>
       <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
     </nav>
   </div>
@@ -134,7 +143,16 @@
 <p>Snapnotch puts the same kind of work on the notch, with its own chords so the two sets do not collide. <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>3</kbd>, <kbd>4</kbd> and <kbd>7</kbd> are the screen, an area, and a long scrolling page. <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>5</kbd> and <kbd>6</kbd> start and stop a recording of the screen or an area.</p>
 <p>The scrolling page is the one the standard keys do not offer as a button. The recording shows a timer and Stop in the panel. The glow pulses amber if the Mac still has to allow the capture, and green when it finishes. A finished shot can say it was saved to the Desktop, with Show in Finder.</p>
 <p>A dedicated capture app, the kind with a full set of markup tools, is a deeper editor after the fact. <a href="/compare/cleanshot-x/">Snapnotch and CleanShot X</a> is that comparison. Snapnotch is where the shot starts. <a href="/blog/screenshots/">Screenshots from the notch</a> walks through Screen, Area and Scroll.</p>
-      <aside class="mid-cta"><p><b>Snapnotch lives in the notch.</b> Glow, panel, screenshot, record.</p><a class="pill primary" href="mailto:hello@jabble.si?subject=Snapnotch">Get Snapnotch</a></aside>
+      <aside class="mid-cta"><p><b>Snapnotch lives in the notch.</b> Glow, panel, screenshot, record.</p><form class="waitlist" data-waitlist method="post" action="/api/waitlist.php" novalidate>
+  <div class="waitlist-fields">
+    <label>Name<input name="name" autocomplete="name" maxlength="100" required aria-describedby="waitlist-note-43 waitlist-msg-43"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required spellcheck="false" aria-describedby="waitlist-note-43 waitlist-msg-43"></label>
+    <label class="vh" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <button class="pill primary" type="submit">Join the waitlist</button>
+  </div>
+  <p class="waitlist-note" id="waitlist-note-43">No download yet. This address is how we'll reach you when there is one. <a href="/privacy.html">Privacy</a></p>
+  <p class="waitlist-msg" id="waitlist-msg-43" role="status" aria-live="polite"></p>
+</form></aside>
     </div>
     <div class="share share-end" data-share data-path="/blog/mac-already-screenshots/" data-title="The Mac already takes the shot">
   <span class="share-label">Share</span>
@@ -146,7 +164,16 @@
 </div>
     <p class="read-next"><a href="/blog/the-glow/"><span class="read-next-label">Next</span><span class="read-next-title">The glow around the notch</span><span class="read-next-more">Keep reading · 2 min</span></a></p>
     <p class="plain-copy">Also as <a href="/blog/mac-already-screenshots.md">plain text</a>, for AI assistants and readers.</p>
-    <aside class="end-cta"><p><b>Screenshot, record, focus.</b> All from the notch.</p><a class="pill primary" href="mailto:hello@jabble.si?subject=Snapnotch">Get Snapnotch</a></aside>
+    <aside class="end-cta"><p><b>Screenshot, record, focus.</b> All from the notch.</p><form class="waitlist" data-waitlist method="post" action="/api/waitlist.php" novalidate>
+  <div class="waitlist-fields">
+    <label>Name<input name="name" autocomplete="name" maxlength="100" required aria-describedby="waitlist-note-44 waitlist-msg-44"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required spellcheck="false" aria-describedby="waitlist-note-44 waitlist-msg-44"></label>
+    <label class="vh" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <button class="pill primary" type="submit">Join the waitlist</button>
+  </div>
+  <p class="waitlist-note" id="waitlist-note-44">No download yet. This address is how we'll reach you when there is one. <a href="/privacy.html">Privacy</a></p>
+  <p class="waitlist-msg" id="waitlist-msg-44" role="status" aria-live="polite"></p>
+</form></aside>
   </article>
   <section class="related" aria-labelledby="related-title"><h2 id="related-title">Keep reading</h2><ul><li><a href="/blog/the-glow/"><span class="related-img is-thumb" aria-hidden="true"><img class="thumb-light" src="/assets/blog/the-glow.jpg" alt="" width="1200" height="630"><img class="thumb-dark" src="/assets/blog/the-glow-dark.jpg" alt="" width="1200" height="630"></span><span class="related-copy"><span class="card-date">The notch · 2 min read</span><span class="card-title">The glow around the notch</span></span></a></li><li><a href="/blog/open-the-panel/"><span class="related-img is-thumb" aria-hidden="true"><img class="thumb-light" src="/assets/blog/open-the-panel.jpg" alt="" width="1200" height="630"><img class="thumb-dark" src="/assets/blog/open-the-panel-dark.jpg" alt="" width="1200" height="630"></span><span class="related-copy"><span class="card-date">The notch · 2 min read</span><span class="card-title">Open the panel from the notch</span></span></a></li><li><a href="/blog/screenshots/"><span class="related-img is-thumb" aria-hidden="true"><img class="thumb-light" src="/assets/blog/screenshots.jpg" alt="" width="1200" height="630"><img class="thumb-dark" src="/assets/blog/screenshots-dark.jpg" alt="" width="1200" height="630"></span><span class="related-copy"><span class="card-date">Capture · 3 min read</span><span class="card-title">Screenshots from the notch</span></span></a></li></ul></section>
 </div>

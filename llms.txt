@@ -12,7 +12,7 @@ Snapnotch is not related to notchy.dev.
 - Recording: whole screen (Ctrl-Opt-Cmd-5), area (Ctrl-Opt-Cmd-6), with a timer and Stop.
 - Tools: 25-minute focus timer, drop shelf, copy text from the screen, Scan QR, color picker, keep awake, world clock. Optional: camera mirror, Downloads alerts, next meeting.
 - Full-screen apps: the glow stays off; only a click opens the panel.
-- Availability: not sold on this site. Contact hello@jabble.si.
+- Availability: not sold on this site. Waitlist only, and there is no download yet. Contact hello@jabble.si.
 - Made by Jabble Super Intelligence Inc. (https://jabble.si). Sister apps: Bondi (https://trybondi.app), Wiggle (https://wigglemac.com).
 
 ## Guides

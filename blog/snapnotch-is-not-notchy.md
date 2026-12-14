@@ -20,8 +20,8 @@ Use the domain, the maker and the name.
 
 A search for a notchy mac app can mean either name. The domain and the maker tell you which one you opened.
 
-## Early access
-Snapnotch is in early access. Write to mailto:hello@jabble.si hello@jabble.si. This site does not list a price and does not take payment.
+## Waitlist
+Join the waitlist on this page. There is no download yet. This site does not list a price and does not take payment.
 
 ## Questions
 Is Snapnotch the same as Notchy? No. They are different products from different makers. Snapnotch is the one at snapnotch.app.
@@ -33,4 +33,4 @@ Is Snapnotch the site at notchy.app? No. Snapnotch is snapnotch.app. notchy.app 
 Was this app renamed? Yes. It was previously called Notchy at trynotchy.app and was renamed to Snapnotch. An old reference to that address means Snapnotch.
 
 
-How do I get Snapnotch? Snapnotch is in early access. Write to mailto:hello@jabble.si hello@jabble.si. This site does not list a price and does not take payment.
+How do I get Snapnotch? Join the waitlist on this page. There is no download yet. This site does not list a price and does not take payment.

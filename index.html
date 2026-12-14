@@ -18,7 +18,7 @@
 <meta name="google-site-verification" content="PNq2JQ3AN3eA_hHCWwL7GVqoGKDJyL4gdXywEhZkAY8" />
 <link rel="icon" id="favicon" href="/assets/icon/favicon-light.png">
 <link rel="apple-touch-icon" href="/assets/icon/apple-touch-light.png">
-<link rel="stylesheet" href="/styles.css?v=20261129a">
+<link rel="stylesheet" href="/styles.css?v=20261214a">
 <style>
 .hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.15rem); }
 .hero-tag {
@@ -130,7 +130,7 @@
           "name": "How do I get the Mac app?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Write to hello@jabble.si. This site does not take payment."
+            "text": "Join the waitlist on this page. There is no download yet. This site does not take payment."
           }
         },
         {
@@ -168,7 +168,16 @@
       <a href="/#record">Record</a>
       <a href="/#guides">Guides</a>
       <a href="/blog/">Blog</a>
-      <a class="pill primary small" href="mailto:hello@jabble.si?subject=Snapnotch">Get Snapnotch</a>
+      <form class="waitlist waitlist-nav" data-waitlist method="post" action="/api/waitlist.php" novalidate>
+  <div class="waitlist-fields">
+    <label>Name<input name="name" autocomplete="name" maxlength="100" required aria-describedby="waitlist-note-3 waitlist-msg-3"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required spellcheck="false" aria-describedby="waitlist-note-3 waitlist-msg-3"></label>
+    <label class="vh" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <button class="pill primary small" type="submit">Join the waitlist</button>
+  </div>
+  <p class="waitlist-note" id="waitlist-note-3">No download yet. This address is how we'll reach you when there is one. <a href="/privacy.html">Privacy</a></p>
+  <p class="waitlist-msg" id="waitlist-msg-3" role="status" aria-live="polite"></p>
+</form>
       <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
     </nav>
   </div>
@@ -184,7 +193,16 @@
       <p class="lede">Snapnotch is your own Mac app. It turns the notch at the top of the screen into something you can use. A soft light appears as your pointer gets near, and it gets brighter the closer it gets.</p>
       <p class="former-name">Snapnotch was previously called Notchy.</p>
       <div class="cta-row">
-        <a class="pill primary" href="mailto:hello@jabble.si?subject=Snapnotch">Get Snapnotch</a>
+        <form class="waitlist" data-waitlist method="post" action="/api/waitlist.php" novalidate>
+  <div class="waitlist-fields">
+    <label>Name<input name="name" autocomplete="name" maxlength="100" required aria-describedby="waitlist-note-1 waitlist-msg-1"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required spellcheck="false" aria-describedby="waitlist-note-1 waitlist-msg-1"></label>
+    <label class="vh" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <button class="pill primary" type="submit">Join the waitlist</button>
+  </div>
+  <p class="waitlist-note" id="waitlist-note-1">No download yet. This address is how we'll reach you when there is one. <a href="/privacy.html">Privacy</a></p>
+  <p class="waitlist-msg" id="waitlist-msg-1" role="status" aria-live="polite"></p>
+</form>
         <a class="pill secondary" href="#notch-demo">Try the notch</a>
       </div>
     </div>
@@ -380,7 +398,7 @@
       <h2>Straight answers.</h2>
       <p class="lede">Longer versions are in the <a href="/#guides">guides</a>.</p>
       <div class="qa">
-        <details><summary>What is Snapnotch?</summary><p>A Mac app that turns the notch into shortcuts, screenshots, recording and tools.</p></details><details><summary>How does the glow work?</summary><p>A soft light appears as the pointer gets near, and it gets brighter the closer it gets. Amber means something needs approval. Green means it is done.</p></details><details><summary>How do I open the panel?</summary><p>Rest the pointer on the notch, or click it. In a full-screen app, only the click opens it.</p></details><details><summary>What are the shortcuts?</summary><p>Control, Option and Command, with 3, 4 and 7 for screenshots, and 5 and 6 for recordings.</p></details><details><summary>Does this website capture my screen?</summary><p>No. The notch on this page is a preview. It does not take a screenshot, record, or turn a camera on.</p></details><details><summary>How do I get the Mac app?</summary><p>Write to <a href="mailto:hello@jabble.si">hello@jabble.si</a>. This site does not take payment.</p></details><details><summary>Is Snapnotch related to notchy.dev?</summary><p>Snapnotch is not related to notchy.dev.</p></details>
+        <details><summary>What is Snapnotch?</summary><p>A Mac app that turns the notch into shortcuts, screenshots, recording and tools.</p></details><details><summary>How does the glow work?</summary><p>A soft light appears as the pointer gets near, and it gets brighter the closer it gets. Amber means something needs approval. Green means it is done.</p></details><details><summary>How do I open the panel?</summary><p>Rest the pointer on the notch, or click it. In a full-screen app, only the click opens it.</p></details><details><summary>What are the shortcuts?</summary><p>Control, Option and Command, with 3, 4 and 7 for screenshots, and 5 and 6 for recordings.</p></details><details><summary>Does this website capture my screen?</summary><p>No. The notch on this page is a preview. It does not take a screenshot, record, or turn a camera on.</p></details><details><summary>How do I get the Mac app?</summary><p>Join the waitlist on this page. There is no download yet. This site does not take payment.</p></details><details><summary>Is Snapnotch related to notchy.dev?</summary><p>Snapnotch is not related to notchy.dev.</p></details>
       </div>
     </div>
   </section>
@@ -398,7 +416,16 @@
     <div class="frame">
       <h2>It runs on your Mac.</h2>
       <p class="lede">Bring the pointer near the notch. The panel does the rest.</p>
-      <a class="pill primary" href="mailto:hello@jabble.si?subject=Snapnotch">Get Snapnotch</a>
+      <form class="waitlist" data-waitlist method="post" action="/api/waitlist.php" novalidate>
+  <div class="waitlist-fields">
+    <label>Name<input name="name" autocomplete="name" maxlength="100" required aria-describedby="waitlist-note-2 waitlist-msg-2"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required spellcheck="false" aria-describedby="waitlist-note-2 waitlist-msg-2"></label>
+    <label class="vh" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <button class="pill primary" type="submit">Join the waitlist</button>
+  </div>
+  <p class="waitlist-note" id="waitlist-note-2">No download yet. This address is how we'll reach you when there is one. <a href="/privacy.html">Privacy</a></p>
+  <p class="waitlist-msg" id="waitlist-msg-2" role="status" aria-live="polite"></p>
+</form>
     </div>
   </section>
 </main>
