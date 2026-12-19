@@ -151,21 +151,37 @@ POSTS = [
     },
     {
         "slug": "dynamic-island-for-mac",
-        "title": "Dynamic Island for Mac",
+        "title": "Dynamic Island for Mac: What It Means and Which Apps Do It",
         "topic": "The notch",
         "topic_slug": "the-notch",
         "thumb": "notch",
         "date": "2026-11-02",
-        "minutes": 3,
-        "description": "Dynamic Island for Mac is what people type when they want the MacBook notch to act like the iPhone island. That is a different job from Snapnotch.",
-        "quick": "A Dynamic Island for Mac is a notch app that behaves like the iPhone island, usually for music or whatever is happening now. Alcove is built for that. Snapnotch uses the notch for a screenshot and a recording.",
+        "updated": "2026-12-18",
+        "minutes": 4,
+        "description": "A Dynamic Island for Mac is a notch app for music, notifications, or live status. Snapnotch is the panel for a shot, a recording, and small tools.",
+        "quick": "A Dynamic Island for Mac is a notch app for music, notifications, or live status in the MacBook cutout. Alcove uses that name on its own site. Snapnotch is the panel for screenshots and recording, plus shortcuts and small tools.",
         "sections": [
-            ("what-the-phrase-means", "What the phrase means", """
-<p>People search "Dynamic Island for Mac" when they want the black cutout on a MacBook to wake up the way the island does on an iPhone. Music. A timer. Something that just happened.</p>
-<p>That is a real group of apps. <a href="https://tryalcove.com/" target="_blank" rel="noopener">Alcove<span class="vh"> (opens in a new tab)</span></a> calls itself a Dynamic Island for the Mac. <a href="https://getnotchnook.com/" target="_blank" rel="noopener">NotchNook<span class="vh"> (opens in a new tab)</span></a> and <a href="https://github.com/TheBoredTeam/boring.notch" target="_blank" rel="noopener">Boring Notch<span class="vh"> (opens in a new tab)</span></a> put music, a calendar, and a file tray in the same spot. <a href="/blog/other-notch-apps/">What else lives in the notch</a> goes through those three.</p>"""),
-            ("not-the-same-search", "Not the same search as a screenshot", """
-<p>Snapnotch is not that island. There is no now-playing control and no visualizer. A glow brightens as the pointer gets close. Rest on the notch, or click it, and the panel drops down with your shortcuts, a screenshot, and a recording.</p>
-<p>If the phrase you typed was the iPhone island, start with the app that says so on its own site. If the phrase you wanted was a shot or a recording from the top of the screen, this is the panel for that.</p>"""),
+            ("what-it-means", "What a Dynamic Island for Mac is", """
+<p>A Dynamic Island for Mac is a notch app for music, notifications, or live status in the MacBook cutout. It follows the iPhone island. Dynamic Island MacBook means the same cutout on the laptop.</p>
+<p>Checked on 19 December 2026, <a href="https://tryalcove.com/" target="_blank" rel="noopener">Alcove<span class="vh"> (opens in a new tab)</span></a>'s title reads Dynamic Island for your Mac. Its heading is Dynamic Island for Mac. The page lists instant notifications and Live Activities.</p>
+<p>On that same check, <a href="https://getnotchnook.com/" target="_blank" rel="noopener">NotchNook<span class="vh"> (opens in a new tab)</span></a>'s page puts music in the notch. A calendar and a file tray are on that page too. It also lists Live Activities, including a timer.</p>
+<p>The <a href="https://github.com/TheBoredTeam/boring.notch" target="_blank" rel="noopener">Boring Notch<span class="vh"> (opens in a new tab)</span></a> README from that check describes a music control and a visualizer. That file also names a calendar and a file shelf.</p>
+<p><a href="/blog/other-notch-apps/">What else lives in the notch</a> covers these three apps. <a href="/blog/notchnook-vs-boring-notch-vs-alcove/">NotchNook vs Boring Notch vs Alcove</a> puts them next to Snapnotch.</p>"""),
+            ("the-job-split", "The job split", """
+<p>Live Activities are the live status on the apps that list them. The island job is music, notifications, or live status. Snapnotch is built for screenshots and recording from the notch. Shortcuts and small tools are in that panel too.</p>
+<p>Snapnotch is a Mac app from Jabble Super Intelligence Inc. The site is <a href="https://snapnotch.app/">snapnotch.app</a>. Early access, write to <a href="mailto:hello@jabble.si">hello@jabble.si</a>.</p>
+<p>A glow brightens as the pointer gets close. Rest on the notch, or click it. The panel drops down.</p>
+<p>That panel has no now-playing control. It also has no visualizer.</p>
+<p><a href="/blog/music-or-capture/">Music, a file tray, or a capture</a> is the longer note on this split. <a href="/compare/alcove/">Snapnotch and Alcove</a> is the comparison on this site.</p>"""),
+            ("which-app", "Which app to open", """
+<p>For a Dynamic Island on a Mac, open the app that says so on its own site. On 19 December 2026, that app was Alcove.</p>
+<p>A screenshot or a recording from the top of the screen is the Snapnotch job.</p>"""),
+            ("questions", "Questions", """
+<div class="qa">
+<details><summary>What is a Dynamic Island for Mac?</summary><p>A Dynamic Island for Mac is a notch app for music, notifications, or live status in the MacBook cutout.</p></details>
+<details><summary>What is a Dynamic Island MacBook?</summary><p>It is the same search, with the laptop named. The cutout is on the MacBook.</p></details>
+<details><summary>What does Snapnotch use the notch for?</summary><p>Snapnotch uses the notch for screenshots and recording. Shortcuts and small tools are in the same panel. Early access, write to <a href="mailto:hello@jabble.si">hello@jabble.si</a>.</p></details>
+</div>"""),
         ],
     },
     {
@@ -1273,6 +1289,14 @@ def _thumb_lines(draw, text, font, max_w):
             cur = word
     if cur:
         lines.append(cur)
+    # A one-word last line of two letters ("It") sits alone. Pull the word above it down.
+    if len(lines) >= 2 and " " not in lines[-1] and len(lines[-1]) <= 2:
+        head, _, tail = lines[-2].rpartition(" ")
+        if head:
+            moved = f"{tail} {lines[-1]}"
+            if draw.textlength(moved, font=font) <= max_w:
+                lines[-2] = head
+                lines[-1] = moved
     return lines
 
 
