@@ -137,16 +137,26 @@ POSTS = [
         "topic_slug": "tools",
         "thumb": "tools",
         "date": "2026-11-09",
-        "minutes": 2,
-        "description": "Copy text from the Mac screen when the words are not selectable. Snapnotch reads the type that is on the screen, from the notch.",
-        "quick": "To copy text that is on the Mac screen, open the notch and choose Copy Text. It reads the type on the screen. The preview on this site does not.",
+        "updated": "2026-12-21",
+        "minutes": 3,
+        "description": "Copy text from the Mac screen, or extract text from an image, when the words are not selectable. Snapnotch reads that type from the notch.",
+        "quick": "To copy text from the Mac screen, open the notch and choose Copy Text. It reads the type on the screen, including words in a picture. This site does not list macOS Live Text steps. The preview here does not read the page.",
         "sections": [
-            ("the-search", "Text that is already on the screen", """
-<p>To copy text from the Mac screen, open the notch and choose Copy Text. It reads the type on the screen. "Extract text from a screenshot" and "OCR on Mac" are the same job. The words are in a window, a paused video, or a picture, and a normal copy does nothing because the type is not selectable.</p>
-<p>Snapnotch's Copy Text is for that. It reads type that is on the screen. It sits in the tools row of the notch panel, with the focus timer, the drop shelf, the color picker, and Scan QR.</p>"""),
+            ("the-search", "Copy text from the screen on a Mac", """
+<p>To copy text from the Mac screen, open the notch and choose Copy Text. It reads the type on the screen. Extract text from the screen on a Mac is the same job. "Extract text from a screenshot" and "OCR on Mac" are that job too. The words sit in a window, a paused video, or a picture. A normal copy does nothing, because the type is not selectable.</p>
+<p>If the words are in a picture, that is extract text from an image on a Mac. Copy Text still reads that type on the screen.</p>"""),
+            ("live-text", "Live Text", """
+<p>If you want macOS Live Text, this site does not describe it. There are no Live Text steps on these pages.</p>
+<p>Copy Text is the tool listed here. It reads type that is on the screen.</p>"""),
             ("from-the-notch", "From the notch", """
-<p>Rest the pointer on the notch, or click it, and the panel drops down. Copy Text is in the tools row. On your Mac it reads the type on the screen. The button on this website says so, then stops. The preview does not read the page you are looking at.</p>
-<p>It is not a screenshot. Screen, Area, and Scroll save a picture. Copy Text is the words. <a href="/blog/tools/">Tools in the notch panel</a> lists the rest of that row, and <a href="/blog/screenshots/">Screenshots from the notch</a> is the picture.</p>"""),
+<p><a href="/blog/what-is-snapnotch/">Snapnotch</a> lives in the notch. Rest the pointer on the notch, or click it, and the panel drops down. In a full-screen app the glow stays off, and a click still opens the panel.</p>
+<p>Copy Text sits in the tools row, with the focus timer, the drop shelf, the color picker, and Scan QR. On your Mac it reads the type on the screen. The button on this website names the tool, then stops. The preview does not read the page you are looking at.</p>
+<p>Screen, Area, and Scroll save a picture. Copy Text keeps the words. <a href="/blog/tools/">Tools in the notch panel</a> lists the rest of that row. <a href="/blog/screenshots/">Screenshots from the notch</a> is the picture, and a long page is a <a href="/blog/scrolling-screenshot-mac/">scrolling screenshot</a>. The shot and the recording are on <a href="/blog/notch-app-screenshot-and-recording/">the notch app page for screenshots and recording</a>.</p>
+<p>Snapnotch is a Mac app from Jabble Super Intelligence Inc. The site is <a href="https://snapnotch.app/">snapnotch.app</a>. Early access, write to <a href="mailto:hello@jabble.si">hello@jabble.si</a>. This site does not take payment.</p>"""),
+            ("questions", "Questions", """
+<p>How do I copy text from the screen on a Mac? Open the notch and choose Copy Text. It reads the type on the screen.</p>
+<p>How do I extract text from an image on a Mac? If the words are in a picture and a normal copy does nothing, Copy Text reads that type.</p>
+<p>Does this website copy text from the page? The Copy Text button names the tool, then stops. The preview does not read the page you are looking at.</p>"""),
         ],
     },
     {
