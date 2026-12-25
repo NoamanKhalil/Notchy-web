@@ -14,3 +14,42 @@ RewriteRule ^(.*)$ https://snapnotch.app/$1 [R=301,L]
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
 RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+DirectoryIndex index.html index.php
+
+# Serve Markdown for the homepage when an agent asks for it.
+# Browsers that send Accept: text/html keep the HTML page.
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteCond %{HTTP_ACCEPT} !text/html [NC]
+RewriteRule ^$ /index.md [L]
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteCond %{HTTP_ACCEPT} !text/html [NC]
+RewriteRule ^index\.html$ /index.md [L]
+
+RewriteRule ^mcp$ /mcp/ [R=301,L]
+RewriteRule ^mcp/$ /mcp/index.php [L]
+
+<IfModule mod_mime.c>
+  AddType text/markdown .md
+  AddCharset UTF-8 .md .txt .json
+  AddType application/json .json
+</IfModule>
+
+<IfModule mod_headers.c>
+  <Files "index.md">
+    Header set Content-Type "text/markdown; charset=utf-8"
+  </Files>
+  <Files "server-card.json">
+    Header set Content-Type "application/json; charset=utf-8"
+  </Files>
+  <Files "facts.json">
+    Header set Content-Type "application/json; charset=utf-8"
+  </Files>
+
+  # Homepage Link headers (RFC 8288) and content negotiation.
+  SetEnvIf Request_URI "^/$" snapnotch_home
+  SetEnvIf Request_URI "^/index\.html$" snapnotch_home
+  SetEnvIf Request_URI "^/index\.md$" snapnotch_home
+  Header always set Vary "Accept" env=snapnotch_home
+  Header always set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\", </.well-known/mcp/server-card.json>; rel=\"describedby\"; type=\"application/json\"" env=snapnotch_home
+</IfModule>

@@ -1,4 +1,100 @@
 (() => {
+  const registeredTools = new Set();
+  const modelContexts = [];
+  if (navigator.modelContext && typeof navigator.modelContext.registerTool === "function") {
+    modelContexts.push(navigator.modelContext);
+  }
+  if (document.modelContext && typeof document.modelContext.registerTool === "function" && document.modelContext !== navigator.modelContext) {
+    modelContexts.push(document.modelContext);
+  }
+  const facts = {
+    name: "Snapnotch",
+    url: "https://snapnotch.app/",
+    description: "Snapnotch is a Mac app from Jabble Super Intelligence Inc. that turns the MacBook notch into a panel for screenshots, screen recording, app shortcuts and small tools.",
+    formerNameNote: "Snapnotch was previously called Notchy.",
+    unrelatedNote: "Snapnotch is not related to notchy.dev.",
+    email: "hello@jabble.si",
+    publisher: "Jabble Super Intelligence Inc.",
+    availability: "Snapnotch is not sold on this site. Write to hello@jabble.si. This site does not take payment and does not list a price.",
+    about: "https://snapnotch.app/about/",
+    contact: "https://snapnotch.app/contact/",
+    telephone: null,
+    address: null
+  };
+  const tools = [
+    {
+      name: "get_snapnotch_info",
+      description: "Return public facts about Snapnotch: what the Mac app does, who makes it, and that this site does not sell it.",
+      inputSchema: { type: "object", properties: {}, additionalProperties: false },
+      annotations: { readOnlyHint: true },
+      execute: async () => ({
+        name: facts.name,
+        url: facts.url,
+        description: facts.description,
+        formerNameNote: facts.formerNameNote,
+        unrelatedNote: facts.unrelatedNote,
+        publisher: facts.publisher,
+        availability: facts.availability
+      })
+    },
+    {
+      name: "get_contact",
+      description: "Return the public contact email and the About and Contact page URLs. No telephone or street address is published.",
+      inputSchema: { type: "object", properties: {}, additionalProperties: false },
+      annotations: { readOnlyHint: true },
+      execute: async () => ({
+        email: facts.email,
+        about: facts.about,
+        contact: facts.contact,
+        telephone: facts.telephone,
+        address: facts.address,
+        note: "This site publishes an email address. It does not publish a telephone number or a street address."
+      })
+    },
+    {
+      name: "list_guides",
+      description: "List published Snapnotch guide and comparison URLs from this site.",
+      inputSchema: { type: "object", properties: {}, additionalProperties: false },
+      annotations: { readOnlyHint: true },
+      execute: async () => ({
+        guides: "https://snapnotch.app/blog/",
+        llms: "https://snapnotch.app/llms.txt",
+        about: facts.about,
+        contact: facts.contact
+      })
+    },
+    {
+      name: "get_faq",
+      description: "Return the homepage questions and answers about Snapnotch.",
+      inputSchema: { type: "object", properties: {}, additionalProperties: false },
+      annotations: { readOnlyHint: true },
+      execute: async () => ({
+        faq: [
+          { question: "What is Snapnotch?", answer: "A Mac app that turns the notch into shortcuts, screenshots, recording and tools." },
+          { question: "How do I get the Mac app?", answer: "Write to hello@jabble.si. This site does not take payment." },
+          { question: "Does this website capture my screen?", answer: "No. The notch on this page is a preview. It does not take a screenshot, record, or turn a camera on." }
+        ]
+      })
+    }
+  ];
+  const registerTools = async () => {
+    if (!modelContexts.length || window.__snapnotchWebmcpRegistered) return;
+    window.__snapnotchWebmcpRegistered = true;
+    for (const context of modelContexts) {
+      for (const tool of tools) {
+        const key = `${modelContexts.indexOf(context)}:${tool.name}`;
+        if (registeredTools.has(key)) continue;
+        registeredTools.add(key);
+        try {
+          await Promise.resolve(context.registerTool(tool));
+        } catch (err) {
+          registeredTools.delete(key);
+        }
+      }
+    }
+  };
+  registerTools();
+
   const root = document.documentElement;
   const themeBtn = document.querySelector("[data-theme-toggle]");
   const currentTheme = () => {

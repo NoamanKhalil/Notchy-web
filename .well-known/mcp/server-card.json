@@ -1,0 +1,43 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "name": "Snapnotch",
+  "version": "1.0.0",
+  "description": "Read-only MCP server for public Snapnotch site facts, including product details, contact email, guides and homepage answers.",
+  "websiteUrl": "https://snapnotch.app/",
+  "documentationUrl": "https://snapnotch.app/llms.txt",
+  "serverInfo": {
+    "name": "snapnotch",
+    "title": "Snapnotch",
+    "version": "1.0.0"
+  },
+  "url": "https://snapnotch.app/mcp/",
+  "endpoint": "/mcp/",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "/mcp/"
+  },
+  "capabilities": {
+    "tools": {}
+  },
+  "authentication": {
+    "required": false
+  },
+  "tools": [
+    {
+      "name": "get_snapnotch_info",
+      "description": "Return public facts about Snapnotch: what the Mac app does, who makes it, and that this site does not sell it."
+    },
+    {
+      "name": "get_contact",
+      "description": "Return the public contact email and the About and Contact page URLs. No telephone or street address is published."
+    },
+    {
+      "name": "list_guides",
+      "description": "List published Snapnotch guides and comparison pages with their URLs."
+    },
+    {
+      "name": "get_faq",
+      "description": "Return the homepage questions and answers about Snapnotch."
+    }
+  ]
+}
