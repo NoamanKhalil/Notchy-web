@@ -46,7 +46,7 @@ Snapnotch is not related to notchy.dev.
 - [Snapnotch Is Not the “Notchy” at notchy.dev](https://snapnotch.app/blog/snapnotch-is-not-notchy/)
 - [Is there a notch app that takes screenshots and records the screen?](https://snapnotch.app/blog/notch-app-screenshot-and-recording/)
 - [How do I scan a QR code on my Mac screen?](https://snapnotch.app/blog/scan-qr-code-on-mac-screen/)
-- [A color picker on the Mac](https://snapnotch.app/blog/color-picker-mac/)
+- [Color Picker for Mac: Pick Any Pixel Color from the Notch](https://snapnotch.app/blog/color-picker-mac/)
 - [Copy text from the screen on a Mac](https://snapnotch.app/blog/copy-text-from-the-screen/)
 - [Dynamic Island for Mac: What It Means and Which Apps Do It](https://snapnotch.app/blog/dynamic-island-for-mac/)
 - [A NotchNook Alternative for Mac: Snapnotch and Other Options](https://snapnotch.app/blog/notchnook-alternative/)

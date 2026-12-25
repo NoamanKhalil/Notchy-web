@@ -48,7 +48,7 @@ GUIDES = [
     ("Full-screen apps", "/blog/full-screen/"),
 ]
 MORE_GUIDES = [
-    ("A color picker on the Mac", "/blog/color-picker-mac/"),
+    ("Color picker for Mac", "/blog/color-picker-mac/"),
     ("Copy text from the screen", "/blog/copy-text-from-the-screen/"),
     ("Tools", "/blog/tools/"),
     ("Saved to Desktop", "/blog/saved-to-desktop/"),
@@ -113,21 +113,33 @@ POSTS = [
     },
     {
         "slug": "color-picker-mac",
-        "title": "A color picker on the Mac",
+        "title": "Color Picker for Mac: Pick Any Pixel Color from the Notch",
         "topic": "Tools",
         "topic_slug": "tools",
         "thumb": "tools",
         "date": "2026-11-16",
-        "minutes": 2,
-        "description": "A color picker on the Mac reads the color of the pixel under the pointer. Snapnotch does that from the notch.",
-        "quick": "To pick a color on the Mac, open the notch and choose Color. On your Mac that is the pixel under the pointer. The preview on this site shows a sample color and does not read the screen.",
+        "updated": "2026-12-25",
+        "minutes": 4,
+        "description": "Color picker for Mac: open the notch, choose Color, and read the pixel under the pointer. This site preview shows a sample color only.",
+        "quick": "Rest the pointer on the notch, or click it, then choose Color. Snapnotch reads the pixel under the pointer. The preview on this website shows a sample color and does not read your screen.",
         "sections": [
-            ("the-search", "The color of one pixel", """
-<p>To pick a color on the Mac, open the notch and choose Color. It reads the pixel under the pointer. "Eyedropper for Mac" and "what color is this pixel" are the same job. Something on the screen is a color you want to match, and it is not a swatch you can select.</p>
-<p>Snapnotch's Color is for that. It reads the pixel under the pointer. It sits in the tools row of the notch panel, with the focus timer, the drop shelf, Copy Text, and Scan QR.</p>"""),
+            ("the-search", "Color picker for Mac", """
+<p>A color picker for Mac reads the pixel under the pointer. That comes up when the color is already on the screen, in a window, a photo, or a paused video, and you cannot select it as a swatch. Eyedropper for Mac and what color is this pixel are the same job.</p>
+<p>Snapnotch calls that tool Color. It sits in the tools row of the notch panel, next to the focus timer, the drop shelf, Copy Text, and Scan QR.</p>"""),
+            ("hex-and-rgb", "Hex and RGB values", """
+<p>After you sample a pixel, the next question is often the hex. Some people want the shade from a color picker on a Mac. Others search for a color picker Mac hex because they need a code they can paste. Snapnotch Color reads the pixel under the pointer.</p>
+<p>If you need those numbers, macOS includes Digital Color Meter. Apple's guide says you move the pointer over the pixels you want, and the window shows that color with its values. For RGB-based color spaces you can change the display format with View, then Display Values. You can also copy the color value as text. Digital Color Meter is a separate Mac app, apart from Snapnotch.</p>"""),
+            ("shortcut", "Color picker shortcut on a Mac", """
+<p>People also look for a color picker shortcut on a Mac, meaning a key that samples a pixel. Snapnotch's site lists keys for screenshots and recordings: Control Option Command 3, 4, and 7 for shots, and 5 and 6 for recordings. It does not list a shortcut for Color.</p>
+<p>To use Color, rest the pointer on the notch or click it, then choose Color in the tools row. In a full-screen app the glow stays off, and a click still opens the panel.</p>"""),
             ("from-the-notch", "From the notch", """
-<p>Rest the pointer on the notch, or click it, and the panel drops down. Color is in the tools row. On your Mac it is the pixel under the pointer. The button on this website names a sample color, then stops. The preview does not read the page you are looking at.</p>
-<p>It is not a screenshot. Screen, Area, and Scroll save a picture. Color is the pixel. <a href="/blog/tools/">Tools in the notch panel</a> lists the rest of that row, and <a href="/blog/copy-text-from-the-screen/">Copy text from the screen on a Mac</a> is the words.</p>"""),
+<p>Rest the pointer on the notch, or click it, and the panel drops down. Color is in the tools row. On your Mac it reads the pixel under the pointer. The Color button on this website names a sample color, then stops. The preview does not read the page you are looking at.</p>
+<p>Screen, Area, and Scroll save a picture of the screen. Color reads one pixel. <a href="/blog/tools/">Tools in the notch panel</a> lists the rest of that row. For words on the screen, see <a href="/blog/copy-text-from-the-screen/">Copy text from the screen on a Mac</a>.</p>"""),
+            ("questions", "Questions", """
+<p>How do I use a color picker on a Mac with Snapnotch? Rest the pointer on the notch, or click it, and choose Color. It reads the pixel under the pointer.</p>
+<p>Does Snapnotch copy a hex value? This site says Color reads the pixel under the pointer. It does not describe copying a hex or RGB code. Digital Color Meter is the Mac app that shows those values and can copy them as text.</p>
+<p>Is there a color picker shortcut on a Mac in Snapnotch? This site does not list one for Color. You open the notch panel and choose Color.</p>
+<p>Does this website read a color from the page? The Color button shows a sample color and stops. The preview does not read your screen.</p>"""),
         ],
     },
     {
@@ -1982,7 +1994,7 @@ LLMS_GUIDES = [
     ("Scrolling Screenshots on a Mac, and Where Snapnotch Fits", "/blog/scrolling-screenshot-mac/"),
     ("How to record your Mac screen", "/blog/record-your-mac-screen/"),
     ("Copy text from the screen on a Mac", "/blog/copy-text-from-the-screen/"),
-    ("A color picker on the Mac", "/blog/color-picker-mac/"),
+    ("Color Picker for Mac: Pick Any Pixel Color from the Notch", "/blog/color-picker-mac/"),
     ("A Pomodoro / Focus Timer in the MacBook Notch", "/blog/focus-timer-mac/"),
     ("What is the MacBook notch for?", "/blog/what-is-the-macbook-notch/"),
     ("A NotchNook Alternative for Mac: Snapnotch and Other Options", "/blog/notchnook-alternative/"),
@@ -2198,7 +2210,7 @@ def check_schema():
         "what-is-the-macbook-notch": "The MacBook notch is the black cutout around the camera",
         "record-your-mac-screen": "To record your Mac screen, press Shift Command 5",
         "copy-text-from-the-screen": "To copy text from the Mac screen, open the notch and choose Copy Text",
-        "color-picker-mac": "To pick a color on the Mac, open the notch and choose Color",
+        "color-picker-mac": "A color picker for Mac reads the pixel under the pointer",
         "scrolling-screenshot-mac": "A scrolling screenshot on a Mac is one image of a page",
         "focus-timer-mac": "Yes. Snapnotch puts a Pomodoro timer in the Mac notch",
         "snapnotch-is-not-notchy": "No, Snapnotch (snapnotch.app) is not the " + "Not" + "chy" + " app sold at notchy.dev",
