@@ -52,5 +52,7 @@ Snapnotch is not related to notchy.dev.
 - [Snapnotch and CleanShot X](https://snapnotch.app/compare/cleanshot-x/)
 
 ## Optional
+- [About](https://snapnotch.app/about/) · [Contact](https://snapnotch.app/contact/)
 - [Privacy](https://snapnotch.app/privacy.html) · [Terms](https://snapnotch.app/terms.html) · [Your data](https://snapnotch.app/your-data.html)
+- [Markdown homepage](https://snapnotch.app/index.md) · [MCP server card](https://snapnotch.app/.well-known/mcp/server-card.json)
 - [Sitemap](https://snapnotch.app/sitemap.xml)

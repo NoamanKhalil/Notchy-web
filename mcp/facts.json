@@ -1,0 +1,258 @@
+{
+  "facts": {
+    "name": "Snapnotch",
+    "alternateName": "Snapnotch for Mac",
+    "url": "https://snapnotch.app/",
+    "description": "Snapnotch is a Mac app from Jabble Super Intelligence Inc. that turns the MacBook notch into a panel for screenshots, screen recording, app shortcuts and small tools.",
+    "formerNameNote": "Snapnotch was previously called Notchy.",
+    "unrelatedNote": "Snapnotch is not related to notchy.dev.",
+    "publisher": {
+      "name": "Jabble Super Intelligence Inc.",
+      "url": "https://jabble.si",
+      "email": "hello@jabble.si"
+    },
+    "availability": "Snapnotch is not sold on this site. Write to hello@jabble.si. This site does not take payment and does not list a price.",
+    "previewNote": "The notch on the homepage is a preview. It does not take a screenshot, record, or turn a camera on.",
+    "features": [
+      "A soft light appears as your pointer gets near, and it gets brighter the closer it gets.",
+      "It pulses amber when something needs approval, and green when that thing is done.",
+      "The panel drops down from the notch.",
+      "Finder, Safari and Terminal are the ones that start there.",
+      "The whole screen, an area, or a long scrolling page.",
+      "Record the screen or an area, with a timer and Stop.",
+      "Starts at 25 minutes and counts down in the panel.",
+      "Reads type that is on the screen.",
+      "Reads a code that is on the screen.",
+      "Reads the color under the pointer.",
+      "Keeps the Mac from sleeping.",
+      "When an app is full screen, Snapnotch keeps the glow off so it does not cover that app's menus.",
+      "Only a click opens the panel."
+    ],
+    "faq": [
+      {
+        "question": "What is Snapnotch?",
+        "answer": "A Mac app that turns the notch into shortcuts, screenshots, recording and tools."
+      },
+      {
+        "question": "How does the glow work?",
+        "answer": "A soft light appears as the pointer gets near, and it gets brighter the closer it gets. Amber means something needs approval. Green means it is done."
+      },
+      {
+        "question": "How do I open the panel?",
+        "answer": "Rest the pointer on the notch, or click it. In a full-screen app, only the click opens it."
+      },
+      {
+        "question": "What are the shortcuts?",
+        "answer": "Control, Option and Command, with 3, 4 and 7 for screenshots, and 5 and 6 for recordings."
+      },
+      {
+        "question": "Does this website capture my screen?",
+        "answer": "No. The notch on this page is a preview. It does not take a screenshot, record, or turn a camera on."
+      },
+      {
+        "question": "How do I get the Mac app?",
+        "answer": "Write to hello@jabble.si. This site does not take payment."
+      },
+      {
+        "question": "Is Snapnotch related to notchy.dev?",
+        "answer": "Snapnotch is not related to notchy.dev."
+      }
+    ],
+    "guides": [
+      {
+        "title": "Screenshot and Scrolling-Screenshot Apps for Mac",
+        "url": "https://snapnotch.app/blog/screenshot-apps-for-mac/"
+      },
+      {
+        "title": "A Boring Notch Alternative (and Other Free Notch Apps)",
+        "url": "https://snapnotch.app/blog/boring-notch-alternative/"
+      },
+      {
+        "title": "Best Notch Apps for MacBook (What Each One Actually Does)",
+        "url": "https://snapnotch.app/blog/best-notch-apps-for-macbook/"
+      },
+      {
+        "title": "NotchNook vs Boring Notch vs Alcove vs Snapnotch",
+        "url": "https://snapnotch.app/blog/notchnook-vs-boring-notch-vs-alcove/"
+      },
+      {
+        "title": "Snapnotch Is Not the “Notchy” at notchy.dev",
+        "url": "https://snapnotch.app/blog/snapnotch-is-not-notchy/"
+      },
+      {
+        "title": "Is there a notch app that takes screenshots and records the screen?",
+        "url": "https://snapnotch.app/blog/notch-app-screenshot-and-recording/"
+      },
+      {
+        "title": "How do I scan a QR code on my Mac screen?",
+        "url": "https://snapnotch.app/blog/scan-qr-code-on-mac-screen/"
+      },
+      {
+        "title": "A color picker on the Mac",
+        "url": "https://snapnotch.app/blog/color-picker-mac/"
+      },
+      {
+        "title": "Copy text from the screen on a Mac",
+        "url": "https://snapnotch.app/blog/copy-text-from-the-screen/"
+      },
+      {
+        "title": "Dynamic Island for Mac: What It Means and Which Apps Do It",
+        "url": "https://snapnotch.app/blog/dynamic-island-for-mac/"
+      },
+      {
+        "title": "A NotchNook Alternative for Mac: Snapnotch and Other Options",
+        "url": "https://snapnotch.app/blog/notchnook-alternative/"
+      },
+      {
+        "title": "Scrolling Screenshots on a Mac, and Where Snapnotch Fits",
+        "url": "https://snapnotch.app/blog/scrolling-screenshot-mac/"
+      },
+      {
+        "title": "What is the MacBook notch for?",
+        "url": "https://snapnotch.app/blog/what-is-the-macbook-notch/"
+      },
+      {
+        "title": "How to record your Mac screen",
+        "url": "https://snapnotch.app/blog/record-your-mac-screen/"
+      },
+      {
+        "title": "A Pomodoro / Focus Timer in the MacBook Notch",
+        "url": "https://snapnotch.app/blog/focus-timer-mac/"
+      },
+      {
+        "title": "What else lives in the notch",
+        "url": "https://snapnotch.app/blog/other-notch-apps/"
+      },
+      {
+        "title": "Music, a file tray, or a capture",
+        "url": "https://snapnotch.app/blog/music-or-capture/"
+      },
+      {
+        "title": "The Mac already takes the shot",
+        "url": "https://snapnotch.app/blog/mac-already-screenshots/"
+      },
+      {
+        "title": "Where a screenshot goes",
+        "url": "https://snapnotch.app/blog/saved-to-desktop/"
+      },
+      {
+        "title": "Tools in the notch panel",
+        "url": "https://snapnotch.app/blog/tools/"
+      },
+      {
+        "title": "Full-screen apps and the glow",
+        "url": "https://snapnotch.app/blog/full-screen/"
+      },
+      {
+        "title": "Keyboard shortcuts for the notch",
+        "url": "https://snapnotch.app/blog/shortcuts/"
+      },
+      {
+        "title": "Record the screen from the notch",
+        "url": "https://snapnotch.app/blog/screen-recording/"
+      },
+      {
+        "title": "Screenshots from the notch",
+        "url": "https://snapnotch.app/blog/screenshots/"
+      },
+      {
+        "title": "Open the panel from the notch",
+        "url": "https://snapnotch.app/blog/open-the-panel/"
+      },
+      {
+        "title": "The glow around the notch",
+        "url": "https://snapnotch.app/blog/the-glow/"
+      },
+      {
+        "title": "What is Snapnotch?",
+        "url": "https://snapnotch.app/blog/what-is-snapnotch/"
+      }
+    ],
+    "compare": [
+      {
+        "title": "Snapnotch and NotchNook",
+        "url": "https://snapnotch.app/compare/notchnook/"
+      },
+      {
+        "title": "Snapnotch and Boring Notch",
+        "url": "https://snapnotch.app/compare/boring-notch/"
+      },
+      {
+        "title": "Snapnotch and Alcove",
+        "url": "https://snapnotch.app/compare/alcove/"
+      },
+      {
+        "title": "Snapnotch and Atoll",
+        "url": "https://snapnotch.app/compare/atoll/"
+      },
+      {
+        "title": "Snapnotch and CleanShot X",
+        "url": "https://snapnotch.app/compare/cleanshot-x/"
+      }
+    ],
+    "pages": {
+      "about": "https://snapnotch.app/about/",
+      "contact": "https://snapnotch.app/contact/",
+      "privacy": "https://snapnotch.app/privacy.html",
+      "terms": "https://snapnotch.app/terms.html",
+      "llms": "https://snapnotch.app/llms.txt",
+      "markdown": "https://snapnotch.app/index.md"
+    },
+    "sisterApps": [
+      {
+        "name": "Bondi",
+        "url": "https://trybondi.app/"
+      },
+      {
+        "name": "Wiggle",
+        "url": "https://wigglemac.com/"
+      }
+    ],
+    "contact": {
+      "email": "hello@jabble.si",
+      "about": "https://snapnotch.app/about/",
+      "contact": "https://snapnotch.app/contact/",
+      "telephone": null,
+      "address": null,
+      "note": "This site publishes an email address. It does not publish a telephone number or a street address."
+    }
+  },
+  "tools": [
+    {
+      "name": "get_snapnotch_info",
+      "description": "Return public facts about Snapnotch: what the Mac app does, who makes it, and that this site does not sell it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_contact",
+      "description": "Return the public contact email and the About and Contact page URLs. No telephone or street address is published.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_guides",
+      "description": "List published Snapnotch guides and comparison pages with their URLs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_faq",
+      "description": "Return the homepage questions and answers about Snapnotch.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ]
+}

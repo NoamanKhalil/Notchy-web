@@ -824,6 +824,8 @@ def footer():
         <h2>Support</h2>
         <ul>
           <li><a href="mailto:hello@jabble.si">hello@jabble.si</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
           <li><a href="/#questions">Questions</a></li>
           <li><a href="/privacy.html">Privacy</a></li>
           <li><a href="/terms.html">Terms</a></li>
@@ -2025,13 +2027,18 @@ Snapnotch is not related to notchy.dev.
 {compare}
 
 ## Optional
+- [About]({HOST}/about/) · [Contact]({HOST}/contact/)
 - [Privacy]({HOST}/privacy.html) · [Terms]({HOST}/terms.html) · [Your data]({HOST}/your-data.html)
+- [Markdown homepage]({HOST}/index.md) · [MCP server card]({HOST}/.well-known/mcp/server-card.json)
 - [Sitemap]({HOST}/sitemap.xml)
 """
 
 
+SITE_UPDATED = "2026-12-25"
+
+
 def sitemap():
-    urls = [("/", None), ("/blog/", None)]
+    urls = [("/", SITE_UPDATED), ("/about/", SITE_UPDATED), ("/contact/", SITE_UPDATED), ("/blog/", None)]
     for post in sorted(POSTS, key=lambda item: item["date"], reverse=True):
         urls.append((f'/blog/{post["slug"]}/', post.get("updated") or post["date"]))
     for slug, _name, _intro in TOPICS:
@@ -2054,6 +2061,7 @@ def sitemap():
 def robots():
     return f"""User-agent: *
 Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 # AI summaries: {HOST}/llms.txt
 
@@ -2094,6 +2102,10 @@ def check_pages():
         raise SystemExit("robots.txt disallows something")
     if f"# AI summaries: {HOST}/llms.txt" not in robots_text:
         raise SystemExit("robots.txt is missing the llms.txt note")
+    if "Content-Signal: search=yes, ai-input=yes, ai-train=no" not in robots_text:
+        raise SystemExit("robots.txt is missing the Content-Signal directive")
+    if 'href="/about/"' not in home or 'href="/contact/"' not in home:
+        raise SystemExit("homepage does not link About and Contact")
     for sentence in FEATURES:
         if sentence not in home:
             raise SystemExit(f"homepage is missing a feature sentence: {sentence}")
@@ -2165,6 +2177,13 @@ def check_schema():
         raise SystemExit("Organization mismatch")
     if org.get("email") != "hello@jabble.si":
         raise SystemExit("Organization email mismatch")
+    if "telephone" in org or "address" in org:
+        raise SystemExit("Organization must not invent telephone or address")
+    card = json.loads((ROOT / ".well-known" / "mcp" / "server-card.json").read_text(encoding="utf-8"))
+    if card.get("name") != "Snapnotch" or card.get("endpoint") != "/mcp/":
+        raise SystemExit("MCP server card is incomplete")
+    if not (ROOT / "mcp" / "index.php").is_file() or not (ROOT / "index.md").is_file():
+        raise SystemExit("MCP endpoint or homepage markdown is missing")
     home_visible = plain_text(home)
     faq = next(node for node in home_nodes if node.get("@type") == "FAQPage")
     if [item["name"] for item in faq["mainEntity"]] != [question for question, _answer, _rich in HOME_FAQ]:
@@ -2268,6 +2287,9 @@ def check_old_name():
     for path in ROOT.rglob("*"):
         if not path.is_file() or path.suffix not in suffixes or "__pycache__" in path.parts:
             continue
+        # README documents the parked alias redirect.
+        if path.name == "README.md":
+            continue
         # The post itself is the disambiguation, so it may name the other product and the old address.
         if post["slug"] in path.parts or path.name == post["slug"] + ".md":
             continue
@@ -2281,7 +2303,7 @@ def check_old_name():
 
 
 def check_internal_links():
-    files = list(ROOT.glob("**/*.html")) + list(ROOT.glob("**/*.md")) + [ROOT / "llms.txt", ROOT / "sitemap.xml"]
+    files = list(ROOT.glob("**/*.html")) + list(ROOT.glob("**/*.md")) + [ROOT / "llms.txt", ROOT / "index.md", ROOT / "sitemap.xml"]
     missing = []
     seen = set()
     for path in files:
@@ -2305,6 +2327,158 @@ def check_internal_links():
             seen.add(ref)
     if missing:
         raise SystemExit("broken internal links:\n" + "\n".join(missing[:50]))
+
+
+MCP_TOOLS = [
+    {
+        "name": "get_snapnotch_info",
+        "description": "Return public facts about Snapnotch: what the Mac app does, who makes it, and that this site does not sell it.",
+        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+    },
+    {
+        "name": "get_contact",
+        "description": "Return the public contact email and the About and Contact page URLs. No telephone or street address is published.",
+        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+    },
+    {
+        "name": "list_guides",
+        "description": "List published Snapnotch guides and comparison pages with their URLs.",
+        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+    },
+    {
+        "name": "get_faq",
+        "description": "Return the homepage questions and answers about Snapnotch.",
+        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+    },
+]
+
+
+def public_facts():
+    guides = [
+        {"title": post["title"], "url": f'{HOST}/blog/{post["slug"]}/'}
+        for post in sorted(POSTS, key=lambda item: item["date"], reverse=True)
+    ]
+    compare = [{"title": title, "url": HOST + href} for _name, href, title in COMPARE_LINKS]
+    return {
+        "name": "Snapnotch",
+        "alternateName": "Snapnotch for Mac",
+        "url": HOST + "/",
+        "description": "Snapnotch is a Mac app from Jabble Super Intelligence Inc. that turns the MacBook notch into a panel for screenshots, screen recording, app shortcuts and small tools.",
+        "formerNameNote": "Snapnotch was previously called Notchy.",
+        "unrelatedNote": "Snapnotch is not related to notchy.dev.",
+        "publisher": {
+            "name": "Jabble Super Intelligence Inc.",
+            "url": "https://jabble.si",
+            "email": "hello@jabble.si",
+        },
+        "availability": "Snapnotch is not sold on this site. Write to hello@jabble.si. This site does not take payment and does not list a price.",
+        "previewNote": "The notch on the homepage is a preview. It does not take a screenshot, record, or turn a camera on.",
+        "features": FEATURES,
+        "faq": [{"question": question, "answer": answer} for question, answer, _rich in HOME_FAQ],
+        "guides": guides,
+        "compare": compare,
+        "pages": {
+            "about": HOST + "/about/",
+            "contact": HOST + "/contact/",
+            "privacy": HOST + "/privacy.html",
+            "terms": HOST + "/terms.html",
+            "llms": HOST + "/llms.txt",
+            "markdown": HOST + "/index.md",
+        },
+        "sisterApps": [
+            {"name": "Bondi", "url": "https://trybondi.app/"},
+            {"name": "Wiggle", "url": "https://wigglemac.com/"},
+        ],
+        "contact": {
+            "email": "hello@jabble.si",
+            "about": HOST + "/about/",
+            "contact": HOST + "/contact/",
+            "telephone": None,
+            "address": None,
+            "note": "This site publishes an email address. It does not publish a telephone number or a street address.",
+        },
+    }
+
+
+def index_md():
+    facts = public_facts()
+    guides = "\n".join(f'- [{item["title"]}]({item["url"]})' for item in facts["guides"])
+    compare = "\n".join(f'- [{item["title"]}]({item["url"]})' for item in facts["compare"])
+    faq = "\n".join(f'- {item["question"]} {item["answer"]}' for item in facts["faq"])
+    features = "\n".join(f"- {sentence}" for sentence in FEATURES)
+    return f"""# Snapnotch
+
+> {facts["description"]} Site: {HOST}.
+
+Snapnotch was previously called Notchy.
+
+Snapnotch is not related to notchy.dev.
+
+- Canonical URL: {HOST}/
+- Page heading: "Snapnotch, the notch app for Mac"
+- Contact: hello@jabble.si
+- About: {HOST}/about/
+- Contact page: {HOST}/contact/
+- Made by Jabble Super Intelligence Inc. (https://jabble.si)
+- Availability: not sold on this site. This site does not take payment and does not list a price.
+
+## Features
+{features}
+
+## Questions
+{faq}
+
+## Guides
+{guides}
+
+## Compare
+{compare}
+
+## Optional
+- [About]({HOST}/about/)
+- [Contact]({HOST}/contact/)
+- [Privacy]({HOST}/privacy.html)
+- [Terms]({HOST}/terms.html)
+- [llms.txt]({HOST}/llms.txt)
+- [MCP server card]({HOST}/.well-known/mcp/server-card.json)
+"""
+
+
+def mcp_facts():
+    return json.dumps({"facts": public_facts(), "tools": MCP_TOOLS}, ensure_ascii=False, indent=2) + "\n"
+
+
+def server_card():
+    card = {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+        "name": "Snapnotch",
+        "version": "1.0.0",
+        "description": "Read-only MCP server for public Snapnotch site facts, including product details, contact email, guides and homepage answers.",
+        "websiteUrl": HOST + "/",
+        "documentationUrl": HOST + "/llms.txt",
+        "serverInfo": {
+            "name": "snapnotch",
+            "title": "Snapnotch",
+            "version": "1.0.0",
+        },
+        "url": HOST + "/mcp/",
+        "endpoint": "/mcp/",
+        "transport": {
+            "type": "streamable-http",
+            "endpoint": "/mcp/",
+        },
+        "capabilities": {
+            "tools": {},
+        },
+        "authentication": {
+            "required": False,
+        },
+        "tools": [
+            {"name": tool["name"], "description": tool["description"]}
+            for tool in MCP_TOOLS
+        ],
+    }
+    return json.dumps(card, ensure_ascii=False, indent=2) + "\n"
 
 
 def main():
@@ -2340,6 +2514,9 @@ def main():
     write("sitemap.xml", sitemap())
     write("robots.txt", robots())
     write("llms.txt", llms_txt())
+    write("index.md", index_md())
+    write("mcp/facts.json", mcp_facts())
+    write(".well-known/mcp/server-card.json", server_card())
     for i, post in enumerate(POSTS):
         nxt = [POSTS[(i + 1 + n) % len(POSTS)] for n in range(3) if POSTS[(i + 1 + n) % len(POSTS)] is not post]
         # next 3 forward, not wrapping onto itself only
@@ -2372,6 +2549,23 @@ def main():
         'This website does not have accounts. Loading a page does not create a Snapnotch profile. Pages load Google Tag Manager (GTM-5J7R7VS6). The only message we receive is an email you send yourself to <a href="mailto:hello@jabble.si">hello@jabble.si</a>.',
         "The preview does not capture your screen. On the Mac, the panel can report a screenshot saved to the Desktop. This site does not upload that file.",
     ], "/your-data.html", "This site has no accounts and does not build a Snapnotch profile. An email you send to hello@jabble.si is the only message we receive."))
+    write("about/index.html", doc("About", [
+        "Snapnotch is a Mac app from Jabble Super Intelligence Inc. It turns the notch at the top of the screen into shortcuts, screenshots, screen recording and tools.",
+        "Snapnotch was previously called Notchy.",
+        "Snapnotch is not related to notchy.dev.",
+        "A soft light appears as the pointer gets near the notch, and it gets brighter the closer it gets. The panel drops down from the notch. Finder, Safari and Terminal are the shortcuts that start there.",
+        "The notch on the home page is a preview. It does not take a screenshot, record the screen, or turn a camera on.",
+        'Snapnotch is not sold on this site. Write to <a href="mailto:hello@jabble.si">hello@jabble.si</a>. This site does not take payment and does not list a price.',
+        'The publisher is <a href="https://jabble.si/" target="_blank" rel="noopener">Jabble Super Intelligence Inc.<span class="vh"> (opens in a new tab)</span></a>. Sister apps are <a href="https://trybondi.app/" target="_blank" rel="noopener">Bondi<span class="vh"> (opens in a new tab)</span></a> and <a href="https://wigglemac.com/" target="_blank" rel="noopener">Wiggle<span class="vh"> (opens in a new tab)</span></a>.',
+        'Read the <a href="/contact/">contact page</a> or the <a href="/privacy.html">privacy page</a>.',
+    ], "/about/", "Snapnotch is a Mac app from Jabble Super Intelligence Inc. that turns the notch into shortcuts, screenshots, recording and tools."))
+    write("contact/index.html", doc("Contact", [
+        'Write to <a href="mailto:hello@jabble.si">hello@jabble.si</a> to ask about Snapnotch. This site does not take payment.',
+        "This website does not add a form. An email you send yourself is the message we receive.",
+        "This site does not publish a telephone number or a street address.",
+        'The publisher is Jabble Super Intelligence Inc. at <a href="https://jabble.si/" target="_blank" rel="noopener">jabble.si<span class="vh"> (opens in a new tab)</span></a>.',
+        'See <a href="/about/">About</a>, <a href="/privacy.html">Privacy</a> and <a href="/your-data.html">Your data</a>.',
+    ], "/contact/", "Write to hello@jabble.si about Snapnotch. This site does not take payment and does not list a phone number."))
     check_pages()
     print("wrote", len(list(ROOT.glob("**/*.html"))), "html files")
 
