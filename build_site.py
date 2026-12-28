@@ -290,15 +290,29 @@ POSTS = [
         "topic_slug": "capture",
         "thumb": "capture",
         "date": "2026-11-02",
-        "minutes": 2,
-        "description": "Shift Command 5 opens the Mac's own screen recorder. Snapnotch records from the notch, with a timer and Stop.",
-        "quick": "To record your Mac screen, press Shift Command 5 and pick the record button. Snapnotch does the same job from the notch: Control Option Command 5 for the whole screen, 6 for an area.",
+        "updated": "2026-12-28",
+        "minutes": 4,
+        "description": "Press Shift Command 5 to record your Mac screen, then click Record. Stop from the menu bar. Choose a microphone for audio.",
+        "quick": "To record your Mac screen, press Shift Command 5, choose Record Entire Screen or Record Selected Portion, and click Record. Stop with the Stop button in the menu bar, or press Command Control Esc.",
         "sections": [
-            ("the-built-in-way", "The way the Mac already records", """
-<p>To record your Mac screen, press Shift Command 5 and pick the record button, or use Snapnotch from the notch: Control Option Command 5 for the whole screen and 6 for an area. The built-in answer is Shift Command 5. That panel has a record control for the whole screen and one for an area you select. Snapnotch does not turn those keys off.</p>"""),
-            ("from-the-notch", "From the notch instead", """
-<p>Snapnotch puts those two choices on the notch. Record Screen and Record Area are in the panel. <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>5</kbd> starts and stops the screen. <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>6</kbd> starts and stops the area. While it runs, the control shows the time and Stop.</p>
-<p>The glow pulses amber if the Mac still has to allow the recording, and green when it stops. <a href="/blog/screen-recording/">Record the screen from the notch</a> is the longer note.</p>"""),
+            ("the-built-in-way", "The Mac screen recording shortcut", """
+<p>To record your Mac screen, press Shift Command 5. Screenshot opens a toolbar. After the still-image tools you get Record Entire Screen and Record Selected Portion. If you only want part of the display, drag the frame or its edges, then click Record.</p>
+<p>How to record screen on Mac starts here: open that toolbar, pick a record tool, and click Record. Shift Command 5 is the Mac screen recording shortcut. Snapnotch leaves those keys alone.</p>
+<p>Checked on 28 December 2026 on <a href="https://support.apple.com/en-us/102618" target="_blank" rel="noopener">https://support.apple.com/en-us/102618<span class="vh"> (opens in a new tab)</span></a>, Apple also lists Record Selected Window on macOS Tahoe 26 or later. You choose that tool, then click the window.</p>"""),
+            ("stop", "Stop a screen recording on a Mac", """
+<p>To stop screen recording on a Mac, click the Stop button in the menu bar. The same Apple page lists Command Control Esc for that stop. If you have not clicked Record yet, Esc cancels.</p>
+<p>A thumbnail can sit in the corner for a few seconds. Click it to trim the clip, or wait and the file saves. The default location is the desktop. Apple says recordings are .mov files, and the name starts with Screen Recording plus the date and time.</p>"""),
+            ("audio", "Screen recording with audio on a Mac", """
+<p>For screen recording with audio on a Mac, open Options on the Screenshot toolbar and choose a microphone. Apple says that puts your voice, or other sound near the Mac, on the clip.</p>
+<p>That page, checked on 28 December 2026, also says Include System Audio is available on macOS 27 Golden Gate or later. That option records sound from the Mac itself.</p>"""),
+            ("from-the-notch", "Recording from the notch", """
+<p>Snapnotch records the whole screen or an area from the notch. The panel shows a timer and Stop. <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>5</kbd> starts and stops the screen. <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>6</kbd> starts and stops the area.</p>
+<p>This site does not describe a microphone or system audio for a Snapnotch recording. The panel, the timer, and Stop are on <a href="/blog/screen-recording/">Record the screen from the notch</a>.</p>"""),
+            ("questions", "Questions", """
+<p>How do I record my Mac screen? Press Shift Command 5, choose a record tool, and click Record.</p>
+<p>What is the Mac screen recording shortcut? Shift Command 5 opens Screenshot, and that toolbar has the record tools.</p>
+<p>How do I stop screen recording on a Mac? Click Stop in the menu bar, or press Command Control Esc.</p>
+<p>How do I record the Mac screen with audio? Open Options and choose a microphone. Apple also lists Include System Audio on macOS 27 Golden Gate or later.</p>"""),
         ],
     },
     {
@@ -456,16 +470,26 @@ POSTS = [
         "topic_slug": "capture",
         "thumb": "capture",
         "date": "2026-10-28",
-        "minutes": 2,
-        "description": "Record the whole screen or an area from the notch. A timer runs until you stop.",
-        "quick": "Record the whole screen or an area. The panel shows a timer and Stop. Control Option Command 5 and 6 start and stop those recordings.",
+        "updated": "2026-12-28",
+        "minutes": 3,
+        "description": "Record the whole screen or an area from the Snapnotch notch. The panel shows a timer until you press Stop.",
+        "quick": "Open the Snapnotch panel from the notch and choose Screen or Area. A timer runs until you press Stop. Control Option Command 5 starts and stops a screen recording. Control Option Command 6 does the same for an area.",
         "sections": [
             ("screen-or-area", "Screen or area", """
-<p>The record row has two buttons: Screen and Area. Screen records the whole screen. Area records the part you choose. While a recording is going, the control shows a timer and Stop.</p>
-<p><kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>5</kbd> starts and stops a recording of the screen. <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>6</kbd> starts and stops a recording of an area.</p>"""),
+<p>Snapnotch records the whole screen or an area from the notch. Rest the pointer on the notch, or click it, and the panel drops down. In the record row, Screen records the whole display. Area records the part you choose.</p>
+<p>While a recording is going, that control shows a timer and Stop. Press Stop when the clip is done.</p>
+<p>You can skip the panel and use the keys. <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>5</kbd> starts a recording of the screen, and the same chord stops it. <kbd>Ctrl</kbd><kbd>Opt</kbd><kbd>Cmd</kbd><kbd>6</kbd> starts and stops a recording of an area. <a href="/blog/shortcuts/">Keyboard shortcuts for the notch</a> lists the screenshot keys beside these.</p>"""),
             ("approval", "When the Mac asks", """
 <p>A capture can need approval. The glow pulses amber for that, and green when the thing is done. Stopping a recording is one of the done moments.</p>
+<p>In a full-screen app the glow stays off, and a click still opens the panel. See <a href="/blog/full-screen/">Full-screen apps and the glow</a>.</p>
 <p>The home page preview plays the amber pulse, then the timer, then a green pulse when you hit Stop. It does not record your screen.</p>"""),
+            ("built-in", "The Mac's own recorder", """
+<p>Shift Command 5 still opens the Mac's own recorder. <a href="/blog/record-your-mac-screen/">How to record your Mac screen</a> covers that shortcut, how to stop, and how to add a microphone.</p>
+<p>This site lists Screen, Area, the timer, and Stop for Snapnotch. It does not describe a microphone or system audio on those recordings. Write to <a href="mailto:hello@jabble.si">hello@jabble.si</a> if you want the Mac app. This site does not take payment.</p>"""),
+            ("questions", "Questions", """
+<p>How do I record the screen from the notch? Open the panel and choose Screen or Area. The timer runs until you press Stop.</p>
+<p>Which keys start and stop a Snapnotch recording? Control Option Command 5 for the screen, and Control Option Command 6 for an area.</p>
+<p>Does this website record my screen? The preview shows the timer and Stop. It does not record your screen.</p>"""),
         ],
     },
     {
