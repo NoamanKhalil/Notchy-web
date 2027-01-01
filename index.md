@@ -39,6 +39,7 @@ Snapnotch is not related to notchy.dev.
 - Is Snapnotch related to notchy.dev? Snapnotch is not related to notchy.dev.
 
 ## Guides
+- [Menu Bar Icons Hidden Behind the MacBook Notch: How to Fix It](https://snapnotch.app/blog/menu-bar-icons-hidden-by-notch/)
 - [Screenshot and Scrolling-Screenshot Apps for Mac](https://snapnotch.app/blog/screenshot-apps-for-mac/)
 - [A Boring Notch Alternative (and Other Free Notch Apps)](https://snapnotch.app/blog/boring-notch-alternative/)
 - [Best Notch Apps for MacBook (What Each One Actually Does)](https://snapnotch.app/blog/best-notch-apps-for-macbook/)
