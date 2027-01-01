@@ -25,6 +25,7 @@ Snapnotch is not related to notchy.dev.
 - [What is the MacBook notch for?](https://snapnotch.app/blog/what-is-the-macbook-notch/)
 - [A NotchNook Alternative for Mac: Snapnotch and Other Options](https://snapnotch.app/blog/notchnook-alternative/)
 - [What else lives in the notch](https://snapnotch.app/blog/other-notch-apps/)
+- [Menu Bar Icons Hidden Behind the MacBook Notch: How to Fix It](https://snapnotch.app/blog/menu-bar-icons-hidden-by-notch/)
 - [Screenshot and Scrolling-Screenshot Apps for Mac](https://snapnotch.app/blog/screenshot-apps-for-mac/)
 - [A Boring Notch Alternative (and Other Free Notch Apps)](https://snapnotch.app/blog/boring-notch-alternative/)
 - [Best Notch Apps for MacBook (What Each One Actually Does)](https://snapnotch.app/blog/best-notch-apps-for-macbook/)
